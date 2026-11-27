@@ -4045,5 +4045,851 @@
       "badCode": "This code has expired or was already used. Tap Connect WhatsApp in Clasync again. / Ce code a expiré ou a déjà servi. Touchez à nouveau Connecter WhatsApp dans Clasync.",
       "stopped": "WhatsApp alerts are off. Connect again any time from Clasync settings."
     }
+  },
+  "site": {
+    "nav": {
+      "main": "Main",
+      "home": "Clasync home",
+      "features": "Features",
+      "forSchools": "For schools",
+      "schoolsTag": "Departments",
+      "schoolsHint": "Bring your whole department.",
+      "signIn": "Sign in",
+      "getStarted": "Get started",
+      "dashboard": "Dashboard",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "language": "Language"
+    },
+    "footer": {
+      "tagline": "Attendance, assignments, tests and marks for lecturers who teach across several classes and schools.",
+      "columns": {
+        "features": "Features",
+        "clasync": "Clasync",
+        "company": "Company",
+        "legal": "Legal"
+      },
+      "links": {
+        "attendance": "Attendance",
+        "tests": "Tests",
+        "marking": "Marking",
+        "ca": "CA",
+        "revision": "Notes and revision",
+        "assistant": "AI assistant",
+        "forSchools": "For schools",
+        "whatsNew": "What's new",
+        "questions": "Questions",
+        "about": "About",
+        "contact": "Contact",
+        "support": "Support",
+        "privacy": "Privacy",
+        "terms": "Terms",
+        "security": "Security"
+      },
+      "copyright": "© {year} Clasync. All rights reserved.",
+      "languages": "English & français"
+    },
+    "home": {
+      "meta": {
+        "title": "Clasync: attendance, tests and marks for lecturers",
+        "description": "Attendance in under a minute, tests on students' phones and a CA that adds itself up. For lecturers who teach several classes, in English and French."
+      },
+      "hero": {
+        "line1": "You teach.",
+        "line2": "Clasync does",
+        "line3": "the rest.",
+        "lede": "Attendance in under a minute. Tests on students' phones. Marks that add themselves up.",
+        "ledeMore": "For lecturers who teach several classes, in English and French.",
+        "lecturerCta": "Start as a lecturer",
+        "studentCta": "Join as a student",
+        "fine": "Nothing to install. Works on any phone, even on weak data.",
+        "scrollCue": "Scroll to start the class"
+      },
+      "grid": {
+        "title": "Everything a class needs.",
+        "go": "See how it works",
+        "attendance": {
+          "facts": {
+            "f1": "Two check-ins",
+            "f2": "A live count",
+            "f3": "On campus only"
+          },
+          "viz": {
+            "code": "K7XM4P",
+            "enter": "Enter this code",
+            "count": "38 of 41 here"
+          }
+        },
+        "tests": {
+          "facts": {
+            "f1": "Nobody sees a question early",
+            "f2": "Multiple choice marks itself",
+            "f3": "A timer on the server"
+          },
+          "viz": {
+            "progress": "Question 4 of 10",
+            "timer": "18:42",
+            "o1": "First normal form",
+            "o2": "Second normal form",
+            "o3": "Third normal form"
+          }
+        },
+        "marking": {
+          "facts": {
+            "f1": "One question at a time",
+            "f2": "No \"accept all\"",
+            "f3": "Handwritten work too"
+          },
+          "viz": {
+            "mark": "2 / 3",
+            "chip": "Suggested",
+            "why": "Names the key, but gives no example.",
+            "confirm": "Confirm 2",
+            "pick": "or pick a mark"
+          }
+        },
+        "ca": {
+          "facts": {
+            "f1": "Your own split",
+            "f2": "Weights and best-of",
+            "f3": "Participation in a tap"
+          },
+          "viz": {
+            "score": "24.5",
+            "outOf": "out of 30"
+          }
+        },
+        "revision": {
+          "facts": {
+            "f1": "Topics in your order",
+            "f2": "Write once",
+            "f3": "Practice that never counts"
+          },
+          "viz": {
+            "eyebrow": "Practice · never counted",
+            "o1": "First normal form",
+            "o2": "Second normal form",
+            "note": "A partial dependency depends on part of the key."
+          }
+        },
+        "assistant": {
+          "facts": {
+            "f1": "It reads",
+            "f2": "It drafts",
+            "f3": "It never"
+          },
+          "viz": {
+            "prompt": "Who is slipping in Database Systems?",
+            "reply": "Mbarga Joel is at 6 of 30.",
+            "draft": "Draft · Catch-up test"
+          }
+        }
+      },
+      "cta": {
+        "line1": "Start with",
+        "line2": "your next class.",
+        "create": "Create your account",
+        "signIn": "Sign in",
+        "note": "Add your school, share the class code, start a check-in."
+      }
+    },
+    "features": {
+      "shared": {
+        "crumb": "Features",
+        "startLecturer": "Start as a lecturer",
+        "backHome": "Back to home",
+        "whatYouGet": "What you get.",
+        "nextLabel": "Next in the class:"
+      },
+      "attendance": {
+        "time": "08:00",
+        "name": "Attendance",
+        "title": "A code that changes every minute.",
+        "sub": "Students type the code from the projector. Nobody checks in for a friend who stayed home.",
+        "meta": {
+          "title": "Attendance with a code that changes",
+          "description": "Check students in with a code on the projector that changes every minute. Two check-ins per class, a live count, and a WhatsApp reminder for anyone missing."
+        },
+        "points": {
+          "p1": {
+            "title": "Two check-ins",
+            "body": "One at the start and one at the end of class. Students who do both are marked present."
+          },
+          "p2": {
+            "title": "A live count",
+            "body": "You open and close each check-in and watch the count go up."
+          },
+          "p3": {
+            "title": "On campus only",
+            "body": "If you turn it on, students have to be near the school to check in."
+          },
+          "p4": {
+            "title": "Corrections, on record",
+            "body": "Change any mark by hand. Clasync notes who changed it."
+          },
+          "p5": {
+            "title": "A nudge on WhatsApp",
+            "body": "Three minutes in, anyone still missing gets a reminder."
+          }
+        }
+      },
+      "tests": {
+        "time": "08:20",
+        "name": "Tests",
+        "title": "Tests in class, on their phones.",
+        "sub": "Set the test once and share its link. It opens only when you press Start.",
+        "meta": {
+          "title": "Tests in class, on phones",
+          "description": "Set a test once and run it in class on students' phones. A timer on the server, exits logged, multiple choice marked for you, and catch-up tests for anyone who missed it."
+        },
+        "points": {
+          "p1": {
+            "title": "Nobody sees a question early",
+            "body": "Schedule it ahead. It opens when you start it in the room."
+          },
+          "p2": {
+            "title": "Multiple choice marks itself",
+            "body": "Short answers come to you with a suggested mark."
+          },
+          "p3": {
+            "title": "A timer on the server",
+            "body": "A refresh or a dropped connection loses nothing. Answers sync when the connection is back."
+          },
+          "p4": {
+            "title": "Leaving is logged",
+            "body": "You choose how many exits are allowed, and you can let a student back in."
+          },
+          "p5": {
+            "title": "Catch-up tests",
+            "body": "Give a missed test again, only to the students who missed it."
+          }
+        }
+      },
+      "marking": {
+        "time": "09:00",
+        "name": "Marking",
+        "title": "Marked before you pack up.",
+        "sub": "Every short answer arrives with a suggested mark from your own guide. You confirm each one.",
+        "meta": {
+          "title": "Marking with suggested marks",
+          "description": "Short answers arrive with a suggested mark from your own guide, and you confirm each one. Assignments too, including photos of handwritten work."
+        },
+        "points": {
+          "p1": {
+            "title": "One question at a time",
+            "body": "Mark a question across the whole class, with names hidden unless you show them."
+          },
+          "p2": {
+            "title": "No \"accept all\"",
+            "body": "Nothing is final until you confirm it or pick another mark."
+          },
+          "p3": {
+            "title": "Handwritten work too",
+            "body": "Suggested marks for assignments read typed answers, PDFs and photos of handwritten pages."
+          },
+          "p4": {
+            "title": "Students see only your mark",
+            "body": "A suggestion is never shown to a student."
+          },
+          "p5": {
+            "title": "Release together",
+            "body": "Release all the results at once. Each student sees only their own."
+          }
+        }
+      },
+      "ca": {
+        "time": "09:10",
+        "name": "CA",
+        "title": "The CA adds itself up.",
+        "sub": "Decide once how the CA is made up. Every mark stays current as work comes in.",
+        "meta": {
+          "title": "A CA that adds itself up",
+          "description": "Set how the CA is made up once and Clasync keeps every mark current from attendance, assignments, tests and participation. Export to Excel any time."
+        },
+        "points": {
+          "p1": {
+            "title": "Your own split",
+            "body": "Out of 30 by default. Split it across attendance, assignments, tests and participation."
+          },
+          "p2": {
+            "title": "Weights and best-of",
+            "body": "Give any item more weight, and count the best N of M tests."
+          },
+          "p3": {
+            "title": "Participation in a tap",
+            "body": "Tap +1 or −1 beside a name during class."
+          },
+          "p4": {
+            "title": "Who is slipping",
+            "body": "You see the whole class. Each student sees only their own breakdown."
+          },
+          "p5": {
+            "title": "Excel export",
+            "body": "Matricule, name, each part and the CA total."
+          }
+        }
+      },
+      "revision": {
+        "time": "After class",
+        "name": "Notes and revision",
+        "title": "Every course's material, in one place.",
+        "sub": "Notes, files and practice questions by topic, searchable from a phone.",
+        "meta": {
+          "title": "Notes and revision by topic",
+          "description": "Keep notes, files and practice questions for every topic in one place. Students practise from their phones, and nothing they do in practice counts toward the CA."
+        },
+        "points": {
+          "p1": {
+            "title": "Topics in your order",
+            "body": "Each holds notes, files (PDF, Word, PowerPoint) and links."
+          },
+          "p2": {
+            "title": "Write once",
+            "body": "Share a note with your other courses. Edit it once and it changes everywhere."
+          },
+          "p3": {
+            "title": "Practice that never counts",
+            "body": "Untimed, with instant feedback. You do not see who practised."
+          },
+          "p4": {
+            "title": "From test to practice",
+            "body": "One click turns a finished test into revision."
+          }
+        }
+      },
+      "assistant": {
+        "time": "Any time",
+        "name": "AI assistant",
+        "title": "Your own AI assistant, connected to your classes.",
+        "sub": "Connect Claude, ChatGPT or another MCP tool. It acts as you, and everything it writes stays a draft.",
+        "meta": {
+          "title": "Your own AI assistant",
+          "description": "Connect Claude, ChatGPT or another MCP assistant to your classes. It reads what you can see and drafts the work. Only you publish, start tests or release marks."
+        },
+        "points": {
+          "p1": {
+            "title": "It reads",
+            "body": "Your courses and rosters, attendance, CA, tests and results, and notes."
+          },
+          "p2": {
+            "title": "It drafts",
+            "body": "Assignments, tests, notes, revision questions and suggested marks."
+          },
+          "p3": {
+            "title": "It never",
+            "body": "Publishes, releases marks, starts a test or messages a student."
+          },
+          "p4": {
+            "title": "Connected in a minute",
+            "body": "Copy the connector URL from Settings and add it to your assistant."
+          }
+        }
+      }
+    },
+    "scene": {
+      "shared": {
+        "projectorLabel": "The classroom projector showing a six-character check-in code and how many students have checked in",
+        "laptopLabel": "The lecturer's laptop on the live view of a test: who is working, who is away, and how many have handed in",
+        "phoneLabel": "A student's phone on the Clasync check-in screen",
+        "laptopAlt": "The lecturer's laptop",
+        "rail": {
+          "checkIn": {
+            "time": "08:00",
+            "label": "Check-in"
+          },
+          "test": {
+            "time": "08:20",
+            "label": "Test"
+          },
+          "marking": {
+            "time": "09:00",
+            "label": "Marking"
+          },
+          "ca": {
+            "time": "09:10",
+            "label": "CA"
+          },
+          "revision": {
+            "time": "After",
+            "label": "Revision"
+          },
+          "assistant": {
+            "time": "Any time",
+            "label": "AI assistant"
+          }
+        }
+      },
+      "checkIn": {
+        "captions": {
+          "codeUp": "The code goes up.",
+          "typeIn": "They type it in.",
+          "present": "Present. Ten seconds."
+        },
+        "projector": {
+          "course": "Database Systems · HND 2",
+          "status": "Check-in open",
+          "enter": "Enter this code · Entrez ce code",
+          "of": "of {total} here"
+        },
+        "phone": {
+          "title": "Check in",
+          "desc": "Enter the code your lecturer shows on the screen.",
+          "course": "Database Systems",
+          "badge": "Start",
+          "closes": "Closes at {time}",
+          "codeLabel": "Code on the screen",
+          "hint": "6 letters and digits. It changes every minute.",
+          "button": "Check in",
+          "doneTitle": "Checked in",
+          "doneSub": "Database Systems, {time}. One more check-in at the end of class and you're marked present."
+        },
+        "seats": {
+          "label": "{here} of {total} here.",
+          "note": "The three who are missing get a nudge on WhatsApp at {time}.",
+          "chipsLabel": "{total} students: {here} checked in, {away} not yet"
+        }
+      },
+      "test": {
+        "captions": {
+          "startRoom": "One tap starts the room.",
+          "saved": "Every answer is saved.",
+          "offline": "No signal? Nothing is lost.",
+          "exitLogged": "Leaving the test is logged.",
+          "mcqMarks": "Multiple choice marks itself."
+        },
+        "laptop": {
+          "course": "Database Systems · HND 2 · CA 1",
+          "title": "Normalisation quiz",
+          "start": "Start test",
+          "timeLeft": "Time left",
+          "mcqMarked": "Multiple choice marked",
+          "joined": "Joined",
+          "working": "Working",
+          "handedIn": "Handed in",
+          "endedForLeaving": "Ended for leaving",
+          "of": "of {total}",
+          "columns": {
+            "student": "Student",
+            "status": "Status",
+            "answers": "Answers",
+            "exits": "Exits"
+          },
+          "status": {
+            "waiting": "Waiting",
+            "working": "Working",
+            "away": "Away",
+            "handedIn": "Handed in",
+            "notJoined": "Not joined"
+          },
+          "answersOf": "{answered} / {total}"
+        },
+        "wire": {
+          "noConnection": "No connection"
+        },
+        "phone": {
+          "title": "Normalisation quiz",
+          "sub": "Database Systems · CA 1",
+          "wait": {
+            "eyebrow": "Waiting to start",
+            "p1": "Your lecturer starts the test for everyone. The first question opens here by itself.",
+            "p2": "Your answers are saved on this device as you go."
+          },
+          "question": {
+            "number": "Question {n} of {total}",
+            "q4": {
+              "text": "Which normal form removes partial dependencies on a composite key?",
+              "o1": "First normal form",
+              "o2": "Second normal form",
+              "o3": "Third normal form",
+              "o4": "Boyce-Codd normal form"
+            },
+            "q5": {
+              "text": "Which key uniquely identifies each row of a table?",
+              "o1": "Foreign key",
+              "o2": "Secondary index",
+              "o3": "Primary key",
+              "o4": "Surrogate column"
+            },
+            "saved": "Saved",
+            "savedOffline": "Saved on this device · waiting for connection",
+            "next": "Next",
+            "handIn": "Hand in"
+          },
+          "done": {
+            "title": "Handed in",
+            "p1": "Your result comes when your lecturer releases it.",
+            "p2": "10 of 10 answered. 1 exit recorded."
+          },
+          "net": {
+            "offline": "No connection. Your answers are saved on this device.",
+            "back": "Back online. Everything is saved.",
+            "exit": "You left the test: exit 1 of 3. Your answers are saved."
+          },
+          "otherApp": {
+            "group": "HND 2 group",
+            "incoming": "Number 5, anyone?",
+            "outgoing": "Not now. Test."
+          }
+        }
+      },
+      "marking": {
+        "captions": {
+          "answerReaches": "Her answer reaches you.",
+          "againstGuide": "Checked against your guide.",
+          "youDecide": "You decide. Always.",
+          "releaseReady": "Release when you're ready."
+        },
+        "phone": {
+          "answers": {
+            "eyebrow": "Your answers",
+            "label": "Question 3 of 10 · short answer",
+            "question": "Explain why a table with a composite key can fail second normal form.",
+            "answer": "“Because some columns depend on only part of the key, not the whole key, so the same data repeats.”",
+            "status": "Handed in at {time}. Waiting for your lecturer."
+          },
+          "result": {
+            "eyebrow": "Result released",
+            "choice": "Multiple choice",
+            "short": "Short answers",
+            "quote": "“Give an example next time you explain 2NF.”",
+            "review": "Review your answers"
+          },
+          "notification": "Clasync: your result for Normalisation quiz is out. Tap to see it."
+        },
+        "laptop": {
+          "mark": {
+            "title": "Normalisation quiz",
+            "status": "Marking short answers",
+            "progress": "{count} of {total} confirmed",
+            "question": "Question 3 · 3 marks",
+            "prompt": "Explain why a table with a composite key can fail second normal form.",
+            "guideTitle": "Your guide",
+            "guideBody": "1 for naming the composite key, 1 for the partial dependency, 1 for an example.",
+            "hidden": "Names are hidden while you mark.",
+            "student": "Student {n}",
+            "mark": "{mark} / {max}",
+            "suggested": "Suggested",
+            "confirm": "Confirm {mark}",
+            "confirmed": "Confirmed",
+            "orPick": "or pick",
+            "answers": {
+              "a1": {
+                "text": "“Because some columns depend on only part of the key, not the whole key, so the same data repeats.”",
+                "why": "Names the partial dependency and the key, but gives no example."
+              },
+              "a2": {
+                "text": "“A composite key has two or more columns. If a column depends on only one of them, like a course title on the course code, the table is not in 2NF.”",
+                "why": "Names the key and the partial dependency, and gives an example."
+              },
+              "a3": {
+                "text": "“It fails because the table has repeating groups in one column.”",
+                "why": "This describes first normal form, so only one mark is suggested."
+              }
+            }
+          },
+          "card": {
+            "yourAnswer": "Your answer",
+            "question": "Question 3 · 3 marks",
+            "prompt": "Explain why a table with a composite key can fail second normal form.",
+            "answer": "“Because some columns depend on only part of the key, not the whole key, so the same data repeats.”",
+            "guide": {
+              "g1": "Names the composite key",
+              "g2": "Explains the partial dependency",
+              "g3": "Gives an example"
+            },
+            "mark": "{mark} / {max}",
+            "suggested": "Suggested",
+            "confirmedByYou": "Confirmed by you",
+            "commentLabel": "Your comment for the student",
+            "comment": "Give an example next time you explain 2NF.",
+            "confirm": "Confirm {mark}",
+            "confirmed": "Confirmed",
+            "orPick": "or pick"
+          },
+          "assignment": {
+            "title": "ER diagram for a library",
+            "status": "Assignment · 20 marks",
+            "from": "{name} · a photo of his page",
+            "paper": {
+              "l1": "ER diagram : Library",
+              "l2": "Book (ISBN, title, year)",
+              "l3": "Member (memberNo, name)",
+              "l4": "Loan (loanNo, date,",
+              "l5": "memberNo, ISBN)",
+              "l6": "1 member → many loans",
+              "l7": "1 loan → 1 book"
+            },
+            "readFrom": "Read from the photo",
+            "mark": "15 / 20",
+            "suggested": "Suggested",
+            "why": "Entities and keys are right. The link between Book and Author is missing, and only the loan side shows how many.",
+            "use": "Use 15",
+            "change": "or change it"
+          },
+          "release": {
+            "title": "Normalisation quiz · Results",
+            "marked": "38 of 38 marked",
+            "average": "Class average",
+            "averageValue": "14.2 / 20",
+            "button": "Release results",
+            "released": "Released",
+            "waiting": "Students see nothing until you release.",
+            "told": "38 students told by email, WhatsApp and notification."
+          }
+        }
+      },
+      "ca": {
+        "captions": {
+          "herMark": "Her 16 lands in her CA.",
+          "addsUp": "It adds itself up.",
+          "slipping": "You see who is slipping.",
+          "excel": "One click to Excel."
+        },
+        "card": {
+          "outOf": "CA out of 30",
+          "total": "/ 30",
+          "onTrack": "On track",
+          "attendance": {
+            "label": "Attendance",
+            "note": "6 of 6 classes, both check-ins"
+          },
+          "assignments": {
+            "label": "Assignments",
+            "note": "2 handed in, 1 of them late"
+          },
+          "tests": {
+            "label": "Tests",
+            "pending": "CA 1 not released yet",
+            "counted": "CA 1: 16 / 20, counted as 8 of 10"
+          },
+          "participation": {
+            "label": "Participation",
+            "note": "tapped beside her name in class"
+          }
+        },
+        "slip": {
+          "chip": "Slipping",
+          "text": "Missed CA 1 and four of six check-ins.",
+          "action": "Give a catch-up test",
+          "note": "only he will see it"
+        },
+        "excel": {
+          "tag": "XLSX",
+          "fileName": "CA Database Systems HND 2.xlsx",
+          "contents": "Matricule, name, each part and the total"
+        },
+        "laptop": {
+          "title": "Database Systems · HND 2 · CA out of 30",
+          "export": "Export to Excel",
+          "exported": "Exported",
+          "columns": {
+            "student": "Student",
+            "attendance": "Att.",
+            "assignments": "Assign.",
+            "tests": "Tests",
+            "participation": "Part.",
+            "ca": "CA"
+          }
+        },
+        "phone": {
+          "eyebrow": "Your CA · Database Systems",
+          "total": "24.5 / 30",
+          "attendance": "Attendance",
+          "assignments": "Assignments",
+          "tests": "Tests",
+          "participation": "Participation",
+          "private": "Only you and your lecturer see this."
+        }
+      },
+      "revision": {
+        "captions": {
+          "becomesPractice": "The test becomes practice.",
+          "neverCounts": "Practice that never counts.",
+          "notesByTopic": "Notes and files, by topic.",
+          "nextClass": "Ready for the next class."
+        },
+        "laptop": {
+          "title": "Normalisation quiz",
+          "status": "Ended · Results released",
+          "turn": "Turn into practice",
+          "done": "In revision: 10 questions",
+          "questions": {
+            "q3": "3. Explain why a table with a composite key can fail second normal form.",
+            "q4": "4. Which normal form removes partial dependencies on a composite key?",
+            "q5": "5. Which key uniquely identifies each row of a table?",
+            "q6": "6. What does a foreign key refer to?"
+          },
+          "more": "and 6 more questions"
+        },
+        "fly": "Question {n}",
+        "phone": {
+          "intro": {
+            "eyebrow": "Practice · never counted",
+            "title": "Normalisation",
+            "p1": "10 questions from this morning's test. No timer, and the answer after each one.",
+            "p2": "Your lecturer does not see who practised or how they did.",
+            "start": "Start practising"
+          },
+          "question": {
+            "number": "Practice · question {n} of {total}",
+            "text": "Which normal form removes partial dependencies on a composite key?",
+            "o1": "First normal form",
+            "o2": "Second normal form",
+            "o3": "Third normal form",
+            "answer": "Second normal form.",
+            "why": "A partial dependency is a column that depends on only part of a composite key.",
+            "next": "Next question"
+          },
+          "done": {
+            "eyebrow": "Practice round done",
+            "score": "8 / 10",
+            "note": "Nothing here counts toward your CA. Go again whenever you like.",
+            "again": "Practise again"
+          }
+        },
+        "notes": {
+          "course": "Database Systems · Topic 4",
+          "kind": "Notes and files",
+          "title": "Normalisation",
+          "excerptBefore": "A table is in second normal form when it is in first normal form and has no ",
+          "excerptHit": "partial dependency",
+          "excerptAfter": ": every other column depends on the whole key.",
+          "files": {
+            "pdf": {
+              "badge": "PDF",
+              "name": "Normalisation notes.pdf"
+            },
+            "ppt": {
+              "badge": "PPT",
+              "name": "Week 4 slides.pptx"
+            },
+            "link": {
+              "badge": "LINK",
+              "name": "Video: 2NF in six minutes"
+            }
+          }
+        }
+      },
+      "assistant": {
+        "captions": {
+          "ask": "Ask your own assistant.",
+          "reads": "It reads what you can see.",
+          "drafts": "It drafts. You decide.",
+          "nothingSent": "Nothing is sent without you."
+        },
+        "chat": {
+          "title": "Your own AI assistant",
+          "connected": "Clasync connected",
+          "prompt": "Who is slipping in Database Systems? Draft a catch-up test for them.",
+          "tools": {
+            "ca": "Read CA · Database Systems · HND 2",
+            "attendance": "Read attendance · 6 classes",
+            "draft": "Saved draft test · 10 questions"
+          },
+          "reply": "Mbarga Joel is at 6 of 30. He missed CA 1 and four check-ins. A catch-up test for him is saved as a draft. Nothing has gone to students.",
+          "draftLabel": "Draft",
+          "draftTitle": "Catch-up: Normalisation quiz",
+          "draftNote": "waiting for you in Clasync"
+        },
+        "laptop": {
+          "title": "Database Systems · HND 2 · Tests",
+          "count": "2 tests",
+          "first": {
+            "title": "Normalisation quiz",
+            "note": "CA 1 · ended · results released",
+            "chip": "Released"
+          },
+          "catchUp": {
+            "title": "Catch-up: Normalisation quiz",
+            "draftNote": "Draft from your assistant · 10 questions · only Mbarga Joel",
+            "startedNote": "Started by you · 10 questions · only Mbarga Joel sees it",
+            "start": "Start catch-up",
+            "started": "Started"
+          },
+          "foot": "Drafts stay here until you start or publish them."
+        }
+      }
+    },
+    "schools": {
+      "title": "Bring your whole department.",
+      "body": "When every lecturer uses Clasync, attendance is checked the same way, the CA follows the same rules, and students find all their courses in one place.",
+      "talk": "Talk to us",
+      "link": "Clasync for schools",
+      "cards": {
+        "c1": {
+          "level": "HND 1",
+          "name": "Software Engineering",
+          "meta": "44 students · 6 courses"
+        },
+        "c2": {
+          "level": "HND 2",
+          "name": "Networks and Security",
+          "meta": "38 students · 7 courses"
+        },
+        "c3": {
+          "level": "HND 2",
+          "name": "Software Engineering",
+          "meta": "41 students · 6 courses"
+        },
+        "c4": {
+          "level": "BTS 1",
+          "name": "Accounting",
+          "meta": "52 students · 8 courses"
+        },
+        "c5": {
+          "level": "Degree 3",
+          "name": "Computer Science",
+          "meta": "29 students · 5 courses"
+        }
+      },
+      "facts": {
+        "attendance": {
+          "title": "Attendance you can trust",
+          "body": "A code that changes every minute, plus a check that the student is on campus."
+        },
+        "ca": {
+          "title": "The same CA everywhere",
+          "body": "One set of rules, worked out by itself and exported to Excel."
+        },
+        "shared": {
+          "title": "Classes shared, marks private",
+          "body": "Colleagues who teach the same class share its student list, and nothing else."
+        }
+      }
+    },
+    "questions": {
+      "meta": {
+        "title": "Questions",
+        "description": "Straight answers about who sees marks, what the AI can do, cheating in tests, weak connections and installing Clasync."
+      },
+      "title": "Straight answers.",
+      "intro": "The things lecturers ask us most.",
+      "items": {
+        "marks": {
+          "q": "Who can see my students' marks?",
+          "a": "Only you. Colleagues who teach the same class share its student list and nothing else, and each student sees only their own marks."
+        },
+        "ai": {
+          "q": "Can the AI send anything to my students?",
+          "a": "No. Whatever your assistant writes and every suggested mark is a draft. Only you publish, start a test or release results."
+        },
+        "cheating": {
+          "q": "Does Clasync stop cheating in tests?",
+          "a": "No browser can lock a phone. Clasync records every time a student leaves the test, ends it after the number of exits you allow, and leaves the decision to you."
+        },
+        "connection": {
+          "q": "What if a student's connection drops mid-test?",
+          "a": "Their answers stay on the phone and sync when the connection returns. The timer runs on the server, so a refresh doesn't reset it."
+        },
+        "install": {
+          "q": "Do students need to install an app?",
+          "a": "No. Clasync runs in the phone's browser, and photos are shrunk before upload to save data. Installing it is optional."
+        }
+      }
+    },
+    "theme": {
+      "toDark": "Switch to dark mode",
+      "toLight": "Switch to light mode"
+    }
   }
 }

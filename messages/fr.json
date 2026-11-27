@@ -4045,5 +4045,851 @@
       "badCode": "This code has expired or was already used. Tap Connect WhatsApp in Clasync again. / Ce code a expiré ou a déjà servi. Touchez à nouveau Connecter WhatsApp dans Clasync.",
       "stopped": "Les alertes WhatsApp sont arrêtées. Reconnectez-vous quand vous voulez depuis les paramètres de Clasync."
     }
+  },
+  "site": {
+    "nav": {
+      "main": "Principale",
+      "home": "Accueil Clasync",
+      "features": "Fonctionnalités",
+      "forSchools": "Pour les établissements",
+      "schoolsTag": "Départements",
+      "schoolsHint": "Équipez tout votre département.",
+      "signIn": "Se connecter",
+      "getStarted": "Commencer",
+      "dashboard": "Tableau de bord",
+      "openMenu": "Ouvrir le menu",
+      "closeMenu": "Fermer le menu",
+      "language": "Langue"
+    },
+    "footer": {
+      "tagline": "Présences, devoirs, tests et notes pour les enseignants qui ont plusieurs classes, dans un ou plusieurs établissements.",
+      "columns": {
+        "features": "Fonctionnalités",
+        "clasync": "Clasync",
+        "company": "Entreprise",
+        "legal": "Légal"
+      },
+      "links": {
+        "attendance": "Présences",
+        "tests": "Tests",
+        "marking": "Correction",
+        "ca": "CC",
+        "revision": "Cours et révision",
+        "assistant": "Assistant IA",
+        "forSchools": "Pour les établissements",
+        "whatsNew": "Nouveautés",
+        "questions": "Questions",
+        "about": "À propos",
+        "contact": "Contact",
+        "support": "Assistance",
+        "privacy": "Confidentialité",
+        "terms": "Conditions",
+        "security": "Sécurité"
+      },
+      "copyright": "© {year} Clasync. Tous droits réservés.",
+      "languages": "English & français"
+    },
+    "home": {
+      "meta": {
+        "title": "Clasync : présences, tests et notes pour les enseignants",
+        "description": "Les présences en moins d'une minute, des tests sur le téléphone des étudiants et un CC qui se calcule tout seul. Pour les enseignants qui ont plusieurs classes, en français et en anglais."
+      },
+      "hero": {
+        "line1": "Vous enseignez.",
+        "line2": "Clasync s'occupe",
+        "line3": "du reste.",
+        "lede": "Les présences en moins d'une minute. Des tests sur le téléphone des étudiants. Des notes qui se calculent toutes seules.",
+        "ledeMore": "Pour les enseignants qui ont plusieurs classes, en français et en anglais.",
+        "lecturerCta": "Commencer comme enseignant",
+        "studentCta": "Rejoindre comme étudiant",
+        "fine": "Rien à installer. Fonctionne sur tout téléphone, même avec une connexion faible.",
+        "scrollCue": "Faites défiler pour commencer le cours"
+      },
+      "grid": {
+        "title": "Tout ce qu'il faut à une classe.",
+        "go": "Voir comment ça marche",
+        "attendance": {
+          "facts": {
+            "f1": "Deux pointages",
+            "f2": "Un compteur en direct",
+            "f3": "Sur le campus seulement"
+          },
+          "viz": {
+            "code": "K7XM4P",
+            "enter": "Saisissez ce code",
+            "count": "38 sur 41 présents"
+          }
+        },
+        "tests": {
+          "facts": {
+            "f1": "Personne ne voit une question en avance",
+            "f2": "Le choix multiple se corrige tout seul",
+            "f3": "Un chrono sur le serveur"
+          },
+          "viz": {
+            "progress": "Question 4 sur 10",
+            "timer": "18:42",
+            "o1": "Première forme normale",
+            "o2": "Deuxième forme normale",
+            "o3": "Troisième forme normale"
+          }
+        },
+        "marking": {
+          "facts": {
+            "f1": "Une question à la fois",
+            "f2": "Pas de « tout accepter »",
+            "f3": "Les copies manuscrites aussi"
+          },
+          "viz": {
+            "mark": "2 / 3",
+            "chip": "Suggérée",
+            "why": "Cite la clé, mais ne donne pas d'exemple.",
+            "confirm": "Confirmer 2",
+            "pick": "ou choisir une note"
+          }
+        },
+        "ca": {
+          "facts": {
+            "f1": "Votre propre répartition",
+            "f2": "Poids et meilleurs résultats",
+            "f3": "La participation en un geste"
+          },
+          "viz": {
+            "score": "24,5",
+            "outOf": "sur 30"
+          }
+        },
+        "revision": {
+          "facts": {
+            "f1": "Des thèmes dans votre ordre",
+            "f2": "Écrivez une fois",
+            "f3": "Un entraînement qui ne compte jamais"
+          },
+          "viz": {
+            "eyebrow": "Entraînement · jamais compté",
+            "o1": "Première forme normale",
+            "o2": "Deuxième forme normale",
+            "note": "Une dépendance partielle dépend d'une partie de la clé."
+          }
+        },
+        "assistant": {
+          "facts": {
+            "f1": "Il consulte",
+            "f2": "Il rédige",
+            "f3": "Ce qu'il ne fait jamais"
+          },
+          "viz": {
+            "prompt": "Qui décroche en Bases de données ?",
+            "reply": "Mbarga Joel en est à 6 sur 30.",
+            "draft": "Brouillon · Test de rattrapage"
+          }
+        }
+      },
+      "cta": {
+        "line1": "Commencez avec",
+        "line2": "votre prochain cours.",
+        "create": "Créer votre compte",
+        "signIn": "Se connecter",
+        "note": "Ajoutez votre établissement, partagez le code de la classe, lancez un pointage."
+      }
+    },
+    "features": {
+      "shared": {
+        "crumb": "Fonctionnalités",
+        "startLecturer": "Commencer comme enseignant",
+        "backHome": "Retour à l'accueil",
+        "whatYouGet": "Ce que vous obtenez.",
+        "nextLabel": "La suite du cours :"
+      },
+      "attendance": {
+        "time": "08:00",
+        "name": "Présences",
+        "title": "Un code qui change chaque minute.",
+        "sub": "Les étudiants saisissent le code affiché au projecteur. Personne ne pointe pour un ami resté chez lui.",
+        "meta": {
+          "title": "Des présences avec un code qui change",
+          "description": "Faites pointer les étudiants avec un code au projecteur qui change chaque minute. Deux pointages par cours, un compteur en direct et un rappel sur WhatsApp pour ceux qui manquent."
+        },
+        "points": {
+          "p1": {
+            "title": "Deux pointages",
+            "body": "Un au début et un à la fin du cours. Les étudiants qui font les deux sont marqués présents."
+          },
+          "p2": {
+            "title": "Un compteur en direct",
+            "body": "Vous ouvrez et fermez chaque pointage et vous regardez le compteur monter."
+          },
+          "p3": {
+            "title": "Sur le campus seulement",
+            "body": "Si vous l'activez, les étudiants doivent être près de l'établissement pour pointer."
+          },
+          "p4": {
+            "title": "Des corrections, avec trace",
+            "body": "Modifiez n'importe quelle présence à la main. Clasync garde la trace de qui l'a changée."
+          },
+          "p5": {
+            "title": "Un rappel sur WhatsApp",
+            "body": "Au bout de trois minutes, ceux qui manquent encore reçoivent un rappel."
+          }
+        }
+      },
+      "tests": {
+        "time": "08:20",
+        "name": "Tests",
+        "title": "Des tests en classe, sur leur téléphone.",
+        "sub": "Préparez le test une fois et partagez son lien. Il ne s'ouvre que lorsque vous appuyez sur Lancer.",
+        "meta": {
+          "title": "Des tests en classe, sur téléphone",
+          "description": "Préparez un test une fois et passez-le en classe sur le téléphone des étudiants. Un chrono sur le serveur, les sorties enregistrées, le choix multiple corrigé pour vous et des rattrapages pour ceux qui l'ont manqué."
+        },
+        "points": {
+          "p1": {
+            "title": "Personne ne voit une question en avance",
+            "body": "Programmez-le à l'avance. Il s'ouvre quand vous le lancez en classe."
+          },
+          "p2": {
+            "title": "Le choix multiple se corrige tout seul",
+            "body": "Les réponses courtes vous arrivent avec une note proposée."
+          },
+          "p3": {
+            "title": "Un chrono sur le serveur",
+            "body": "Un rechargement ou une coupure ne fait rien perdre. Les réponses se synchronisent au retour de la connexion."
+          },
+          "p4": {
+            "title": "Chaque sortie est enregistrée",
+            "body": "Vous choisissez le nombre de sorties autorisées, et vous pouvez laisser un étudiant revenir."
+          },
+          "p5": {
+            "title": "Des rattrapages",
+            "body": "Redonnez un test manqué, uniquement aux étudiants qui l'ont manqué."
+          }
+        }
+      },
+      "marking": {
+        "time": "09:00",
+        "name": "Correction",
+        "title": "Corrigé avant de plier bagage.",
+        "sub": "Chaque réponse courte arrive avec une note proposée à partir de votre propre barème. Vous confirmez chacune.",
+        "meta": {
+          "title": "Une correction avec des notes proposées",
+          "description": "Les réponses courtes arrivent avec une note proposée à partir de votre propre barème, et vous confirmez chacune. Les devoirs aussi, y compris les photos de travail manuscrit."
+        },
+        "points": {
+          "p1": {
+            "title": "Une question à la fois",
+            "body": "Corrigez une question pour toute la classe, avec les noms masqués sauf si vous les affichez."
+          },
+          "p2": {
+            "title": "Pas de « tout accepter »",
+            "body": "Rien n'est définitif tant que vous n'avez pas confirmé ou choisi une autre note."
+          },
+          "p3": {
+            "title": "Les copies manuscrites aussi",
+            "body": "Les notes proposées pour les devoirs lisent les réponses tapées, les PDF et les photos de pages manuscrites."
+          },
+          "p4": {
+            "title": "Les étudiants ne voient que votre note",
+            "body": "Une proposition n'est jamais montrée à un étudiant."
+          },
+          "p5": {
+            "title": "Une publication groupée",
+            "body": "Publiez tous les résultats d'un coup. Chaque étudiant ne voit que les siens."
+          }
+        }
+      },
+      "ca": {
+        "time": "09:10",
+        "name": "CC",
+        "title": "Le CC se calcule tout seul.",
+        "sub": "Décidez une fois de la composition du CC. Chaque note reste à jour au fil du travail.",
+        "meta": {
+          "title": "Un CC qui se calcule tout seul",
+          "description": "Fixez une fois la composition du CC et Clasync garde chaque note à jour à partir des présences, des devoirs, des tests et de la participation. Exportez vers Excel quand vous voulez."
+        },
+        "points": {
+          "p1": {
+            "title": "Votre propre répartition",
+            "body": "Sur 30 par défaut. Répartissez-le entre présences, devoirs, tests et participation."
+          },
+          "p2": {
+            "title": "Poids et meilleurs résultats",
+            "body": "Donnez plus de poids à un élément, et retenez les N meilleurs tests sur M."
+          },
+          "p3": {
+            "title": "La participation en un geste",
+            "body": "Touchez +1 ou −1 à côté d'un nom pendant le cours."
+          },
+          "p4": {
+            "title": "Qui décroche",
+            "body": "Vous voyez toute la classe. Chaque étudiant ne voit que son propre détail."
+          },
+          "p5": {
+            "title": "Export Excel",
+            "body": "Matricule, nom, chaque composante et le total du CC."
+          }
+        }
+      },
+      "revision": {
+        "time": "Après le cours",
+        "name": "Cours et révision",
+        "title": "Tout le matériel de chaque cours, au même endroit.",
+        "sub": "Notes, fichiers et questions d'entraînement par thème, consultables depuis un téléphone.",
+        "meta": {
+          "title": "Cours et révision par thème",
+          "description": "Gardez les notes, les fichiers et les questions d'entraînement de chaque thème au même endroit. Les étudiants s'entraînent sur leur téléphone, et rien de ce qu'ils font à l'entraînement ne compte dans le CC."
+        },
+        "points": {
+          "p1": {
+            "title": "Des thèmes dans votre ordre",
+            "body": "Chacun contient des notes, des fichiers (PDF, Word, PowerPoint) et des liens."
+          },
+          "p2": {
+            "title": "Écrivez une fois",
+            "body": "Partagez une note avec vos autres cours. Modifiez-la une fois et elle change partout."
+          },
+          "p3": {
+            "title": "Un entraînement qui ne compte jamais",
+            "body": "Sans chrono, avec une correction immédiate. Vous ne voyez pas qui s'est entraîné."
+          },
+          "p4": {
+            "title": "Du test à l'entraînement",
+            "body": "Un clic transforme un test terminé en révision."
+          }
+        }
+      },
+      "assistant": {
+        "time": "À tout moment",
+        "name": "Assistant IA",
+        "title": "Votre propre assistant IA, connecté à vos classes.",
+        "sub": "Connectez Claude, ChatGPT ou un autre outil MCP. Il agit en votre nom, et tout ce qu'il rédige reste un brouillon.",
+        "meta": {
+          "title": "Votre propre assistant IA",
+          "description": "Connectez Claude, ChatGPT ou un autre assistant MCP à vos classes. Il lit ce que vous voyez et rédige le travail. Vous seul publiez, lancez les tests ou diffusez les notes."
+        },
+        "points": {
+          "p1": {
+            "title": "Il consulte",
+            "body": "Vos cours et listes d'étudiants, présences, CC, tests et résultats, et notes."
+          },
+          "p2": {
+            "title": "Il rédige",
+            "body": "Devoirs, tests, notes, questions de révision et notes proposées."
+          },
+          "p3": {
+            "title": "Ce qu'il ne fait jamais",
+            "body": "Publier, diffuser des notes, lancer un test ou écrire à un étudiant."
+          },
+          "p4": {
+            "title": "Connecté en une minute",
+            "body": "Copiez l'URL du connecteur dans les paramètres et ajoutez-la à votre assistant."
+          }
+        }
+      }
+    },
+    "scene": {
+      "shared": {
+        "projectorLabel": "Le projecteur de la salle, avec un code de pointage de six caractères et le nombre d'étudiants qui ont pointé",
+        "laptopLabel": "L'ordinateur de l'enseignant sur le suivi en direct d'un test : qui compose, qui est sorti, et combien ont rendu",
+        "phoneLabel": "Le téléphone d'un étudiant sur l'écran de pointage de Clasync",
+        "laptopAlt": "L'ordinateur de l'enseignant",
+        "rail": {
+          "checkIn": {
+            "time": "08:00",
+            "label": "Pointage"
+          },
+          "test": {
+            "time": "08:20",
+            "label": "Test"
+          },
+          "marking": {
+            "time": "09:00",
+            "label": "Correction"
+          },
+          "ca": {
+            "time": "09:10",
+            "label": "CC"
+          },
+          "revision": {
+            "time": "Après",
+            "label": "Révision"
+          },
+          "assistant": {
+            "time": "À tout moment",
+            "label": "Assistant IA"
+          }
+        }
+      },
+      "checkIn": {
+        "captions": {
+          "codeUp": "Le code s'affiche.",
+          "typeIn": "Ils le saisissent.",
+          "present": "Présent. Dix secondes."
+        },
+        "projector": {
+          "course": "Bases de données · HND 2",
+          "status": "Pointage ouvert",
+          "enter": "Enter this code · Entrez ce code",
+          "of": "sur {total} présents"
+        },
+        "phone": {
+          "title": "Pointer",
+          "desc": "Saisissez le code que votre enseignant affiche à l'écran.",
+          "course": "Bases de données",
+          "badge": "Début",
+          "closes": "Ferme à {time}",
+          "codeLabel": "Code affiché à l'écran",
+          "hint": "6 lettres et chiffres. Il change toutes les minutes.",
+          "button": "Pointer",
+          "doneTitle": "Pointé",
+          "doneSub": "Bases de données, {time}. Un dernier pointage à la fin du cours et vous êtes marqué présent."
+        },
+        "seats": {
+          "label": "{here} sur {total} présents.",
+          "note": "Les trois absents reçoivent un rappel sur WhatsApp à {time}.",
+          "chipsLabel": "{total} étudiants : {here} ont pointé, {away} pas encore"
+        }
+      },
+      "test": {
+        "captions": {
+          "startRoom": "Un geste lance toute la salle.",
+          "saved": "Chaque réponse est enregistrée.",
+          "offline": "Pas de réseau ? Rien n'est perdu.",
+          "exitLogged": "Quitter le test est enregistré.",
+          "mcqMarks": "Le choix multiple se corrige tout seul."
+        },
+        "laptop": {
+          "course": "Bases de données · HND 2 · CC 1",
+          "title": "Quiz normalisation",
+          "start": "Lancer le test",
+          "timeLeft": "Temps restant",
+          "mcqMarked": "Choix multiple corrigé",
+          "joined": "Connectés",
+          "working": "Composent",
+          "handedIn": "Copies rendues",
+          "endedForLeaving": "Arrêtés pour sortie",
+          "of": "sur {total}",
+          "columns": {
+            "student": "Étudiant",
+            "status": "Statut",
+            "answers": "Réponses",
+            "exits": "Sorties"
+          },
+          "status": {
+            "waiting": "En attente",
+            "working": "Compose",
+            "away": "Absent",
+            "handedIn": "Copie rendue",
+            "notJoined": "Pas connecté"
+          },
+          "answersOf": "{answered} / {total}"
+        },
+        "wire": {
+          "noConnection": "Pas de connexion"
+        },
+        "phone": {
+          "title": "Quiz normalisation",
+          "sub": "Bases de données · CC 1",
+          "wait": {
+            "eyebrow": "En attente du début",
+            "p1": "Votre enseignant lance le test pour tout le monde. La première question s'ouvre ici d'elle-même.",
+            "p2": "Vos réponses sont enregistrées sur cet appareil au fur et à mesure."
+          },
+          "question": {
+            "number": "Question {n} sur {total}",
+            "q4": {
+              "text": "Quelle forme normale élimine les dépendances partielles envers une clé composée ?",
+              "o1": "Première forme normale",
+              "o2": "Deuxième forme normale",
+              "o3": "Troisième forme normale",
+              "o4": "Forme normale de Boyce-Codd"
+            },
+            "q5": {
+              "text": "Quelle clé identifie de façon unique chaque ligne d'une table ?",
+              "o1": "Clé étrangère",
+              "o2": "Index secondaire",
+              "o3": "Clé primaire",
+              "o4": "Colonne de substitution"
+            },
+            "saved": "Enregistré",
+            "savedOffline": "Enregistré sur cet appareil · en attente de connexion",
+            "next": "Suivante",
+            "handIn": "Remettre"
+          },
+          "done": {
+            "title": "Copie rendue",
+            "p1": "Votre résultat arrive quand votre enseignant le publie.",
+            "p2": "10 questions sur 10 répondues. 1 sortie enregistrée."
+          },
+          "net": {
+            "offline": "Pas de connexion. Vos réponses sont enregistrées sur cet appareil.",
+            "back": "De nouveau en ligne. Tout est enregistré.",
+            "exit": "Vous avez quitté le test : sortie 1 sur 3. Vos réponses sont enregistrées."
+          },
+          "otherApp": {
+            "group": "Groupe HND 2",
+            "incoming": "Numéro 5, quelqu'un ?",
+            "outgoing": "Pas maintenant. Test."
+          }
+        }
+      },
+      "marking": {
+        "captions": {
+          "answerReaches": "Sa réponse vous parvient.",
+          "againstGuide": "Comparée à votre barème.",
+          "youDecide": "Vous décidez. Toujours.",
+          "releaseReady": "Publiez quand vous êtes prêt."
+        },
+        "phone": {
+          "answers": {
+            "eyebrow": "Vos réponses",
+            "label": "Question 3 sur 10 · réponse courte",
+            "question": "Expliquez pourquoi une table à clé composée peut ne pas respecter la deuxième forme normale.",
+            "answer": "« Parce que certaines colonnes dépendent d'une partie seulement de la clé, et non de toute la clé, donc les mêmes données se répètent. »",
+            "status": "Rendu à {time}. En attente de votre enseignant."
+          },
+          "result": {
+            "eyebrow": "Résultat publié",
+            "choice": "Choix multiple",
+            "short": "Réponses courtes",
+            "quote": "« Donnez un exemple la prochaine fois que vous expliquez la 2FN. »",
+            "review": "Revoir vos réponses"
+          },
+          "notification": "Clasync : votre résultat pour Quiz normalisation est publié. Touchez pour le voir."
+        },
+        "laptop": {
+          "mark": {
+            "title": "Quiz normalisation",
+            "status": "Correction des réponses courtes",
+            "progress": "{count} sur {total} confirmées",
+            "question": "Question 3 · 3 points",
+            "prompt": "Expliquez pourquoi une table à clé composée peut ne pas respecter la deuxième forme normale.",
+            "guideTitle": "Votre barème",
+            "guideBody": "1 pour nommer la clé composée, 1 pour la dépendance partielle, 1 pour un exemple.",
+            "hidden": "Les noms sont masqués pendant la correction.",
+            "student": "Étudiant {n}",
+            "mark": "{mark} / {max}",
+            "suggested": "Suggérée",
+            "confirm": "Confirmer {mark}",
+            "confirmed": "Confirmé",
+            "orPick": "ou choisir",
+            "answers": {
+              "a1": {
+                "text": "« Parce que certaines colonnes dépendent d'une partie seulement de la clé, et non de toute la clé, donc les mêmes données se répètent. »",
+                "why": "Cite la dépendance partielle et la clé, mais ne donne pas d'exemple."
+              },
+              "a2": {
+                "text": "« Une clé composée a deux colonnes ou plus. Si une colonne dépend d'une seule d'entre elles, comme le titre d'un cours dépend du code du cours, la table n'est pas en 2FN. »",
+                "why": "Cite la clé et la dépendance partielle, et donne un exemple."
+              },
+              "a3": {
+                "text": "« Elle échoue parce que la table a des groupes répétitifs dans une colonne. »",
+                "why": "Cela décrit la première forme normale, donc une seule note est proposée."
+              }
+            }
+          },
+          "card": {
+            "yourAnswer": "Votre réponse",
+            "question": "Question 3 · 3 points",
+            "prompt": "Expliquez pourquoi une table à clé composée peut ne pas respecter la deuxième forme normale.",
+            "answer": "« Parce que certaines colonnes dépendent d'une partie seulement de la clé, et non de toute la clé, donc les mêmes données se répètent. »",
+            "guide": {
+              "g1": "Nomme la clé composée",
+              "g2": "Explique la dépendance partielle",
+              "g3": "Donne un exemple"
+            },
+            "mark": "{mark} / {max}",
+            "suggested": "Suggérée",
+            "confirmedByYou": "Confirmée par vous",
+            "commentLabel": "Votre commentaire pour l'étudiant",
+            "comment": "Donnez un exemple la prochaine fois que vous expliquez la 2FN.",
+            "confirm": "Confirmer {mark}",
+            "confirmed": "Confirmé",
+            "orPick": "ou choisir"
+          },
+          "assignment": {
+            "title": "Schéma entité-association d'une bibliothèque",
+            "status": "Devoir · 20 points",
+            "from": "{name} · une photo de sa page",
+            "paper": {
+              "l1": "Schéma E-A : Bibliothèque",
+              "l2": "Livre (ISBN, titre, année)",
+              "l3": "Membre (numMembre, nom)",
+              "l4": "Prêt (numPrêt, date,",
+              "l5": "numMembre, ISBN)",
+              "l6": "1 membre → plusieurs prêts",
+              "l7": "1 prêt → 1 livre"
+            },
+            "readFrom": "Lu sur la photo",
+            "mark": "15 / 20",
+            "suggested": "Suggérée",
+            "why": "Les entités et les clés sont justes. Le lien entre Livre et Auteur manque, et seul le côté prêt indique le nombre.",
+            "use": "Utiliser 15",
+            "change": "ou la modifier"
+          },
+          "release": {
+            "title": "Quiz normalisation · Résultats",
+            "marked": "38 sur 38 corrigées",
+            "average": "Moyenne de la classe",
+            "averageValue": "14,2 / 20",
+            "button": "Publier les résultats",
+            "released": "Publié",
+            "waiting": "Les étudiants ne voient rien tant que vous n'avez pas publié.",
+            "told": "38 étudiants prévenus par e-mail, WhatsApp et notification."
+          }
+        }
+      },
+      "ca": {
+        "captions": {
+          "herMark": "Son 16 arrive dans son CC.",
+          "addsUp": "Il se calcule tout seul.",
+          "slipping": "Vous voyez qui décroche.",
+          "excel": "Un clic vers Excel."
+        },
+        "card": {
+          "outOf": "CC sur 30",
+          "total": "/ 30",
+          "onTrack": "En bonne voie",
+          "attendance": {
+            "label": "Présences",
+            "note": "6 cours sur 6, les deux pointages"
+          },
+          "assignments": {
+            "label": "Devoirs",
+            "note": "2 rendus, dont 1 en retard"
+          },
+          "tests": {
+            "label": "Tests",
+            "pending": "CC 1 pas encore publié",
+            "counted": "CC 1 : 16 / 20, compté 8 sur 10"
+          },
+          "participation": {
+            "label": "Participation",
+            "note": "touchés à côté de son nom en classe"
+          }
+        },
+        "slip": {
+          "chip": "Décroche",
+          "text": "A manqué le CC 1 et quatre pointages sur six.",
+          "action": "Donner un test de rattrapage",
+          "note": "il sera le seul à le voir"
+        },
+        "excel": {
+          "tag": "XLSX",
+          "fileName": "CC Bases de données HND 2.xlsx",
+          "contents": "Matricule, nom, chaque composante et le total"
+        },
+        "laptop": {
+          "title": "Bases de données · HND 2 · CC sur 30",
+          "export": "Exporter vers Excel",
+          "exported": "Exporté",
+          "columns": {
+            "student": "Étudiant",
+            "attendance": "Prés.",
+            "assignments": "Dev.",
+            "tests": "Tests",
+            "participation": "Part.",
+            "ca": "CC"
+          }
+        },
+        "phone": {
+          "eyebrow": "Votre CC · Bases de données",
+          "total": "24,5 / 30",
+          "attendance": "Présences",
+          "assignments": "Devoirs",
+          "tests": "Tests",
+          "participation": "Participation",
+          "private": "Seuls vous et votre enseignant voyez ceci."
+        }
+      },
+      "revision": {
+        "captions": {
+          "becomesPractice": "Le test devient de l'entraînement.",
+          "neverCounts": "Un entraînement qui ne compte jamais.",
+          "notesByTopic": "Notes et fichiers, par thème.",
+          "nextClass": "Prêt pour le prochain cours."
+        },
+        "laptop": {
+          "title": "Quiz normalisation",
+          "status": "Terminé · Résultats publiés",
+          "turn": "Transformer en entraînement",
+          "done": "En révision : 10 questions",
+          "questions": {
+            "q3": "3. Expliquez pourquoi une table à clé composée peut ne pas respecter la deuxième forme normale.",
+            "q4": "4. Quelle forme normale élimine les dépendances partielles envers une clé composée ?",
+            "q5": "5. Quelle clé identifie de façon unique chaque ligne d'une table ?",
+            "q6": "6. Que désigne une clé étrangère ?"
+          },
+          "more": "et 6 autres questions"
+        },
+        "fly": "Question {n}",
+        "phone": {
+          "intro": {
+            "eyebrow": "Entraînement · jamais compté",
+            "title": "Normalisation",
+            "p1": "10 questions du test de ce matin. Sans chrono, et avec la réponse après chacune.",
+            "p2": "Votre enseignant ne voit pas qui s'est entraîné ni ses résultats.",
+            "start": "Commencer l'entraînement"
+          },
+          "question": {
+            "number": "Entraînement · question {n} sur {total}",
+            "text": "Quelle forme normale élimine les dépendances partielles envers une clé composée ?",
+            "o1": "Première forme normale",
+            "o2": "Deuxième forme normale",
+            "o3": "Troisième forme normale",
+            "answer": "Deuxième forme normale.",
+            "why": "Une dépendance partielle est une colonne qui dépend d'une partie seulement d'une clé composée.",
+            "next": "Question suivante"
+          },
+          "done": {
+            "eyebrow": "Série d'entraînement terminée",
+            "score": "8 / 10",
+            "note": "Rien ici ne compte dans votre CC. Recommencez quand vous voulez.",
+            "again": "S'entraîner encore"
+          }
+        },
+        "notes": {
+          "course": "Bases de données · Thème 4",
+          "kind": "Notes et fichiers",
+          "title": "Normalisation",
+          "excerptBefore": "Une table est en deuxième forme normale quand elle est en première forme normale et n'a aucune ",
+          "excerptHit": "dépendance partielle",
+          "excerptAfter": " : toutes les autres colonnes dépendent de toute la clé.",
+          "files": {
+            "pdf": {
+              "badge": "PDF",
+              "name": "Notes de normalisation.pdf"
+            },
+            "ppt": {
+              "badge": "PPT",
+              "name": "Diapositives semaine 4.pptx"
+            },
+            "link": {
+              "badge": "LIEN",
+              "name": "Vidéo : la 2FN en six minutes"
+            }
+          }
+        }
+      },
+      "assistant": {
+        "captions": {
+          "ask": "Interrogez votre propre assistant.",
+          "reads": "Il lit ce que vous voyez.",
+          "drafts": "Il rédige. Vous décidez.",
+          "nothingSent": "Rien n'est envoyé sans vous."
+        },
+        "chat": {
+          "title": "Votre propre assistant IA",
+          "connected": "Clasync connecté",
+          "prompt": "Qui décroche en Bases de données ? Rédige un test de rattrapage pour eux.",
+          "tools": {
+            "ca": "Lu : CC · Bases de données · HND 2",
+            "attendance": "Lu : présences · 6 cours",
+            "draft": "Brouillon de test enregistré · 10 questions"
+          },
+          "reply": "Mbarga Joel en est à 6 sur 30. Il a manqué le CC 1 et quatre pointages. Un test de rattrapage pour lui est enregistré en brouillon. Rien n'a été envoyé aux étudiants.",
+          "draftLabel": "Brouillon",
+          "draftTitle": "Rattrapage : Quiz normalisation",
+          "draftNote": "vous attend dans Clasync"
+        },
+        "laptop": {
+          "title": "Bases de données · HND 2 · Tests",
+          "count": "2 tests",
+          "first": {
+            "title": "Quiz normalisation",
+            "note": "CC 1 · terminé · résultats publiés",
+            "chip": "Publié"
+          },
+          "catchUp": {
+            "title": "Rattrapage : Quiz normalisation",
+            "draftNote": "Brouillon de votre assistant · 10 questions · pour Mbarga Joel seulement",
+            "startedNote": "Lancé par vous · 10 questions · seul Mbarga Joel le voit",
+            "start": "Lancer le rattrapage",
+            "started": "Lancé"
+          },
+          "foot": "Les brouillons restent ici tant que vous ne les lancez ou ne les publiez pas."
+        }
+      }
+    },
+    "schools": {
+      "title": "Équipez tout votre département.",
+      "body": "Quand tous les enseignants utilisent Clasync, les présences se pointent de la même façon, le CC suit les mêmes règles, et les étudiants retrouvent tous leurs cours au même endroit.",
+      "talk": "Parlons-en",
+      "link": "Clasync pour les établissements",
+      "cards": {
+        "c1": {
+          "level": "HND 1",
+          "name": "Génie logiciel",
+          "meta": "44 étudiants · 6 cours"
+        },
+        "c2": {
+          "level": "HND 2",
+          "name": "Réseaux et sécurité",
+          "meta": "38 étudiants · 7 cours"
+        },
+        "c3": {
+          "level": "HND 2",
+          "name": "Génie logiciel",
+          "meta": "41 étudiants · 6 cours"
+        },
+        "c4": {
+          "level": "BTS 1",
+          "name": "Comptabilité",
+          "meta": "52 étudiants · 8 cours"
+        },
+        "c5": {
+          "level": "Licence 3",
+          "name": "Informatique",
+          "meta": "29 étudiants · 5 cours"
+        }
+      },
+      "facts": {
+        "attendance": {
+          "title": "Des présences fiables",
+          "body": "Un code qui change chaque minute, et une vérification que l'étudiant est sur le campus."
+        },
+        "ca": {
+          "title": "Le même CC partout",
+          "body": "Un seul jeu de règles, calculé tout seul et exporté vers Excel."
+        },
+        "shared": {
+          "title": "Classes partagées, notes privées",
+          "body": "Les collègues qui enseignent à la même classe partagent sa liste d'étudiants, et rien d'autre."
+        }
+      }
+    },
+    "questions": {
+      "meta": {
+        "title": "Questions",
+        "description": "Des réponses franches sur qui voit les notes, ce que l'IA peut faire, la triche pendant les tests, les connexions faibles et l'installation de Clasync."
+      },
+      "title": "Réponses franches.",
+      "intro": "Ce que les enseignants nous demandent le plus.",
+      "items": {
+        "marks": {
+          "q": "Qui peut voir les notes de mes étudiants ?",
+          "a": "Vous seul. Les collègues qui ont la même classe partagent sa liste d'étudiants et rien d'autre, et chaque étudiant ne voit que ses propres notes."
+        },
+        "ai": {
+          "q": "L'IA peut-elle envoyer quelque chose à mes étudiants ?",
+          "a": "Non. Ce que rédige votre assistant et chaque note proposée restent des brouillons. Vous seul publiez, lancez un test ou diffusez les résultats."
+        },
+        "cheating": {
+          "q": "Clasync empêche-t-il la triche pendant les tests ?",
+          "a": "Aucun navigateur ne peut verrouiller un téléphone. Clasync enregistre chaque sortie du test, y met fin après le nombre de sorties que vous autorisez, et vous laisse décider."
+        },
+        "connection": {
+          "q": "Et si la connexion d'un étudiant coupe pendant un test ?",
+          "a": "Ses réponses restent sur le téléphone et se synchronisent au retour de la connexion. Le chrono tourne sur le serveur : un rechargement ne le remet pas à zéro."
+        },
+        "install": {
+          "q": "Les étudiants doivent-ils installer une application ?",
+          "a": "Non. Clasync s'ouvre dans le navigateur du téléphone, et les photos sont réduites avant l'envoi pour économiser les données. L'installer est facultatif."
+        }
+      }
+    },
+    "theme": {
+      "toDark": "Passer en mode sombre",
+      "toLight": "Passer en mode clair"
+    }
   }
 }
