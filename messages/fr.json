@@ -4048,7 +4048,7 @@
   },
   "site": {
     "nav": {
-      "main": "Principale",
+      "main": "Navigation principale",
       "home": "Accueil Clasync",
       "features": "Fonctionnalités",
       "forSchools": "Pour les établissements",
@@ -4268,7 +4268,7 @@
       "marking": {
         "time": "09:00",
         "name": "Correction",
-        "title": "Corrigé avant de plier bagage.",
+        "title": "Corrigé avant de ranger vos affaires.",
         "sub": "Chaque réponse courte arrive avec une note proposée à partir de votre propre barème. Vous confirmez chacune.",
         "meta": {
           "title": "Une correction avec des notes proposées",
@@ -4332,11 +4332,11 @@
       "revision": {
         "time": "Après le cours",
         "name": "Cours et révision",
-        "title": "Tout le matériel de chaque cours, au même endroit.",
-        "sub": "Notes, fichiers et questions d'entraînement par thème, consultables depuis un téléphone.",
+        "title": "Tous les supports de chaque cours, au même endroit.",
+        "sub": "Notes, fichiers et questions d'entraînement par thème, avec recherche depuis un téléphone.",
         "meta": {
           "title": "Cours et révision par thème",
-          "description": "Gardez les notes, les fichiers et les questions d'entraînement de chaque thème au même endroit. Les étudiants s'entraînent sur leur téléphone, et rien de ce qu'ils font à l'entraînement ne compte dans le CC."
+          "description": "Gardez les notes de cours, les fichiers et les questions d'entraînement de chaque thème au même endroit. Les étudiants s'entraînent sur leur téléphone, et rien de ce qu'ils font à l'entraînement ne compte dans le CC."
         },
         "points": {
           "p1": {
@@ -4364,20 +4364,20 @@
         "sub": "Connectez Claude, ChatGPT ou un autre outil MCP. Il agit en votre nom, et tout ce qu'il rédige reste un brouillon.",
         "meta": {
           "title": "Votre propre assistant IA",
-          "description": "Connectez Claude, ChatGPT ou un autre assistant MCP à vos classes. Il lit ce que vous voyez et rédige le travail. Vous seul publiez, lancez les tests ou diffusez les notes."
+          "description": "Connectez Claude, ChatGPT ou un autre assistant MCP à vos classes. Il lit ce que vous voyez et rédige le travail. Vous seul publiez, lancez les tests ou diffusez les résultats."
         },
         "points": {
           "p1": {
             "title": "Il consulte",
-            "body": "Vos cours et listes d'étudiants, présences, CC, tests et résultats, et notes."
+            "body": "Vos cours et listes d'étudiants, présences, CC, tests et résultats, et notes de cours."
           },
           "p2": {
             "title": "Il rédige",
-            "body": "Devoirs, tests, notes, questions de révision et notes proposées."
+            "body": "Devoirs, tests, notes de cours, questions de révision et notes proposées."
           },
           "p3": {
             "title": "Ce qu'il ne fait jamais",
-            "body": "Publier, diffuser des notes, lancer un test ou écrire à un étudiant."
+            "body": "Publier, diffuser des résultats, lancer un test ou écrire à un étudiant."
           },
           "p4": {
             "title": "Connecté en une minute",
@@ -4391,7 +4391,6 @@
         "projectorLabel": "Le projecteur de la salle, avec un code de pointage de six caractères et le nombre d'étudiants qui ont pointé",
         "laptopLabel": "L'ordinateur de l'enseignant sur le suivi en direct d'un test : qui compose, qui est sorti, et combien ont rendu",
         "phoneLabel": "Le téléphone d'un étudiant sur l'écran de pointage de Clasync",
-        "laptopAlt": "L'ordinateur de l'enseignant",
         "rail": {
           "checkIn": {
             "time": "08:00",
@@ -4451,10 +4450,10 @@
       },
       "test": {
         "captions": {
-          "startRoom": "Un geste lance toute la salle.",
+          "startRoom": "Un appui lance toute la salle.",
           "saved": "Chaque réponse est enregistrée.",
           "offline": "Pas de réseau ? Rien n'est perdu.",
-          "exitLogged": "Quitter le test est enregistré.",
+          "exitLogged": "Chaque sortie du test est enregistrée.",
           "mcqMarks": "Le choix multiple se corrige tout seul."
         },
         "laptop": {
@@ -4554,7 +4553,7 @@
             "quote": "« Donnez un exemple la prochaine fois que vous expliquez la 2FN. »",
             "review": "Revoir vos réponses"
           },
-          "notification": "Clasync : votre résultat pour Quiz normalisation est publié. Touchez pour le voir."
+          "notification": "Clasync : votre résultat pour « Quiz normalisation » est publié. Touchez pour le voir."
         },
         "laptop": {
           "mark": {
@@ -4589,6 +4588,7 @@
           },
           "card": {
             "yourAnswer": "Votre réponse",
+            "student": "Étudiant {n}",
             "question": "Question 3 · 3 points",
             "prompt": "Expliquez pourquoi une table à clé composée peut ne pas respecter la deuxième forme normale.",
             "answer": "« Parce que certaines colonnes dépendent d'une partie seulement de la clé, et non de toute la clé, donc les mêmes données se répètent. »",
@@ -4651,7 +4651,7 @@
           "onTrack": "En bonne voie",
           "attendance": {
             "label": "Présences",
-            "note": "6 cours sur 6, les deux pointages"
+            "note": "6 séances sur 6, les deux pointages"
           },
           "assignments": {
             "label": "Devoirs",
@@ -4780,7 +4780,7 @@
         "chat": {
           "title": "Votre propre assistant IA",
           "connected": "Clasync connecté",
-          "prompt": "Qui décroche en Bases de données ? Rédige un test de rattrapage pour eux.",
+          "prompt": "Qui décroche en Bases de données ? Rédigez un test de rattrapage pour eux.",
           "tools": {
             "ca": "Lu : CC · Bases de données · HND 2",
             "attendance": "Lu : présences · 6 cours",
@@ -4806,13 +4806,13 @@
             "start": "Lancer le rattrapage",
             "started": "Lancé"
           },
-          "foot": "Les brouillons restent ici tant que vous ne les lancez ou ne les publiez pas."
+          "foot": "Les brouillons restent ici tant que vous ne les avez pas lancés ou publiés."
         }
       }
     },
     "schools": {
       "title": "Équipez tout votre département.",
-      "body": "Quand tous les enseignants utilisent Clasync, les présences se pointent de la même façon, le CC suit les mêmes règles, et les étudiants retrouvent tous leurs cours au même endroit.",
+      "body": "Quand tous les enseignants utilisent Clasync, le pointage se fait de la même façon, le CC suit les mêmes règles, et les étudiants retrouvent tous leurs cours au même endroit.",
       "talk": "Parlons-en",
       "link": "Clasync pour les établissements",
       "cards": {
@@ -4867,7 +4867,7 @@
       "items": {
         "marks": {
           "q": "Qui peut voir les notes de mes étudiants ?",
-          "a": "Vous seul. Les collègues qui ont la même classe partagent sa liste d'étudiants et rien d'autre, et chaque étudiant ne voit que ses propres notes."
+          "a": "Vous seul. Les collègues qui enseignent à la même classe partagent sa liste d'étudiants et rien d'autre, et chaque étudiant ne voit que ses propres notes."
         },
         "ai": {
           "q": "L'IA peut-elle envoyer quelque chose à mes étudiants ?",

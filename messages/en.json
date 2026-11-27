@@ -4391,7 +4391,6 @@
         "projectorLabel": "The classroom projector showing a six-character check-in code and how many students have checked in",
         "laptopLabel": "The lecturer's laptop on the live view of a test: who is working, who is away, and how many have handed in",
         "phoneLabel": "A student's phone on the Clasync check-in screen",
-        "laptopAlt": "The lecturer's laptop",
         "rail": {
           "checkIn": {
             "time": "08:00",
@@ -4589,6 +4588,7 @@
           },
           "card": {
             "yourAnswer": "Your answer",
+            "student": "Student {n}",
             "question": "Question 3 · 3 marks",
             "prompt": "Explain why a table with a composite key can fail second normal form.",
             "answer": "“Because some columns depend on only part of the key, not the whole key, so the same data repeats.”",
