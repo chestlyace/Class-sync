@@ -9,6 +9,7 @@ import {
   markingNoticeText,
   markingState,
 } from './marking-state'
+import { REVISION_CURSOR, REVISION_LAPTOP_SCREENS, REVISION_PHONE_VIEWS, revisionState } from './revision-state'
 import { inRanges, stepAt } from './steps'
 import { markTimes } from './taps'
 import {
@@ -33,11 +34,11 @@ export const RAIL_ENDS: readonly number[] = [10.6, 20.6, 29.9, 37.9, 46.9]
 
 // What several chapters share, in time order: each chapter adds its steps and windows.
 /** The screen on her phone after check-in (the test runner's data-view). */
-const PHONE_VIEWS = [...TEST_PHONE_VIEWS, ...MARKING_PHONE_VIEWS, ...CA_PHONE_VIEWS]
+const PHONE_VIEWS = [...TEST_PHONE_VIEWS, ...MARKING_PHONE_VIEWS, ...CA_PHONE_VIEWS, ...REVISION_PHONE_VIEWS]
 /** The screen on the lecturer's laptop (data-screen). */
-const LAPTOP_SCREENS = [...TEST_LAPTOP_SCREENS, ...MARKING_LAPTOP_SCREENS, ...CA_LAPTOP_SCREENS]
+const LAPTOP_SCREENS = [...TEST_LAPTOP_SCREENS, ...MARKING_LAPTOP_SCREENS, ...CA_LAPTOP_SCREENS, ...REVISION_LAPTOP_SCREENS]
 /** When the lecturer's cursor is on the laptop's screen. */
-const CURSOR = [...TEST_CURSOR, ...MARKING_CURSOR, ...CA_CURSOR]
+const CURSOR = [...TEST_CURSOR, ...MARKING_CURSOR, ...CA_CURSOR, ...REVISION_CURSOR]
 /** The notices at the top of the test runner. */
 const NOTICES = [...TEST_NOTICES, ...MARKING_NOTICES]
 
@@ -80,4 +81,5 @@ export const applyState: ApplyState = (t, els, text) => {
   testState(t, els, text)
   markingState(t, els, text)
   caState(t, els, text)
+  revisionState(t, els, text)
 }

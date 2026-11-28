@@ -1,0 +1,21 @@
+/* The laptop's practice screen (laptop-practice.tsx), one of the .lx screens of
+   laptop-marking.css. Part of the class scene: see scene.css. */
+
+.cs > .stage > .scene .lscreen[data-screen='prac'] .pv {
+  opacity: 1;
+  transform: none;
+}
+.cs > .stage > .scene .lscreen[data-screen='prac'] .mv {
+  transform: translateX(-3em);
+}
+.cs > .stage > .scene .pv-q {
+  padding: 0.7em 0.8em;
+  border-top: 1px solid var(--site-screen-line);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cs > .stage > .scene .pv-more {
+  padding: 0.8em 0.8em 0;
+}

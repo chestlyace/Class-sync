@@ -5,11 +5,14 @@ import {
   cardScale,
   computeLayout,
   excelAt,
+  notesAt,
   onCard,
   onLaptop,
   onPhone,
   phoneBox,
   phoneScale,
+  questionsFrom,
+  questionsTo,
   widthScale,
   wireGeometry,
   type Layout,
@@ -252,5 +255,33 @@ describe('excelAt', () => {
     expect(wide.x).toBeCloseTo(720 + 1440 * 0.045)
     expect(wide.y).toBeCloseTo(450 + 900 * 0.13)
     expect(excelAt(computeLayout({ width: 390, height: 844 }, false))).toEqual({ x: 195, y: 422 })
+  })
+})
+
+describe('notesAt', () => {
+  it('stands beside the phone when wide, at most reading size for the screen height', () => {
+    const at = notesAt(computeLayout({ width: 1440, height: 900 }, true), 400)
+    expect(at.x).toBeCloseTo(720 - 1440 * 0.11)
+    expect(at.y).toBe(112)
+    expect(at.s).toBe(1)
+    expect(notesAt(computeLayout({ width: 1280, height: 640 }, true), 400).s).toBeCloseTo(350 / 400)
+  })
+
+  it('runs across the top of a phone, as wide as the screen allows', () => {
+    const at = notesAt(computeLayout({ width: 390, height: 844 }, false), 400)
+    expect(at).toEqual({ x: 195, y: 92, s: 358 / 440 })
+  })
+})
+
+describe('questionsFrom and questionsTo', () => {
+  it('leave from 150 px below a card on the laptop and land above the middle of the phone', () => {
+    const layout = computeLayout({ width: 1440, height: 900 }, true)
+    const card = cardAtLaptop(layout, 840, 1)
+    const from = questionsFrom(layout, 840)
+    expect(from.x).toBeCloseTo(card.x)
+    expect(from.y).toBeCloseTo(card.y + 150)
+    const to = questionsTo(layout)
+    expect(to.x).toBeCloseTo(720 + layout.f1.x)
+    expect(to.y).toBeCloseTo(450 + layout.f1.y - 30)
   })
 })

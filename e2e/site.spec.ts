@@ -334,6 +334,12 @@ test.describe('feature pages', () => {
   // The later chapters' own strings: a French page of that chapter shows none of them.
   const ENGLISH_CHAPTER_TEXT: Record<string, RegExp[]> = {
     '/features/ca': [/\bExport to Excel\b/i, /\bOn track\b/i, /\bcounted as 8 of 10\b/i, /\bIt adds itself up\b/i],
+    '/features/revision': [
+      /\bTurn into practice\b/i,
+      /\bPractice that never counts\b/i,
+      /\bStart practising\b/i,
+      /\bpartial dependency\b/i,
+    ],
   }
   for (const [path, english] of Object.entries(ENGLISH_CHAPTER_TEXT)) {
     test(`French ${path} shows none of its chapter's English text`, async ({ page, context, baseURL }) => {
@@ -443,6 +449,27 @@ test.describe('feature pages', () => {
       await scene.evaluate((el) => el.scrollIntoView())
       await expect(total).toBeInViewport()
       await expect(counted).toBeInViewport()
+    })
+
+    test('/features/revision shows her notes card with the search typed and found', async ({ page }) => {
+      await page.goto('/features/revision')
+      const scene = page.locator('section.cs')
+      await expect(scene).toHaveAttribute('data-frozen')
+      await expect(scene).toHaveAttribute('data-staged')
+      await expect(scene).not.toHaveAttribute('data-pinned')
+      // The revision poster (44.2, FEATURES.revision.poster): her notes card is beside the phone
+      // (its gate is live 42.3 to 45.02, in by 42.9), the search is fully typed (43.1 to 43.8) and
+      // the words are found in the notes (43.85); the card is hidden in the still layout.
+      await expect(scene.locator('[data-cs="notes-gate"]')).toHaveClass(/\blive\b/)
+      const typed = scene.locator('[data-cs="search-typed"]')
+      await expect(typed).toHaveText('partial dependency')
+      const hit = scene.locator('[data-cs="search-hit"]')
+      await expect(hit).toHaveText('partial dependency')
+      await expect(hit).toHaveClass(/\bhit\b/)
+      // The frame sits below the page header: bring it up, then the card is on screen.
+      await scene.evaluate((el) => el.scrollIntoView())
+      await expect(typed).toBeInViewport()
+      await expect(hit).toBeInViewport()
     })
 
     test('/features/attendance shows the phone checked in and the count at 38, nothing pinned', async ({ page }) => {

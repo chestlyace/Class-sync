@@ -1,0 +1,54 @@
+/* Practice on her phone (practice-views.tsx), views of the test runner. Part of the class scene:
+   see scene.css and test-app.css (the runner they sit in). */
+
+.cs > .stage > .scene :is(.tv-prac, .tv-pq, .tv-pend) {
+  transform: translateX(22px);
+}
+.cs > .stage > .scene .app-b[data-view='prac'] .tv-prac,
+.cs > .stage > .scene .app-b[data-view='pq'] .tv-pq,
+.cs > .stage > .scene .app-b[data-view='pend'] .tv-pend {
+  opacity: 1;
+  transform: none;
+}
+.cs > .stage > .scene .app-b:is([data-view='prac'], [data-view='pq'], [data-view='pend']) .tb-timer {
+  opacity: 0;
+}
+/* An option; .bad (her pick) and .good (the answer) once she has answered. */
+.cs > .stage > .scene .popt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border: 1.5px solid var(--site-screen-line);
+  border-radius: 12px;
+  font-size: 12.5px;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+.cs > .stage > .scene .popt.bad {
+  border-color: var(--site-bad-line);
+  background: var(--site-bad-bg);
+}
+.cs > .stage > .scene .popt.good {
+  border-color: var(--site-ok-line);
+  background: var(--site-ok-bg);
+  font-weight: 600;
+}
+/* The explanation after her answer. */
+.cs > .stage > .scene .pfb {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--site-screen-soft);
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 300ms ease,
+    transform 300ms var(--ease-out);
+}
+.cs > .stage > .scene .pfb.show {
+  opacity: 1;
+  transform: none;
+}

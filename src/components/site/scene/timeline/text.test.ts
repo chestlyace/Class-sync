@@ -65,6 +65,13 @@ describe('buildSceneText', () => {
     expect(ca.exported).toBe('Exported')
   })
 
+  it('finds every string the revision chapter writes, in English', () => {
+    const { revision } = buildSceneText(translator(en))
+    expect(revision.turn).toBe('Turn into practice')
+    expect(revision.turned).toBe('In revision: 10 questions')
+    expect(revision.search).toBe('partial dependency')
+  })
+
   it('finds them in French too', () => {
     const { test } = buildSceneText(translator(fr))
     expect(test.questions[0].number).toBe('Question 4 sur 10')
@@ -76,5 +83,7 @@ describe('buildSceneText', () => {
     const { ca } = buildSceneText(translator(fr))
     expect(ca.counted).toBe('CC 1 : 16 / 20, compté 8 sur 10')
     expect(ca.export).toBe('Exporter vers Excel')
+    const { revision } = buildSceneText(translator(fr))
+    expect(revision.search).toBe('dépendance partielle')
   })
 })

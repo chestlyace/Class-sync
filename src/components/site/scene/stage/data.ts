@@ -100,3 +100,14 @@ export const CA_CLASS = [
 export const SLIPPING_TOTAL = 6
 /** The participation buttons beside her name (the lecturer taps +1). */
 export const PARTICIPATION_TAPS = ['−1', '+1'] as const
+
+/** Revision (after class): the test's questions that fly to her phone as practice. */
+export const FLYING_QUESTIONS = [3, 4, 5] as const
+/** The practice question on her phone (question 4 of the test); she first picks option 0, wrong. */
+export const PRACTICE_QUESTION = 4
+/** The files under the topic on her notes card: badge colour by kind. */
+export const NOTE_FILES = [
+  { key: 'pdf', kind: 'pdf' },
+  { key: 'ppt', kind: 'ppt' },
+  { key: 'link', kind: 'lnk' },
+] as const

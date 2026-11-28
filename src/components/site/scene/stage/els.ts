@@ -116,5 +116,17 @@ export function collectStageEls(root: HTMLElement): StageEls {
       excel: one(root, 'excel'),
       exportButton: one(root, 'export-button'),
     },
+    revision: {
+      practiceButton: one(root, 'practice-button'),
+      questionsGate: one(root, 'questions-gate'),
+      questions: all(root, 'question-fly'),
+      options: all(root, 'practice-option'),
+      feedback: one(root, 'practice-feedback'),
+      notesGate: one(root, 'notes-gate'),
+      notesCard: one(root, 'notes-card'),
+      notesCardIn: one(root, 'notes-card-in'),
+      searchTyped: one(root, 'search-typed'),
+      searchHit: one(root, 'search-hit'),
+    },
   }
 }

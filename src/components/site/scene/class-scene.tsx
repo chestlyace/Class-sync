@@ -18,9 +18,13 @@ import { Laptop } from './stage/laptop'
 import { LaptopCa } from './stage/laptop-ca'
 import { LaptopLive } from './stage/laptop-live'
 import { LaptopMarking } from './stage/laptop-marking'
+import { LaptopPractice } from './stage/laptop-practice'
 import { MarkChip } from './stage/mark-chip'
+import { NotesCard } from './stage/notes-card'
 import { Phone } from './stage/phone'
+import { PracticeViews } from './stage/practice-views'
 import { Projector } from './stage/projector'
+import { QuestionFlies } from './stage/question-flies'
 import { Rail, ScrollCue } from './stage/rail'
 import { Seats } from './stage/seats'
 import { SlipCard } from './stage/slip-card'
@@ -38,16 +42,20 @@ import './stage/screen-ui.css'
 import './stage/laptop-live.css'
 import './stage/laptop-marking.css'
 import './stage/laptop-ca.css'
+import './stage/laptop-practice.css'
 import './stage/wire.css'
 import './stage/test-app.css'
 import './stage/other-app.css'
 import './stage/answer-views.css'
 import './stage/ca-view.css'
+import './stage/practice-views.css'
 import './stage/card.css'
 import './stage/answer-card.css'
 import './stage/ca-card.css'
 import './stage/mark-chip.css'
 import './stage/excel-file.css'
+import './stage/question-flies.css'
+import './stage/notes-card.css'
 import './stage/seats.css'
 import './stage/rail.css'
 
@@ -112,6 +120,7 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
             <LaptopLive />
             <LaptopMarking />
             <LaptopCa />
+            <LaptopPractice />
           </Laptop>
           <Wire />
           <Phone>
@@ -120,6 +129,7 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
             <TestApp>
               <AnswerViews />
               <CaView />
+              <PracticeViews />
             </TestApp>
           </Phone>
         </div>
@@ -128,6 +138,8 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
         <MarkChip />
         <SlipCard />
         <ExcelFile />
+        <QuestionFlies />
+        <NotesCard />
         <Captions />
         <Seats />
         <ScrollCue label={t('home.hero.scrollCue')} />

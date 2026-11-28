@@ -182,3 +182,24 @@ export function widthScale(viewport: Viewport): number {
 export function excelAt({ viewport: { width: W, height: H }, wide }: Layout): Point {
   return { x: W / 2 + (wide ? W * 0.045 : 0), y: H / 2 + H * (wide ? 0.13 : 0) }
 }
+
+/**
+ * Where her notes card stands (its top centre) and its scale (prototype `nAt`): beside the phone
+ * in the middle of the stage when wide, across the top of the screen on a phone.
+ */
+export function notesAt({ viewport: { width: W, height: H }, wide }: Layout, cardHeight: number): Point & { s: number } {
+  return wide
+    ? { x: W / 2 - W * 0.11, y: 112, s: Math.min(1, (H - 290) / cardHeight) }
+    : { x: W / 2, y: 92, s: (W - 32) / CARD_WIDTH }
+}
+
+/** Where the test's questions leave the laptop (prototype `qStart`): 150 px below a card's top there. */
+export function questionsFrom(layout: Layout, laptopWidth: number): Point {
+  const at = cardAtLaptop(layout, laptopWidth, 1)
+  return { x: at.x, y: at.y + 150 }
+}
+
+/** Where they land on her phone (prototype `qEnd`): 30 px above the middle of the phone at f1. */
+export function questionsTo({ viewport, f1 }: Layout): Point {
+  return { x: viewport.width / 2 + f1.x, y: viewport.height / 2 + f1.y - 30 }
+}

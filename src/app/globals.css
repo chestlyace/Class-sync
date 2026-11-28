@@ -286,6 +286,11 @@
   --site-excel-ink: #ffffff;
   --site-excel-line: #d5ddd8;
   --site-excel-head: #e8f3ec;
+  /* Revision (scene/stage/notes-card.css): the search hit and the files' type badges. */
+  --site-highlight: #fde68a;
+  --site-file-ink: #ffffff;
+  --site-file-pdf: #dc2626;
+  --site-file-ppt: #c2410c;
   /* The footer is dark in both themes. */
   --site-foot-bg: #1d1d1f;
   --site-foot-ink: #ffffff;

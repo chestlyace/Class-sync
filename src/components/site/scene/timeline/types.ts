@@ -102,6 +102,25 @@ export type StageEls = {
 
   // The CA (09:10), and later chapters: grouped by chapter.
   ca: CaEls
+  revision: RevisionEls
+}
+
+/** The revision chapter: the test turned into practice, practice on her phone, her notes. */
+export type RevisionEls = {
+  /** On the laptop's practice screen. */
+  practiceButton: HTMLElement
+  questionsGate: HTMLElement
+  /** The three questions that fly from the laptop to her phone. */
+  questions: HTMLElement[]
+  /** The practice question's options on her phone, and the explanation. */
+  options: HTMLElement[]
+  feedback: HTMLElement
+  notesGate: HTMLElement
+  notesCard: HTMLElement
+  notesCardIn: HTMLElement
+  searchTyped: HTMLElement
+  /** The words the search finds in her notes. */
+  searchHit: HTMLElement
 }
 
 /** The CA chapter: her CA card, her mark flying into it, the slipping student, the Excel file. */

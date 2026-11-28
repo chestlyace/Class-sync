@@ -65,6 +65,13 @@ export type SceneText = Readonly<{
     export: string
     exported: string
   }>
+  revision: Readonly<{
+    /** The laptop's button: "Turn into practice", then "In revision: 10 questions". */
+    turn: string
+    turned: string
+    /** What the student types into the search on her notes (the words it finds in them). */
+    search: string
+  }>
 }>
 
 /** The options of a question on her phone (keys under each question in the message files). */
@@ -138,6 +145,11 @@ export function buildSceneText(tr: Translate): SceneText {
       ],
       export: tr('ca.laptop.export'),
       exported: tr('ca.laptop.exported'),
+    },
+    revision: {
+      turn: tr('revision.laptop.turn'),
+      turned: tr('revision.laptop.done'),
+      search: tr('revision.notes.excerptHit'),
     },
   }
 }
