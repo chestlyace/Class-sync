@@ -18,9 +18,10 @@ type FeaturesMenuProps = {
 const FEATURES_MENU_ID = 'site-menu'
 
 /**
- * The nav's Features menu. From 900 px it is the "Features" button with a two-column panel under
- * it; on a phone the same button is the menu icon, and the panel also holds what the pill has no
- * room for. The panel stays inside the nav (no portal), so it keeps the public site's colours.
+ * The nav's Features menu. Phone first: below the nav breakpoint (1000 px, the same `min-[1000px]:`
+ * as marketing-nav.tsx; keep the two in step) the button is the menu icon and the panel also holds
+ * what the pill has no room for; from 1000 px it is the "Features" button with a two-column panel
+ * under it. The panel stays inside the nav (no portal), so it keeps the public site's colours.
  */
 export function FeaturesMenu({ items, labels, phoneExtras }: FeaturesMenuProps) {
   const [open, setOpen] = useState(false)
@@ -46,25 +47,25 @@ export function FeaturesMenu({ items, labels, phoneExtras }: FeaturesMenuProps) 
   }, [open])
 
   return (
-    <div ref={rootRef} className="min-[900px]:relative">
+    <div ref={rootRef} className="min-[1000px]:relative">
       <button
         ref={buttonRef}
         type="button"
         aria-expanded={open}
         aria-controls={FEATURES_MENU_ID}
         onClick={() => setOpen((value) => !value)}
-        className="flex cursor-pointer items-center gap-1.5 rounded-full text-sm font-medium max-[900px]:size-9 max-[900px]:justify-center max-[900px]:bg-muted min-[900px]:py-1.5"
+        className="flex size-9 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-muted text-sm font-medium min-[1000px]:size-auto min-[1000px]:justify-start min-[1000px]:bg-transparent min-[1000px]:py-1.5"
       >
-        <span className="max-[900px]:hidden">{labels.features}</span>
+        <span className="hidden min-[1000px]:inline">{labels.features}</span>
         <ChevronDown
           aria-hidden="true"
           strokeWidth={2.4}
           className={cn(
-            'size-3.5 transition-transform duration-200 ease-site motion-reduce:transition-none max-[900px]:hidden',
+            'hidden size-3.5 transition-transform duration-200 ease-site motion-reduce:transition-none min-[1000px]:block',
             open && 'rotate-180',
           )}
         />
-        <span className="min-[900px]:hidden">
+        <span className="min-[1000px]:hidden">
           {open ? <X aria-hidden="true" className="size-[18px]" /> : <Menu aria-hidden="true" className="size-[18px]" />}
           <span className="sr-only">{open ? labels.close : labels.open}</span>
         </span>
@@ -82,8 +83,8 @@ export function FeaturesMenu({ items, labels, phoneExtras }: FeaturesMenuProps) 
           'data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100',
           // Phone: full width under the pill, scrolling inside itself if the screen is short.
           'right-0 left-0 top-[calc(100%+10px)] max-h-[calc(100dvh-96px)] grid-cols-1 overflow-y-auto overscroll-contain',
-          // From 900 px: a two-column panel hanging under the button.
-          'min-[900px]:right-auto min-[900px]:top-[calc(100%+20px)] min-[900px]:left-[-22px] min-[900px]:max-h-none min-[900px]:w-[min(580px,88vw)] min-[900px]:grid-cols-2 min-[900px]:overflow-visible',
+          // From 1000 px: a two-column panel hanging under the button.
+          'min-[1000px]:right-auto min-[1000px]:top-[calc(100%+20px)] min-[1000px]:left-[-22px] min-[1000px]:max-h-none min-[1000px]:w-[min(580px,88vw)] min-[1000px]:grid-cols-2 min-[1000px]:overflow-visible',
         )}
       >
         {items.map((item) => (
@@ -97,7 +98,7 @@ export function FeaturesMenu({ items, labels, phoneExtras }: FeaturesMenuProps) 
             <span className="text-[13px] leading-[1.35] text-muted-foreground">{item.hint}</span>
           </Link>
         ))}
-        <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t px-1.5 pt-3 pb-1 min-[900px]:hidden">
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t px-1.5 pt-3 pb-1 min-[1000px]:hidden">
           {phoneExtras}
         </div>
       </div>

@@ -46,7 +46,7 @@ export async function MarketingFooter() {
 
   return (
     <footer className="bg-site-foot text-site-foot-text">
-      <div className="mx-auto max-w-[1180px] px-[max(16px,env(safe-area-inset-left,0px))] pt-[clamp(56px,8vw,96px)] pb-9">
+      <div className="mx-auto max-w-[1180px] pl-[max(16px,env(safe-area-inset-left,0px))] pr-[max(16px,env(safe-area-inset-right,0px))] pt-[clamp(56px,8vw,96px)] pb-9">
         <div className="flex flex-wrap justify-between gap-x-16 gap-y-9">
           <p className="max-w-[340px] flex-[1_1_260px] text-[15px] text-site-foot-muted">{t('tagline')}</p>
           <div className="flex flex-wrap gap-x-16 gap-y-7 text-[15px]">

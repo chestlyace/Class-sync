@@ -97,6 +97,36 @@ test.describe('dark system setting', () => {
   })
 })
 
+test('the full pill starts at 1000 px; just below, everything is in the menu', async ({ page }) => {
+  await page.setViewportSize({ width: 999, height: 800 })
+  await page.goto('/for-schools')
+  const button = page.locator(MENU_BUTTON)
+  await expect(button).toHaveAccessibleName('Open menu')
+  await openMenu(button)
+  const panel = page.locator('#site-menu')
+  await expect(panel.getByRole('group', { name: 'Language' })).toBeVisible()
+  await expect(panel.getByRole('link', { name: 'Sign in' })).toBeVisible()
+
+  await page.setViewportSize({ width: 1000, height: 800 })
+  await page.goto('/for-schools')
+  const nav = page.getByRole('navigation', { name: 'Main' })
+  await expect(nav.getByRole('button', { name: 'Features' })).toBeVisible()
+  await expect(nav.getByRole('link', { name: 'Sign in' })).toBeVisible()
+  await expect(nav.getByRole('group', { name: 'Language' })).toBeVisible()
+})
+
+for (const width of [1000, 1280]) {
+  test(`French labels fit the pill at ${width} px`, async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: 'NEXT_LOCALE', value: 'fr', url: baseURL! }])
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/for-schools')
+    const nav = page.getByRole('navigation', { name: 'Navigation principale' })
+    await expect(nav.getByRole('button', { name: 'Fonctionnalités' })).toBeVisible()
+    await expect(nav.getByRole('link', { name: 'Se connecter' })).toBeVisible()
+    await expectNoHorizontalScroll(page)
+  })
+}
+
 test.describe('phone', () => {
   test.use({ viewport: PHONE })
 

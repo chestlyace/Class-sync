@@ -210,9 +210,10 @@
    The same values go on <html> while a public page is shown (:root:has), so the page canvas,
    overscroll and anything portalled to <body> never show white under a dark page. Without
    JavaScript there is no attribute and the system setting decides. Nothing here reaches the
-   signed-in app: it never renders [data-site]. */
-[data-site],
-:root:has([data-site]) {
+   signed-in app: it never renders [data-site].
+   Each list is wrapped in :is(), a forgiving list: a browser without :has drops only the
+   :root:has part and still themes [data-site] itself. */
+:is([data-site], :root:has([data-site])) {
   --border: #d9d9de;
   --site-accent: #2563eb;
   --site-on-accent: #ffffff;
@@ -237,8 +238,8 @@
   --site-foot-button-line: #4a4a4f;
   color-scheme: light;
 }
-[data-site][data-site-theme='dark'],
-:root:has([data-site][data-site-theme='dark']) {
+/* Dark palette, 1 of 2: keep in sync with the prefers-color-scheme copy below. */
+:is([data-site][data-site-theme='dark'], :root:has([data-site][data-site-theme='dark'])) {
   --background: #131314;
   --foreground: #f5f5f7;
   --card: #131314;
@@ -265,9 +266,9 @@
   --site-glow: rgba(122, 167, 255, 0.28);
   color-scheme: dark;
 }
+/* Dark palette, 2 of 2 (no JavaScript, no attribute yet): keep in sync with the block above. */
 @media (prefers-color-scheme: dark) {
-  [data-site]:not([data-site-theme]),
-  :root:has([data-site]:not([data-site-theme])) {
+  :is([data-site]:not([data-site-theme]), :root:has([data-site]:not([data-site-theme]))) {
     --background: #131314;
     --foreground: #f5f5f7;
     --card: #131314;
