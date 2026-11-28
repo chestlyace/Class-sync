@@ -3,7 +3,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { FEATURE_SLUGS, type FeatureSlug } from '@/lib/site/features'
 import { cn } from '@/lib/utils'
-import { REVEAL, REVEAL_RISE } from './reveal'
+import { REVEAL, REVEAL_RISE, REVEAL_RISE_TILE } from './reveal'
 
 /* The small screens' parts (prototype: .fviz and its children). */
 const big = 'font-display text-[54px] leading-[0.86] tracking-[0.04em]'
@@ -121,8 +121,8 @@ export async function FeatureGrid() {
               data-feature-tile={slug}
               {...REVEAL}
               className={cn(
-                'group relative flex flex-col gap-3 rounded-[26px] bg-muted p-7 hover:-translate-y-[5px] has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-[3px] has-[a:focus-visible]:outline-site-accent-text',
-                REVEAL_RISE,
+                'group relative flex flex-col gap-3 rounded-[26px] bg-muted p-7 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-[3px] has-[a:focus-visible]:outline-site-accent-text',
+                REVEAL_RISE_TILE,
               )}
             >
               <div

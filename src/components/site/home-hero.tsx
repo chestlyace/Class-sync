@@ -5,11 +5,15 @@ import { cn } from '@/lib/utils'
 import { siteButton, siteButtonGhost, siteButtonPrimary } from './button-classes'
 import './home-hero.css'
 
+/** A hero button while the scene is pinned under 900px: half the row, label on up to two lines. */
+const pinnedPhoneButton =
+  'max-[899.98px]:in-data-pinned:min-w-0 max-[899.98px]:in-data-pinned:px-3 max-[899.98px]:in-data-pinned:py-1.5 max-[899.98px]:in-data-pinned:text-center max-[899.98px]:in-data-pinned:leading-tight max-[899.98px]:in-data-pinned:whitespace-normal'
+
 /**
  * The home page's hero, passed to the class scene, which places it (`.copy`): the three-line
  * headline, the lede, the two buttons and the fine print. While the scene is pinned (its root
  * carries data-pinned) on a screen under 900px, the lede's second sentence and the fine print step
- * aside and the buttons stay on one row (`max-[899.98px]:in-data-pinned:`).
+ * aside and the buttons share one row in two equal halves (`max-[899.98px]:in-data-pinned:`).
  */
 export async function HomeHero() {
   const t = await getTranslations('site.home.hero')
@@ -31,12 +35,15 @@ export async function HomeHero() {
         {t('lede')}
         <span className="max-[899.98px]:in-data-pinned:hidden"> {t('ledeMore')}</span>
       </p>
-      <div className="flex flex-wrap gap-3 max-[899.98px]:in-data-pinned:flex-nowrap max-[899.98px]:in-data-pinned:gap-2">
-        <Link href="/sign-up" className={cn(siteButton, siteButtonPrimary)}>
+      {/* Pinned on a phone the hero must stay short (the projector sits under it) and the stage
+          clips anything wider than the screen: the two buttons share one row in equal halves,
+          their labels may take two lines, and the arrow steps aside. */}
+      <div className="flex flex-wrap gap-3 max-[899.98px]:in-data-pinned:grid max-[899.98px]:in-data-pinned:grid-cols-2 max-[899.98px]:in-data-pinned:gap-2">
+        <Link href="/sign-up" className={cn(siteButton, siteButtonPrimary, pinnedPhoneButton)}>
           {t('lecturerCta')}
-          <ArrowRight aria-hidden="true" className="size-[18px]" />
+          <ArrowRight aria-hidden="true" className="size-[18px] max-[899.98px]:in-data-pinned:hidden" />
         </Link>
-        <Link href="/sign-up" className={cn(siteButton, siteButtonGhost)}>
+        <Link href="/sign-up" className={cn(siteButton, siteButtonGhost, pinnedPhoneButton)}>
           {t('studentCta')}
         </Link>
       </div>

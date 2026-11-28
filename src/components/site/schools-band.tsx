@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react'
 import { HELLO_EMAIL } from '@/lib/contact'
 import { cn } from '@/lib/utils'
 import { siteButton } from './button-classes'
+import { FanScroll } from './fan-scroll'
 import { REVEAL, REVEAL_RISE } from './reveal'
 
 const CARDS = ['c1', 'c2', 'c3', 'c4', 'c5'] as const
@@ -23,7 +24,7 @@ type SchoolsBandProps = {
  * "Bring your whole department": the blue band with five class cards fanned out beside the copy,
  * a "Talk to us" email to hello@, and three facts for departments. The cards are decoration
  * (example classes), hidden from assistive technology; they open like a hand of cards as the band
- * scrolls into view (reveal-on-scroll.tsx).
+ * scrolls through the screen (fan-scroll.tsx, needs no wrapper from the page).
  */
 export async function SchoolsBand({ headingLevel = 'h2', showPageLink = true }: SchoolsBandProps) {
   const t = await getTranslations('site.schools')
@@ -57,10 +58,14 @@ export async function SchoolsBand({ headingLevel = 'h2', showPageLink = true }: 
               )}
             </div>
           </div>
-          <div aria-hidden="true" {...REVEAL} className="relative h-[300px] min-w-0 flex-[1_1_300px]">
+          <FanScroll className="@container relative h-[300px] min-w-0 flex-[1_1_300px]">
+            {/* The open fan is about 470px wide. Under 900px the fan has its own row, often narrower:
+                scale it down in steps so all five cards stay inside the band (open or closed). */}
+            <div className="absolute inset-0 max-[899.98px]:@max-[470px]:scale-[0.85] max-[899.98px]:@max-[400px]:scale-[0.72] max-[899.98px]:@max-[340px]:scale-[0.62] max-[899.98px]:@max-[292px]:scale-[0.55]">
             {CARDS.map((card, i) => (
               <div
                 key={card}
+                data-fan-card=""
                 style={
                   {
                     '--fan-x': `${(i - 2) * 46}px`,
@@ -68,7 +73,7 @@ export async function SchoolsBand({ headingLevel = 'h2', showPageLink = true }: 
                     '--fan-r': `${(i - 2) * 9}deg`,
                   } as CSSProperties
                 }
-                className="absolute top-1/2 left-1/2 -mt-[70px] -ml-[105px] w-[210px] origin-[50%_120%] rounded-[18px] bg-site-screen px-[18px] py-4 text-site-screen-ink shadow-[0_18px_40px_var(--site-fan-shadow)] transition-transform duration-300 ease-site [transform:translate(var(--fan-x),var(--fan-y))_rotate(var(--fan-r))] in-data-[reveal=pending]:[transform:none] motion-reduce:transition-none"
+                className="absolute top-1/2 left-1/2 -mt-[70px] -ml-[105px] w-[210px] origin-[50%_120%] rounded-[18px] bg-site-screen px-[18px] py-4 text-site-screen-ink shadow-[0_18px_40px_var(--site-fan-shadow)] [transform:translate(var(--fan-x),var(--fan-y))_rotate(var(--fan-r))]"
               >
                 <span className="block font-mono text-[11px] font-semibold tracking-[0.08em] text-site-screen-muted uppercase">
                   {t(`cards.${card}.level`)}
@@ -77,7 +82,8 @@ export async function SchoolsBand({ headingLevel = 'h2', showPageLink = true }: 
                 <small className="text-[13px] text-site-screen-muted">{t(`cards.${card}.meta`)}</small>
               </div>
             ))}
-          </div>
+            </div>
+          </FanScroll>
         </div>
         <ul className="mt-[clamp(36px,5vw,64px)] grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-x-10 gap-y-[26px] border-t border-site-on-accent/40 pt-7">
           {FACTS.map((fact) => (

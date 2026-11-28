@@ -168,6 +168,19 @@ test.describe('home page', () => {
     })
   })
 
+  test.describe('small phone, French', () => {
+    test.use({ viewport: { width: 360, height: 740 } })
+
+    test('both hero buttons are fully on screen while the scene is pinned', async ({ page, context, baseURL }) => {
+      await context.addCookies([{ name: 'NEXT_LOCALE', value: 'fr', url: baseURL! }])
+      await page.goto('/')
+      await expect(page.locator('section.cs')).toHaveAttribute('data-pinned')
+      for (const name of ['Commencer comme enseignant', 'Rejoindre comme étudiant']) {
+        await expect(page.getByRole('link', { name })).toBeInViewport({ ratio: 1 })
+      }
+    })
+  })
+
   test('reads in French', async ({ page, context, baseURL }) => {
     await context.addCookies([{ name: 'NEXT_LOCALE', value: 'fr', url: baseURL! }])
     await page.goto('/')
