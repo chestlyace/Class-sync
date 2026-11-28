@@ -1,4 +1,5 @@
 import type { gsap } from 'gsap'
+import { addTapTime } from './taps'
 import type { StageEls } from './types'
 
 /** An element's offset inside one of its offset-parent ancestors (layout read: tween setup only). */
@@ -54,10 +55,11 @@ export function captionOut(tl: gsap.core.Timeline, el: HTMLElement, at: number):
 }
 
 /**
- * A finger tap on the phone at `el`, `fx` across its width. The tap mark only shows while
- * `applyState` marks it live (state.ts, TAP_TIMES), so add every new tap time there too.
+ * A finger tap on the phone at `el`, `fx` across its width. The time is recorded (taps.ts), and
+ * `applyState` shows the tap mark only around it, so nothing else needs editing for a new tap.
  */
 export function tapAt(tl: gsap.core.Timeline, els: StageEls, el: HTMLElement, at: number, fx: number): void {
+  addTapTime(els.tap, at)
   const px = () => offsetWithin(el, els.glass).x + el.offsetWidth * fx - 15
   const py = () => offsetWithin(el, els.glass).y + el.offsetHeight / 2 - 15
   tl.set(els.tap, { x: px, y: py }, at - 0.02)

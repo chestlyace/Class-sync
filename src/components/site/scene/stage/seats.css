@@ -1,0 +1,102 @@
+/* The room (seats.tsx). Part of the class scene: see scene.css. */
+
+.cs > .stage > .seats .seats-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 48px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.cs > .stage > .seats .seat-label {
+  flex: 1 1 240px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+.cs > .stage > .seats .seat-label strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.9;
+}
+.cs > .stage > .seats .seat-label span {
+  font-size: 15px;
+  color: var(--muted-foreground);
+  max-width: 26em;
+}
+.cs > .stage > .seats .chips {
+  flex: 2 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* A seat lights up through --on (0 to 1, tweened in pinned mode): a filled layer fades in over the
+   outlined seat, so both looks keep following the theme. */
+.cs > .stage > .seats .chip {
+  --on: 0;
+  --chip-border: 1.5px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: var(--chip-border) solid var(--border);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.cs > .stage > .seats .chip.on {
+  --on: 1;
+}
+.cs > .stage > .seats .chip.on::after {
+  content: attr(data-t);
+  position: absolute;
+  inset: calc(-1 * var(--chip-border));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  opacity: var(--on);
+}
+
+/* pinned: across the bottom of the stage (the still layout's column gives the gutters otherwise) */
+.cs[data-pinned] > .stage > .seats {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: calc(64px + 6vh);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  pointer-events: none;
+}
+
+@media (max-width: 899.98px) {
+  .cs > .stage > .seats .chip {
+    --chip-border: 1px;
+    width: 31px;
+    height: 31px;
+    font-size: 9px;
+  }
+  .cs > .stage > .seats .chips {
+    gap: 5px;
+  }
+  .cs[data-pinned] > .stage > .seats {
+    bottom: calc(40px + 1vh);
+  }
+  .cs > .stage > .seats .seat-label strong {
+    font-size: 38px;
+  }
+  .cs > .stage > .seats .seat-label span {
+    font-size: 13px;
+  }
+}

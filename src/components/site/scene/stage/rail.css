@@ -1,0 +1,107 @@
+/* The scroll cue and the time rail (rail.tsx): pinned mode only. Part of the class scene: see
+   scene.css. */
+
+.cs > .stage > .cue,
+.cs > .stage > .rail {
+  display: none;
+}
+
+.cs[data-pinned] > .stage > .cue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  z-index: 3;
+  left: var(--gut);
+  bottom: 30px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.cs > .stage > .cue i {
+  display: block;
+  width: 44px;
+  height: 1.5px;
+  background: currentColor;
+  transform-origin: left;
+  animation: cs-cue 1.8s var(--ease-out) infinite;
+}
+@keyframes cs-cue {
+  0% {
+    transform: scaleX(0);
+  }
+  60%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.cs[data-pinned] > .stage > .rail {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  left: var(--gut);
+  right: var(--gut);
+  bottom: 0;
+  height: 64px;
+}
+.cs > .stage > .rail .rail-line {
+  position: relative;
+  height: 2px;
+  background: var(--border);
+}
+.cs > .stage > .rail .rail-line i {
+  position: absolute;
+  inset: 0;
+  background: var(--site-accent-text);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.cs > .stage > .rail ol {
+  display: flex;
+  margin: 0;
+  padding: 12px 0 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.cs > .stage > .rail li {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 300ms ease;
+}
+.cs > .stage > .rail li span {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.cs > .stage > .rail li.now {
+  color: var(--foreground);
+}
+
+@media (max-width: 899.98px) {
+  .cs[data-pinned] > .stage > .cue {
+    display: none;
+  }
+  .cs[data-pinned] > .stage > .rail {
+    left: 16px;
+    right: 16px;
+    height: 40px;
+  }
+  .cs > .stage > .rail li b {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs > .stage > .cue i {
+    animation: none;
+  }
+}

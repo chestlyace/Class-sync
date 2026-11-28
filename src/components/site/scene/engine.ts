@@ -5,6 +5,7 @@ import { computeLayout, type Viewport } from './layout'
 import { CODES } from './stage/data'
 import { CHAPTERS } from './timeline/chapters'
 import { setText } from './timeline/helpers'
+import { clearTapTimes } from './timeline/taps'
 import { applyState, STILL_TIME } from './timeline/state'
 import type { SceneText, StageEls } from './timeline/types'
 
@@ -23,6 +24,16 @@ export type SceneOptions = {
 }
 
 const viewport = (): Viewport => ({ width: window.innerWidth, height: window.innerHeight })
+
+/**
+ * The public site's sticky nav: the `<header>` directly inside the `[data-site]` wrapper
+ * (app/(site)/layout.tsx, components/site/marketing-nav.tsx). Its height does not depend on the
+ * pull, so measuring it never feeds back. 0 when there is no such nav.
+ */
+function stickyNavHeight(root: HTMLElement): number {
+  const nav = root.closest('[data-site]')?.querySelector<HTMLElement>(':scope > header')
+  return nav ? nav.offsetHeight : 0
+}
 
 function writeCode(els: StageEls, code: string) {
   els.codeGlyphs.forEach((g, i) => setText(g, code[i]))
@@ -51,19 +62,20 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
     // Pinned mode on (the prototype's `.js` class), before anything is measured.
     root.setAttribute('data-pinned', '')
 
-    // At the top of the page the track slides up under the nav, so the stage fills the viewport
-    // from the top while the nav floats over it. Measured before every ScrollTrigger refresh.
+    // At the top of the page the track slides up by the sticky nav's height, so the stage fills
+    // the viewport from the top while the nav floats over it, whatever else is on the page.
+    // Re-measured before every ScrollTrigger refresh (the nav changes height at its breakpoint).
     const pullUnderNav = () => {
       if (!options.underNav) return
-      const pulled = parseFloat(root.style.getPropertyValue('--cs-pull')) || 0
-      const top = root.getBoundingClientRect().top + window.scrollY + pulled
-      root.style.setProperty('--cs-pull', `${Math.max(0, top)}px`)
+      root.style.setProperty('--cs-pull', `${stickyNavHeight(root)}px`)
     }
     pullUnderNav()
 
-    const layout = computeLayout(viewport())
+    // Wide or narrow comes from the media query that matched, as the CSS does.
+    const layout = computeLayout(viewport(), wide)
     const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, paused: true })
     tl.eventCallback('onUpdate', () => applyState(tl.time(), els, text))
+    clearTapTimes(els.tap)
     applyState(0, els, text)
     for (const chapter of CHAPTERS) chapter(tl, els, layout)
 
@@ -132,7 +144,7 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
     // the timeline put back where the scroll is.
     const rebuild = () => {
       gsap.killTweensOf(tl)
-      Object.assign(layout, computeLayout(viewport()))
+      Object.assign(layout, computeLayout(viewport(), wide))
       tl.pause(0).invalidate()
       tl.time(at(st.progress))
       applyState(tl.time(), els, text)

@@ -1,11 +1,11 @@
 /* The projector (projector.tsx). Part of the class scene: see scene.css. */
 
-.cs .proj {
+.cs > .stage > .scene .proj {
   width: clamp(280px, 38vw, 580px);
   max-width: 100%;
   container-type: inline-size;
 }
-.cs .proj-case {
+.cs > .stage > .scene .proj-case {
   position: relative;
   z-index: 1;
   height: 14px;
@@ -16,10 +16,10 @@
     0 2px 0 var(--site-projector-case-edge),
     0 10px 18px -8px var(--site-shadow);
 }
-.cs .proj-roll {
+.cs > .stage > .scene .proj-roll {
   clip-path: inset(0 -300px -300px -300px);
 }
-.cs .proj-sheet {
+.cs > .stage > .scene .proj-sheet {
   position: relative;
   border: 9px solid var(--site-projector-frame);
   border-top-width: 7px;
@@ -29,13 +29,13 @@
     0 0 110px var(--site-glow);
   color: var(--site-screen-ink);
 }
-.cs .proj-in {
+.cs > .stage > .scene .proj-in {
   display: flex;
   flex-direction: column;
   gap: 4.2cqw;
   padding: 5cqw 5.4cqw 4.4cqw;
 }
-.cs .proj-top {
+.cs > .stage > .scene .proj-top {
   display: flex;
   justify-content: space-between;
   gap: 3cqw;
@@ -46,23 +46,23 @@
   text-transform: uppercase;
   color: var(--site-screen-muted);
 }
-.cs .code {
+.cs > .stage > .scene .code {
   font-family: var(--display);
   font-size: 25cqw;
   line-height: 0.8;
   letter-spacing: 0.07em;
   white-space: nowrap;
 }
-.cs .code .g {
+.cs > .stage > .scene .code .g {
   display: inline-block;
 }
-.cs .bar {
+.cs > .stage > .scene .bar {
   height: max(4px, 1cqw);
   border-radius: 999px;
   background: var(--site-screen-line);
   overflow: hidden;
 }
-.cs .bar i {
+.cs > .stage > .scene .bar i {
   display: block;
   height: 100%;
   border-radius: 999px;
@@ -78,7 +78,7 @@
     transform: scaleX(0);
   }
 }
-.cs .proj-bot {
+.cs > .stage > .scene .proj-bot {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -86,13 +86,13 @@
   font-size: max(10px, 2.5cqw);
   color: var(--site-screen-muted);
 }
-.cs .count {
+.cs > .stage > .scene .count {
   display: flex;
   align-items: baseline;
   gap: 1.6cqw;
   white-space: nowrap;
 }
-.cs .roll {
+.cs > .stage > .scene .roll {
   display: inline-block;
   height: 0.86em;
   overflow: hidden;
@@ -101,14 +101,14 @@
   line-height: 0.86;
   color: var(--site-screen-ink);
 }
-.cs .roll-in {
+.cs > .stage > .scene .roll-in {
   display: block;
 }
-.cs .roll b {
+.cs > .stage > .scene .roll b {
   display: block;
   font-weight: 400;
 }
-.cs .proj-pull {
+.cs > .stage > .scene .proj-pull {
   width: 34px;
   height: 9px;
   margin: 0 auto;
@@ -118,12 +118,12 @@
 
 
 @media (max-width: 899.98px) {
-  .cs .proj {
+  .cs > .stage > .scene .proj {
     width: min(86vw, 420px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cs .bar i {
+  .cs > .stage > .scene .bar i {
     animation: none;
   }
 }

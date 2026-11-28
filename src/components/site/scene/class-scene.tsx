@@ -18,13 +18,16 @@ import './scene.css'
 import './stage/projector.css'
 import './stage/phone.css'
 import './stage/check-in-app.css'
+import './stage/seats.css'
+import './stage/rail.css'
 
 type ClassSceneProps = {
   /** The stretch of the class timeline this page plays (HOME_WINDOW, FEATURES[slug].window). */
   window: readonly [number, number]
   /**
    * The home page's hero (headline, lede, buttons), rendered by the page on the server. It sits on
-   * the stage and steps aside as the class starts; a scene with a hero is the top of its page.
+   * the stage and steps aside as the class starts. A scene with a hero is the top of its page: in
+   * pinned mode it slides up under the sticky nav. `null`/`undefined` mean no hero (no pull).
    */
   hero?: ReactNode
 }
@@ -41,7 +44,8 @@ export function ClassScene({ window: timeWindow, hero }: ClassSceneProps) {
   const [from, to] = timeWindow
   // Check-in writes no translated text while it plays; later chapters fill this from `t`.
   const text = useMemo<SceneText>(() => ({}), [])
-  const underNav = hero !== undefined
+  const hasHero = hero != null
+  const underNav = hasHero
 
   useEffect(() => {
     const root = rootRef.current
@@ -57,7 +61,7 @@ export function ClassScene({ window: timeWindow, hero }: ClassSceneProps) {
   return (
     <section ref={rootRef} className="cs" style={{ '--units': trackUnits(timeWindow) } as CSSProperties}>
       <div className="stage" data-cs="stage">
-        {hero !== undefined && (
+        {hasHero && (
           <div className="copy" data-cs="copy">
             {hero}
           </div>

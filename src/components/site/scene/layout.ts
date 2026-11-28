@@ -9,9 +9,6 @@
 export const PHONE_WIDTH = 270
 export const PHONE_HEIGHT = 556
 
-/** From this width the stage uses the wide layout (the prototype's 900 px breakpoint). */
-export const WIDE_MIN_WIDTH = 900
-
 export type Viewport = { width: number; height: number }
 
 export type Point = { x: number; y: number }
@@ -55,13 +52,13 @@ export function phoneScale(height: number): number {
   return Math.min(1, (height - 190) / PHONE_HEIGHT)
 }
 
-export function isWide(width: number): boolean {
-  return width >= WIDE_MIN_WIDTH
-}
-
-export function computeLayout({ width: W, height: H }: Viewport): Layout {
+/**
+ * `wide` comes from the engine's media query (its matchMedia conditions), the same one the CSS
+ * uses, never from the width: at a zoomed, fractional width (899.6 px) `innerWidth` rounds to 900.
+ */
+export function computeLayout({ width: W, height: H }: Viewport, wide: boolean): Layout {
   const ps = phoneScale(H)
-  if (isWide(W)) {
+  if (wide) {
     return {
       wide: true,
       phoneScale: ps,

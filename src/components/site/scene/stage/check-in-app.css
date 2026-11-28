@@ -1,12 +1,12 @@
 /* The check-in screen on the phone (check-in-app.tsx). Part of the class scene: see scene.css. */
 
-.cs .app-a {
+.cs > .stage > .scene .app-a {
   position: relative;
   height: 100%;
   padding-top: 42px;
   background: var(--site-screen);
 }
-.cs .appbar {
+.cs > .stage > .scene .appbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -15,7 +15,7 @@
   border: 1px solid var(--site-screen-line);
   border-radius: 999px;
 }
-.cs .appbar .brand {
+.cs > .stage > .scene .appbar .brand {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -23,7 +23,7 @@
   font-size: 14px;
   letter-spacing: -0.01em;
 }
-.cs .appbar .menu {
+.cs > .stage > .scene .appbar .menu {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -32,62 +32,62 @@
   border-radius: 50%;
   background: var(--site-screen-soft);
 }
-.cs .app {
+.cs > .stage > .scene .app {
   position: relative;
   padding: 18px 14px 0;
 }
-.cs .app-title {
+.cs > .stage > .scene .app-title {
   margin: 0;
   font-family: var(--display);
   font-weight: 400;
   font-size: 36px;
   line-height: 0.9;
 }
-.cs .app .desc {
+.cs > .stage > .scene .app .desc {
   margin: 6px 0 14px;
   font-size: 12.5px;
   line-height: 1.4;
   color: var(--site-screen-muted);
 }
-.cs .panel {
+.cs > .stage > .scene .panel {
   position: relative;
   border: 1px solid var(--site-screen-line);
   border-radius: 16px;
   padding: 14px;
   min-height: 262px;
 }
-.cs .view {
+.cs > .stage > .scene .view {
   display: flex;
   flex-direction: column;
   gap: 9px;
 }
-.cs .p-head {
+.cs > .stage > .scene .p-head {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 15px;
   font-weight: 600;
 }
-.cs .badge {
+.cs > .stage > .scene .badge {
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--site-screen-soft);
   font-size: 11px;
   font-weight: 600;
 }
-.cs .p-meta {
+.cs > .stage > .scene .p-meta {
   display: flex;
   align-items: center;
   gap: 5px;
   font-size: 12px;
   color: var(--site-screen-muted);
 }
-.cs .p-label {
+.cs > .stage > .scene .p-label {
   margin-top: 4px;
   font-size: 12px;
   font-weight: 600;
 }
-.cs .input {
+.cs > .stage > .scene .input {
   display: flex;
   align-items: center;
   height: 46px;
@@ -100,7 +100,7 @@
   letter-spacing: 0.24em;
   box-shadow: 0 0 0 3px var(--site-accent-ring);
 }
-.cs .caret {
+.cs > .stage > .scene .caret {
   width: 2px;
   height: 22px;
   margin-left: 1px;
@@ -112,12 +112,12 @@
     opacity: 0;
   }
 }
-.cs .hint {
+.cs > .stage > .scene .hint {
   font-size: 11px;
   line-height: 1.35;
   color: var(--site-screen-muted);
 }
-.cs .p-btn {
+.cs > .stage > .scene .p-btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -129,7 +129,7 @@
   font-size: 14px;
   font-weight: 600;
 }
-.cs .ok {
+.cs > .stage > .scene .ok {
   position: absolute;
   inset: 14px;
   display: flex;
@@ -139,7 +139,7 @@
   gap: 10px;
   visibility: hidden;
 }
-.cs .ok-badge {
+.cs > .stage > .scene .ok-badge {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -149,19 +149,19 @@
   background: var(--site-ok-bg);
   color: var(--site-ok-ink);
 }
-.cs .ok-title {
+.cs > .stage > .scene .ok-title {
   font-family: var(--display);
   font-size: 40px;
   line-height: 0.9;
 }
-.cs .ok-sub {
+.cs > .stage > .scene .ok-sub {
   font-size: 12.5px;
   line-height: 1.4;
   color: var(--site-screen-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cs .caret {
+  .cs > .stage > .scene .caret {
     animation: none;
   }
 }

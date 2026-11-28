@@ -1,5 +1,6 @@
 import { clockAt } from './clock'
 import { inWindows, setText } from './helpers'
+import { tapTimes } from './taps'
 import type { ApplyState } from './types'
 
 /**
@@ -8,9 +9,6 @@ import type { ApplyState } from './types'
  * and classes must equal what `applyState(STILL_TIME, ...)` writes.
  */
 export const STILL_TIME = 0
-
-/** When a finger taps the phone (tapAt calls). Later chapters add 13.04, 14.44, 17.56, 28.12, 40.9. */
-export const TAP_TIMES: readonly number[] = [4.97]
 
 /** Where each time-rail item stops being the current one (the last stays current to the end). */
 export const RAIL_ENDS: readonly number[] = [10.6, 20.6, 29.9, 37.9, 46.9]
@@ -29,7 +27,8 @@ export const applyState: ApplyState = (t, els) => {
   setText(els.clock, clock)
   setText(els.statusTime, clock.slice(0, 5))
 
-  toggle(els.tap, 'live', inWindows(t, TAP_TIMES, 0.03, 0.4))
+  // The times tapAt recorded while the chapters built the timeline (taps.ts).
+  toggle(els.tap, 'live', inWindows(t, tapTimes(els.tap), 0.03, 0.4))
 
   els.railItems.forEach((li, i) => {
     const from = i === 0 ? -Infinity : RAIL_ENDS[i - 1]

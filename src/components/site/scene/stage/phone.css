@@ -1,12 +1,12 @@
 /* The phone (phone.tsx): device, glass, status bar and the marks above every view. Part of the
    class scene: see scene.css. */
 
-.cs .phone-wrap {
+.cs > .stage > .scene .phone-wrap {
   position: relative;
   width: 270px;
   flex: 0 0 auto;
 }
-.cs .phone-float {
+.cs > .stage > .scene .phone-float {
   animation: cs-bob 6.5s ease-in-out infinite;
 }
 @keyframes cs-bob {
@@ -18,7 +18,7 @@
     transform: translateY(5px);
   }
 }
-.cs .phone {
+.cs > .stage > .scene .phone {
   position: relative;
   width: 270px;
   height: 556px;
@@ -38,7 +38,7 @@
     0 60px 80px -34px var(--site-shadow),
     0 26px 34px -22px var(--site-shadow);
 }
-.cs .phone::before {
+.cs > .stage > .scene .phone::before {
   content: '';
   position: absolute;
   left: -3px;
@@ -51,7 +51,7 @@
     0 48px 0 0 var(--site-phone-button),
     0 88px 0 0 var(--site-phone-button);
 }
-.cs .phone::after {
+.cs > .stage > .scene .phone::after {
   content: '';
   position: absolute;
   right: -3px;
@@ -61,7 +61,7 @@
   border-radius: 0 2px 2px 0;
   background: var(--site-phone-button);
 }
-.cs .glass {
+.cs > .stage > .scene .glass {
   position: relative;
   height: 100%;
   border-radius: 38px;
@@ -71,7 +71,7 @@
   font-size: 13px;
   line-height: 1.5;
 }
-.cs .island {
+.cs > .stage > .scene .island {
   position: absolute;
   z-index: 3;
   top: 9px;
@@ -82,7 +82,7 @@
   border-radius: 14px;
   background: var(--site-phone-black);
 }
-.cs .island::after {
+.cs > .stage > .scene .island::after {
   content: '';
   position: absolute;
   right: 9px;
@@ -92,7 +92,7 @@
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, var(--site-phone-lens), var(--site-phone-lens-dark) 70%);
 }
-.cs .status {
+.cs > .stage > .scene .status {
   position: absolute;
   z-index: 3;
   top: 0;
@@ -108,19 +108,19 @@
   font-variant-numeric: tabular-nums;
   transition: color 250ms ease;
 }
-.cs .status-icons {
+.cs > .stage > .scene .status-icons {
   display: flex;
   align-items: center;
   gap: 5px;
 }
-.cs .sheen {
+.cs > .stage > .scene .sheen {
   position: absolute;
   inset: -20% -40%;
   z-index: 4;
   pointer-events: none;
   background: linear-gradient(112deg, transparent 30%, var(--site-sheen) 42%, transparent 54%);
 }
-.cs .homebar {
+.cs > .stage > .scene .homebar {
   position: absolute;
   z-index: 4;
   bottom: 7px;
@@ -132,7 +132,7 @@
   background: var(--site-screen-ink);
   opacity: 0.85;
 }
-.cs .floor {
+.cs > .stage > .scene .floor {
   position: absolute;
   left: 12%;
   right: 12%;
@@ -144,7 +144,7 @@
   opacity: 0.7;
 }
 /* the finger tap: only shown while applyState marks it live, so it never lingers */
-.cs .tap {
+.cs > .stage > .scene .tap {
   position: absolute;
   z-index: 5;
   left: 0;
@@ -158,13 +158,13 @@
   visibility: hidden;
   pointer-events: none;
 }
-.cs .tap.live {
+.cs > .stage > .scene .tap.live {
   display: block;
 }
 
 
 @media (prefers-reduced-motion: reduce) {
-  .cs .phone-float {
+  .cs > .stage > .scene .phone-float {
     animation: none;
   }
 }
