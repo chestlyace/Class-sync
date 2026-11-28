@@ -1,5 +1,13 @@
 import { clockAt } from './clock'
 import { inWindows, setAttr, setText, toggle } from './helpers'
+import {
+  MARKING_CURSOR,
+  MARKING_LAPTOP_SCREENS,
+  MARKING_NOTICES,
+  MARKING_PHONE_VIEWS,
+  markingNoticeText,
+  markingState,
+} from './marking-state'
 import { inRanges, stepAt } from './steps'
 import { markTimes } from './taps'
 import {
@@ -24,13 +32,13 @@ export const RAIL_ENDS: readonly number[] = [10.6, 20.6, 29.9, 37.9, 46.9]
 
 // What several chapters share, in time order: each chapter adds its steps and windows.
 /** The screen on her phone after check-in (the test runner's data-view). */
-const PHONE_VIEWS = [...TEST_PHONE_VIEWS]
+const PHONE_VIEWS = [...TEST_PHONE_VIEWS, ...MARKING_PHONE_VIEWS]
 /** The screen on the lecturer's laptop (data-screen). */
-const LAPTOP_SCREENS = [...TEST_LAPTOP_SCREENS]
+const LAPTOP_SCREENS = [...TEST_LAPTOP_SCREENS, ...MARKING_LAPTOP_SCREENS]
 /** When the lecturer's cursor is on the laptop's screen. */
-const CURSOR = [...TEST_CURSOR]
+const CURSOR = [...TEST_CURSOR, ...MARKING_CURSOR]
 /** The notices at the top of the test runner. */
-const NOTICES = [...TEST_NOTICES]
+const NOTICES = [...TEST_NOTICES, ...MARKING_NOTICES]
 
 /**
  * Everything on the stage that depends on the moment, from timeline time alone (the prototype's
@@ -54,7 +62,7 @@ export const applyState: ApplyState = (t, els, text) => {
   // The notice keeps its last text while it slides away.
   const notice = NOTICES.find(([range]) => inRanges(t, [range]))?.[1]
   setAttr(els.net, 'data-n', notice ?? '')
-  const noticeText = notice ? testNoticeText(notice, text) : null
+  const noticeText = notice ? (testNoticeText(notice, text) ?? markingNoticeText(notice, text)) : null
   if (noticeText !== null) setText(els.net, noticeText)
 
   els.railItems.forEach((li, i) => {
@@ -64,4 +72,5 @@ export const applyState: ApplyState = (t, els, text) => {
   })
 
   testState(t, els, text)
+  markingState(t, els, text)
 }

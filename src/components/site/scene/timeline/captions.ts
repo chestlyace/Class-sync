@@ -13,6 +13,10 @@ export const CAPTIONS = [
   { id: 'offline', key: 'test.captions.offline', still: false },
   { id: 'exitLogged', key: 'test.captions.exitLogged', still: false },
   { id: 'mcqMarks', key: 'test.captions.mcqMarks', still: false },
+  { id: 'answerReaches', key: 'marking.captions.answerReaches', still: false },
+  { id: 'againstGuide', key: 'marking.captions.againstGuide', still: false },
+  { id: 'youDecide', key: 'marking.captions.youDecide', still: false },
+  { id: 'releaseReady', key: 'marking.captions.releaseReady', still: false },
 ] as const
 
 export type CaptionId = (typeof CAPTIONS)[number]['id']

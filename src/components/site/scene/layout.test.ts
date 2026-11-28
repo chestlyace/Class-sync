@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  cardAtLaptop,
   cardScale,
   computeLayout,
   onLaptop,
@@ -199,5 +200,27 @@ describe('wireGeometry', () => {
     expect(d.endsWith(`${end.x} ${end.y}`)).toBe(true)
     expect(tag.x).toBeCloseTo((px + end.x) / 2)
     expect(tag.y).toBeCloseTo((py + end.y) / 2)
+  })
+})
+
+describe('cardAtLaptop', () => {
+  it('puts the card on the top edge of the laptop screen, at reading size', () => {
+    const layout = computeLayout({ width: 1440, height: 900 }, true)
+    const top = onLaptop(layout.viewport, layout.l1, 840, LAPTOP_SCREEN.project(280, 0))
+    const at = cardAtLaptop(layout, 840, 420)
+    expect(at.x).toBeCloseTo(top.x)
+    expect(at.y).toBeCloseTo(Math.max(92, top.y - 4))
+    expect(at.s).toBe(1)
+  })
+
+  it('never goes closer than 92 px to the top of the stage', () => {
+    // A short wide screen puts the laptop's screen near the top: the card stops at 92.
+    const short = computeLayout({ width: 1280, height: 400 }, true)
+    expect(cardAtLaptop(short, 320, 300).y).toBe(92)
+    // On a phone the card fits the width.
+    const layout = computeLayout({ width: 390, height: 844 }, false)
+    const at = cardAtLaptop(layout, 390 * 1.3, 420)
+    expect(at.y).toBeGreaterThanOrEqual(92)
+    expect(at.s).toBeCloseTo(358 / 440)
   })
 })

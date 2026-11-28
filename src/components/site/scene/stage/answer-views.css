@@ -1,0 +1,103 @@
+/* Her screens on the phone after the test (answer-views.tsx), and the results notification. Part
+   of the class scene: see scene.css and test-app.css (the runner they sit in). */
+
+/* her own answer, before it is marked */
+.cs > .stage > .scene .app-b[data-view='ans'] .tb-timer {
+  opacity: 0;
+}
+.cs > .stage > .scene .tv-ans {
+  transform: translateX(22px);
+}
+.cs > .stage > .scene .app-b[data-view='ans'] .tv-ans {
+  opacity: 1;
+  transform: none;
+}
+.cs > .stage > .scene .app-b[data-view='ans'] .tv-done,
+.cs > .stage > .scene .app-b[data-view='result'] .tv-ans {
+  transform: translateX(-22px);
+}
+.cs > .stage > .scene .tv-qt2 {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: opacity 300ms ease;
+}
+.cs > .stage > .scene .tv p.tv-abox {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--site-screen-soft);
+  color: var(--site-screen-ink);
+  transition: opacity 300ms ease;
+}
+/* The answer card lifts off it: what stays behind fades. */
+.cs > .stage > .scene .app-b.lifted .tv-abox,
+.cs > .stage > .scene .app-b.lifted .tv-qt2 {
+  opacity: 0.22;
+}
+
+/* her released result */
+.cs > .stage > .scene .tv-result {
+  transform: translateX(22px);
+}
+.cs > .stage > .scene .app-b[data-view='result'] .tv-result {
+  opacity: 1;
+  transform: none;
+}
+.cs > .stage > .scene .app-b[data-view='result'] .tv-done {
+  transform: translateX(-22px);
+}
+.cs > .stage > .scene .app-b[data-view='result'] .tb-timer {
+  opacity: 0;
+}
+.cs > .stage > .scene .tv-big {
+  font-family: var(--display);
+  font-size: 64px;
+  line-height: 0.86;
+}
+.cs > .stage > .scene .res-rows {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--site-screen-line);
+}
+.cs > .stage > .scene .res-rows div {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--site-screen-line);
+  font-size: 12.5px;
+}
+.cs > .stage > .scene .res-rows b {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+.cs > .stage > .scene .tv p.tv-quote {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--site-screen-soft);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--site-screen-ink);
+}
+.cs > .stage > .scene .tv-wide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  margin-top: auto;
+  border-radius: 999px;
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* the notification when the results are out */
+.cs > .stage > .scene .net[data-n='note'] {
+  transform: none;
+  opacity: 1;
+  background: var(--site-screen);
+  color: var(--site-screen-ink);
+  box-shadow:
+    0 8px 24px color-mix(in srgb, var(--site-screen-ink) 22%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--site-screen-ink) 8%, transparent);
+}

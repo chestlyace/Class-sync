@@ -31,10 +31,25 @@ describe('buildSceneText', () => {
     expect(test.net.back).toBe('Back online. Everything is saved.')
   })
 
+  it('finds every string the marking chapter writes, in English', () => {
+    const { marking } = buildSceneText(translator(en))
+    expect(marking.progress).toEqual(['9 of 38 confirmed', '10 of 38 confirmed'])
+    expect(marking.confirm).toBe('Confirm 2')
+    expect(marking.cardConfirm).toBe('Confirm 2')
+    expect(marking.student).toBe('Student 12')
+    expect(marking.comment).toBe('Give an example next time you explain 2NF.')
+    expect(marking.confirmedByYou).toBe('Confirmed by you')
+    expect(marking.release.told).toBe('38 students told by email, WhatsApp and notification.')
+    expect(marking.notification).toBe('Clasync: your result for Normalisation quiz is out. Tap to see it.')
+  })
+
   it('finds them in French too', () => {
     const { test } = buildSceneText(translator(fr as unknown as typeof en))
     expect(test.questions[0].number).toBe('Question 4 sur 10')
     expect(test.next).toBe('Suivante')
     expect(test.status.working).toBe('Compose')
+    const { marking } = buildSceneText(translator(fr as unknown as typeof en))
+    expect(marking.student).toBe('Étudiant 12')
+    expect(marking.comment).toBe('Donnez un exemple la prochaine fois que vous expliquez la 2FN.')
   })
 })

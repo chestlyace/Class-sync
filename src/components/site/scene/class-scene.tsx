@@ -6,11 +6,14 @@ import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from '
 import { FEATURE_SLUGS } from '@/lib/site/features'
 import { trackUnits } from '@/lib/site/window'
 import { startScene } from './engine'
+import { AnswerCard } from './stage/answer-card'
+import { AnswerViews } from './stage/answer-views'
 import { Captions } from './stage/captions'
 import { CheckInApp } from './stage/check-in-app'
 import { collectStageEls } from './stage/els'
 import { Laptop } from './stage/laptop'
 import { LaptopLive } from './stage/laptop-live'
+import { LaptopMarking } from './stage/laptop-marking'
 import { Phone } from './stage/phone'
 import { Projector } from './stage/projector'
 import { Rail, ScrollCue } from './stage/rail'
@@ -24,9 +27,14 @@ import './stage/projector.css'
 import './stage/phone.css'
 import './stage/check-in-app.css'
 import './stage/laptop.css'
+import './stage/screen-ui.css'
 import './stage/laptop-live.css'
+import './stage/laptop-marking.css'
 import './stage/wire.css'
 import './stage/test-app.css'
+import './stage/answer-views.css'
+import './stage/card.css'
+import './stage/answer-card.css'
 import './stage/seats.css'
 import './stage/rail.css'
 
@@ -89,14 +97,18 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
           {/* Only a window that reaches the test loads the laptop's photo. */}
           <Laptop photo={to > LAPTOP_IN}>
             <LaptopLive />
+            <LaptopMarking />
           </Laptop>
           <Wire />
           <Phone>
             <CheckInApp />
             <OtherApp />
-            <TestApp />
+            <TestApp>
+              <AnswerViews />
+            </TestApp>
           </Phone>
         </div>
+        <AnswerCard />
         <Captions />
         <Seats />
         <ScrollCue label={t('home.hero.scrollCue')} />

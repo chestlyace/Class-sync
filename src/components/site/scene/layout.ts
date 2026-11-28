@@ -5,7 +5,7 @@
  * refreshes it in place before each rebuild, so tweens must read it through function-based values.
  */
 
-import { LAPTOP_PHOTO_HEIGHT, LAPTOP_PHOTO_WIDTH } from './stage/laptop-geometry'
+import { LAPTOP_PHOTO_HEIGHT, LAPTOP_PHOTO_WIDTH, LAPTOP_SCREEN, LAPTOP_SCREEN_WIDTH } from './stage/laptop-geometry'
 
 /** The drawn phone's size before scaling (`.phone` in phone.css), and its bezel (padding). */
 export const PHONE_WIDTH = 270
@@ -140,6 +140,16 @@ export function onLaptop(viewport: Viewport, at: Point, laptopWidth: number, pho
 /** A travelling card's scale: reading size, but never wider than the screen or taller than it allows. */
 export function cardScale(viewport: Viewport, cardHeight: number): number {
   return Math.min(1, (viewport.width - 32) / CARD_WIDTH, (viewport.height - 300) / cardHeight)
+}
+
+/**
+ * Where a travelling card lands in front of the laptop (prototype `atLaptop`): its top centre on
+ * the top edge of the laptop's screen (4 px above, never closer than 92 px to the top of the
+ * stage), at its reading scale. The cards are placed with xPercent -50 and a top origin.
+ */
+export function cardAtLaptop(layout: Layout, laptopWidth: number, cardHeight: number): Point & { s: number } {
+  const top = onLaptop(layout.viewport, layout.l1, laptopWidth, LAPTOP_SCREEN.project(LAPTOP_SCREEN_WIDTH / 2, 0))
+  return { x: top.x, y: Math.max(92, top.y - 4), s: cardScale(layout.viewport, cardHeight) }
 }
 
 /**

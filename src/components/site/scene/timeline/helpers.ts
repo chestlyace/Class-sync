@@ -97,3 +97,29 @@ export function pulseAt(tl: gsap.core.Timeline, els: StageEls, at: number, toLap
     )
     .set(els.wirePulse, { autoAlpha: 0 }, at + 0.25)
 }
+
+/**
+ * The lecturer's cursor comes onto the laptop's screen from near its bottom and stops on `el`
+ * (prototype `cursorIn`). Show it with a `.live` window in applyState.
+ */
+export function cursorTo(tl: gsap.core.Timeline, els: StageEls, el: HTMLElement, at: number): void {
+  const screen = els.laptopScreen
+  tl.fromTo(
+    els.cursor,
+    { x: () => screen.offsetWidth * 0.5, y: () => screen.offsetHeight * 0.94, autoAlpha: 0 },
+    {
+      x: () => offsetWithin(el, screen).x + el.offsetWidth * 0.6,
+      y: () => offsetWithin(el, screen).y + el.offsetHeight * 0.5,
+      autoAlpha: 1,
+      duration: 0.42,
+      ease: 'power2.inOut',
+      immediateRender: false,
+    },
+    at,
+  )
+}
+
+/** A click of a cursor (the laptop's or a card's): it presses in and back (prototype `click`). */
+export function clickAt(tl: gsap.core.Timeline, cursor: Element, at: number): void {
+  tl.to(cursor, { scale: 0.8, duration: 0.08, ease: 'power2.out' }, at).to(cursor, { scale: 1, duration: 0.1 }, at + 0.08)
+}

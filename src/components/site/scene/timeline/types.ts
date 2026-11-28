@@ -73,6 +73,32 @@ export type StageEls = {
   nextButton: HTMLElement
   /** The notice that drops in at the top of the test (offline, back, exit, a notification). */
   net: HTMLElement
+
+  // Marking (09:00): the laptop's marking and results screens, her answer on the phone, the card.
+  markCard: HTMLElement
+  markProgress: HTMLElement
+  markBar: HTMLElement
+  markConfirm: HTMLElement
+  releaseButton: HTMLElement
+  releaseNote: HTMLElement
+  /** Her answer on the phone, where the answer card starts. */
+  answerView: HTMLElement
+  answerGate: HTMLElement
+  answerCard: HTMLElement
+  answerCardIn: HTMLElement
+  /** The part of the card that opens once it reaches the laptop. */
+  answerMore: HTMLElement
+  answerWho: HTMLElement
+  guideItems: HTMLElement[]
+  suggestion: HTMLElement
+  suggestionChip: HTMLElement
+  comment: HTMLElement
+  commentBox: HTMLElement
+  commentTyped: HTMLElement
+  cardActions: HTMLElement
+  cardConfirm: HTMLElement
+  /** The card's own cursor (the lecturer's, over the card). */
+  cardCursor: SVGSVGElement
 }
 
 /**

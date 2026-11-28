@@ -278,6 +278,9 @@
   --site-other-app-bg: #efeae2;
   --site-other-app-out: #d9fdd3;
   --site-laptop-off: #060607;
+  /* Marking (scene/stage/laptop-marking.css): the shimmer while a mark is suggested. */
+  --site-shimmer: #e9ebf0;
+  --site-shimmer-light: #f6f7f9;
   /* The footer is dark in both themes. */
   --site-foot-bg: #1d1d1f;
   --site-foot-ink: #ffffff;

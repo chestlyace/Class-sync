@@ -43,3 +43,27 @@ export const LIVE_ROWS = [
 ] as const
 /** The one who has not joined the test (a fixed row). */
 export const NOT_JOINED = 'Mbarga Joel'
+
+/** Marking (09:00): her short answer is student 12's, with a suggested 2 of 3. */
+export const STUDENT_NUMBER = 12
+export const SUGGESTED_MARK = 2
+export const QUESTION_MARKS = 3
+/** The marks the lecturer can pick instead. */
+export const MARK_CHOICES = [0, 1, 2, 3] as const
+/** Answers confirmed before and after hers, out of everyone who sat the test (HERE). */
+export const CONFIRMED_BEFORE = 9
+export const CONFIRMED_AFTER = 10
+/** When she handed in (the test's end). */
+export const HANDED_IN_AT = '08:40'
+/** Her released result on the phone. */
+export const RESULT = { total: '16 / 20', choice: '12 / 14', short: '4 / 6' } as const
+/** The class's results on the laptop: one bar per band of marks out of 20, the class average's band (14-15) high. */
+export const RESULT_BARS = [
+  { band: '0-7', height: '12%', high: false },
+  { band: '8-9', height: '22%', high: false },
+  { band: '10-11', height: '40%', high: false },
+  { band: '12-13', height: '64%', high: false },
+  { band: '14-15', height: '100%', high: true },
+  { band: '16-17', height: '72%', high: false },
+  { band: '18-20', height: '34%', high: false },
+] as const

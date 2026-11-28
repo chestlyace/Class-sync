@@ -353,6 +353,26 @@ test.describe('feature pages', () => {
       await expect(scene.locator('[data-cs="sync"]')).toHaveClass(/\bshow\b/)
       await expect(scene.locator('[data-cs="sync-text"]')).toHaveText('Saved')
     })
+
+    test('/features/marking shows her answer card with the suggested mark and your comment', async ({ page }) => {
+      await page.goto('/features/marking')
+      const scene = page.locator('section.cs')
+      await expect(scene).toHaveAttribute('data-frozen')
+      await expect(scene).toHaveAttribute('data-staged')
+      await expect(scene).not.toHaveAttribute('data-pinned')
+      // The marking poster (24.92, FEATURES.marking.poster): the answer card is in front of the
+      // laptop (its gate is live 20.96 to 26.25), the suggested 2 / 3 is stamped on (23.1 to
+      // 23.38) and the comment is fully typed (24.0 to 24.9); the card is hidden in the still
+      // layout, so this is the frozen frame.
+      await expect(scene.locator('[data-cs="answer-gate"]')).toHaveClass(/\blive\b/)
+      const mark = scene.locator('[data-cs="suggestion"] b')
+      await expect(mark).toHaveText('2 / 3')
+      await expect(mark).toBeVisible()
+      const comment = scene.locator('[data-cs="comment-typed"]')
+      await expect(comment).toHaveText('Give an example next time you explain 2NF.')
+      await expect(comment).toBeVisible()
+      await expect(scene.locator('[data-cs="suggestion-chip"]')).toHaveText('Suggested')
+    })
   })
 })
 

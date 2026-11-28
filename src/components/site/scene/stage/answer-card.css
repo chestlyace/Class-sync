@@ -1,0 +1,94 @@
+/* The answer card (answer-card.tsx), on the card frame in card.css. Part of the class scene: see
+   scene.css. */
+
+/* Whose answer: flips from "Your answer" to "Student 12" as it reaches the laptop. */
+.cs > .stage > .ac-gate .ac-who {
+  display: inline-block;
+  color: var(--site-accent);
+}
+.cs > .stage > .ac-gate .ac-ans {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--site-screen-soft);
+  font-size: 15px;
+}
+.cs > .stage > .ac-gate .ac-more {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* The guide, ticked line by line (a cross for what the answer misses). */
+.cs > .stage > .ac-gate .ac-guide {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+}
+.cs > .stage > .ac-gate .ac-guide li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--site-screen-muted);
+  transition: color 250ms ease;
+}
+.cs > .stage > .ac-gate .ac-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--site-screen-line);
+  color: var(--site-ok-ink);
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+.cs > .stage > .ac-gate .ac-mark svg {
+  width: 11px;
+  height: 11px;
+  visibility: hidden;
+}
+.cs > .stage > .ac-gate .ac-guide li.on {
+  color: var(--site-screen-ink);
+}
+.cs > .stage > .ac-gate .ac-guide li.on .ac-mark {
+  border-color: var(--site-ok-bg);
+  background-color: var(--site-ok-bg);
+}
+.cs > .stage > .ac-gate .ac-guide li.on .ac-mark svg {
+  visibility: visible;
+}
+.cs > .stage > .ac-gate .ac-guide li.no .ac-mark {
+  color: var(--site-bad-ink);
+}
+.cs > .stage > .ac-gate .ac-guide li.no.on .ac-mark {
+  border-color: var(--site-bad-bg);
+  background-color: var(--site-bad-bg);
+}
+/* The suggested mark, stamped on; its chip turns green once the lecturer confirms. */
+.cs > .stage > .ac-gate .ac-sug {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  transform-origin: 0 60%;
+}
+.cs > .stage > .ac-gate .ac-sug b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 0.86;
+}
+.cs > .stage > .ac-gate .ac-sug .mv-chip {
+  font-size: 12.5px;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+.cs > .stage > .ac-gate .ac-comment {
+  display: grid;
+  gap: 5px;
+}
