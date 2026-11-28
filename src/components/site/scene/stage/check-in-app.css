@@ -1,0 +1,167 @@
+/* The check-in screen on the phone (check-in-app.tsx). Part of the class scene: see scene.css. */
+
+.cs .app-a {
+  position: relative;
+  height: 100%;
+  padding-top: 42px;
+  background: var(--site-screen);
+}
+.cs .appbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 12px 0;
+  padding: 7px 8px 7px 12px;
+  border: 1px solid var(--site-screen-line);
+  border-radius: 999px;
+}
+.cs .appbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.cs .appbar .menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--site-screen-soft);
+}
+.cs .app {
+  position: relative;
+  padding: 18px 14px 0;
+}
+.cs .app-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 0.9;
+}
+.cs .app .desc {
+  margin: 6px 0 14px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--site-screen-muted);
+}
+.cs .panel {
+  position: relative;
+  border: 1px solid var(--site-screen-line);
+  border-radius: 16px;
+  padding: 14px;
+  min-height: 262px;
+}
+.cs .view {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.cs .p-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cs .badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--site-screen-soft);
+  font-size: 11px;
+  font-weight: 600;
+}
+.cs .p-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--site-screen-muted);
+}
+.cs .p-label {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.cs .input {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 12px;
+  border: 1.5px solid var(--site-accent);
+  border-radius: 12px;
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  box-shadow: 0 0 0 3px var(--site-accent-ring);
+}
+.cs .caret {
+  width: 2px;
+  height: 22px;
+  margin-left: 1px;
+  background: var(--site-accent);
+  animation: cs-blink 1s steps(2, jump-none) infinite;
+}
+@keyframes cs-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.cs .hint {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--site-screen-muted);
+}
+.cs .p-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.cs .ok {
+  position: absolute;
+  inset: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  visibility: hidden;
+}
+.cs .ok-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--site-ok-bg);
+  color: var(--site-ok-ink);
+}
+.cs .ok-title {
+  font-family: var(--display);
+  font-size: 40px;
+  line-height: 0.9;
+}
+.cs .ok-sub {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--site-screen-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs .caret {
+    animation: none;
+  }
+}

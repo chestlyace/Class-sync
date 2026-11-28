@@ -229,6 +229,28 @@
   --site-screen-soft: #f5f5f7;
   --site-ok-bg: #dcfce7;
   --site-ok-ink: #166534;
+  /* The devices drawn in the scenes (components/site/scene): the same in both themes, like the
+     screens, so the dark blocks below do not repeat them. */
+  --site-accent-ring: rgba(37, 99, 235, 0.14);
+  --site-tap: rgba(29, 29, 31, 0.16);
+  --site-tap-edge: rgba(29, 29, 31, 0.3);
+  --site-sheen: rgba(255, 255, 255, 0.22);
+  --site-projector-case-top: #f4f4f6;
+  --site-projector-case-bottom: #c8c8ce;
+  --site-projector-case-edge: rgba(0, 0, 0, 0.18);
+  --site-projector-frame: #18181a;
+  --site-projector-sheet-edge: #f4f6fb;
+  --site-phone-metal-1: #6a6a70;
+  --site-phone-metal-2: #232326;
+  --site-phone-metal-3: #09090a;
+  --site-phone-metal-4: #2a2a2e;
+  --site-phone-metal-5: #5c5c62;
+  --site-phone-rim: rgba(255, 255, 255, 0.26);
+  --site-phone-black: #050506;
+  --site-phone-button: #3a3a3f;
+  --site-phone-glass: #0d0d10;
+  --site-phone-lens: #3b4a6b;
+  --site-phone-lens-dark: #0b0d14;
   /* The footer is dark in both themes. */
   --site-foot-bg: #1d1d1f;
   --site-foot-ink: #ffffff;

@@ -4388,6 +4388,7 @@
     },
     "scene": {
       "shared": {
+        "stageLabel": "A class on Clasync: the projector shows a check-in code, a student types it on her phone, and the room fills up",
         "projectorLabel": "The classroom projector showing a six-character check-in code and how many students have checked in",
         "laptopLabel": "The lecturer's laptop on the live view of a test: who is working, who is away, and how many have handed in",
         "phoneLabel": "A student's phone on the Clasync check-in screen",
