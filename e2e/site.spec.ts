@@ -601,3 +601,88 @@ test.describe('phone', () => {
     await expectNoHorizontalScroll(page)
   })
 })
+
+test.describe('questions, what is new and for schools', () => {
+  test.use({ viewport: DESKTOP })
+
+  const PAGES = [
+    { path: '/questions', h1: 'Straight answers.' },
+    { path: '/changelog', h1: "What's new" },
+    { path: '/for-schools', h1: 'Bring your whole department.' },
+  ]
+  for (const { path, h1 } of PAGES) {
+    test(`${path} has one main and its heading`, async ({ page }) => {
+      await page.goto(path)
+      await expect(page.locator('main')).toHaveCount(1)
+      const heading = page.getByRole('heading', { level: 1 })
+      await expect(heading).toHaveCount(1)
+      await expect(heading).toHaveText(h1)
+    })
+  }
+
+  test('/questions opens one answer at a time, the first at the start', async ({ page }) => {
+    await page.goto('/questions')
+    const marks = page.getByRole('button', { name: "Who can see my students' marks?" })
+    const ai = page.getByRole('button', { name: 'Can the AI send anything to my students?' })
+    await expect(marks).toHaveAttribute('aria-expanded', 'true')
+    await expect(ai).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.locator('#answer-marks p')).toBeVisible()
+    await expect(page.locator('#answer-ai p')).toBeHidden()
+
+    // Retries the click only if one before hydration was lost.
+    await expect(async () => {
+      if ((await ai.getAttribute('aria-expanded')) !== 'true') await ai.click()
+      await expect(ai).toHaveAttribute('aria-expanded', 'true', { timeout: 1_000 })
+    }).toPass({ timeout: 15_000 })
+    await expect(marks).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.locator('#answer-ai p')).toBeVisible()
+    await expect(page.locator('#answer-marks p')).toBeHidden()
+
+    // A click on the open one closes it.
+    await ai.click()
+    await expect(ai).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.locator('#answer-ai p')).toBeHidden()
+  })
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false })
+
+    test('/questions shows all five answers', async ({ page }) => {
+      await page.goto('/questions')
+      for (const id of ['marks', 'ai', 'cheating', 'connection', 'install']) {
+        await expect(page.locator(`#answer-${id} p`)).toBeVisible()
+      }
+    })
+  })
+
+  test('/changelog lists what shipped, with no roadmap', async ({ page }) => {
+    await page.goto('/changelog')
+    for (const title of ['Online classes', 'Catch-up tests', 'Timetable']) {
+      await expect(page.getByRole('heading', { level: 2, name: title, exact: true })).toBeVisible()
+    }
+    await expect(page.locator('main')).not.toContainText(/Coming next|In testing|Planned/)
+  })
+
+  test('/for-schools has the email links', async ({ page }) => {
+    await page.goto('/for-schools')
+    await expect(page.locator('main a[href^="mailto:"]').first()).toBeVisible()
+    await expect(page.locator('#contact a[href^="mailto:"]').first()).toBeVisible()
+  })
+
+  test.describe('phone, French', () => {
+    test.use({ viewport: PHONE })
+
+    for (const { path, h1 } of [
+      { path: '/questions', h1: 'Réponses franches.' },
+      { path: '/changelog', h1: 'Nouveautés' },
+      { path: '/for-schools', h1: 'Équipez tout votre département.' },
+    ]) {
+      test(`${path} never scrolls sideways`, async ({ page, context, baseURL }) => {
+        await context.addCookies([{ name: 'NEXT_LOCALE', value: 'fr', url: baseURL! }])
+        await page.goto(path)
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1)
+        await expectNoHorizontalScroll(page)
+      })
+    }
+  })
+})

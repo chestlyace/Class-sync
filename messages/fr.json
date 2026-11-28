@@ -3328,6 +3328,18 @@
     "description": "Tout ce qui est arrivé dans Clasync, du plus récent au plus ancien.",
     "eyebrow": "Journal des changements",
     "items": {
+      "onlineClasses": {
+        "title": "Cours en ligne",
+        "body": "Ajoutez un lien Google Meet et les étudiants ont un bouton Rejoindre."
+      },
+      "catchUp": {
+        "title": "Tests de rattrapage",
+        "body": "Redonnez un test manqué, seulement aux étudiants qui l'ont manqué."
+      },
+      "timetable": {
+        "title": "Planning",
+        "body": "Votre semaine par classe, avec un rappel avant chacun des cours."
+      },
       "app": {
         "title": "Installez Clasync comme une application",
         "body": "Ajoutez Clasync à votre téléphone ou à votre ordinateur et ouvrez-le comme n'importe quelle application."

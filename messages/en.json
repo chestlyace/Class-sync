@@ -3328,6 +3328,18 @@
     "description": "Everything that has shipped in Clasync, newest first.",
     "eyebrow": "Changelog",
     "items": {
+      "onlineClasses": {
+        "title": "Online classes",
+        "body": "Add a Google Meet link and students get a Join button."
+      },
+      "catchUp": {
+        "title": "Catch-up tests",
+        "body": "Give a missed test again, only to the students who missed it."
+      },
+      "timetable": {
+        "title": "Timetable",
+        "body": "Your week by class, with a reminder before each one."
+      },
       "app": {
         "title": "Install Clasync as an app",
         "body": "Add Clasync to your phone or computer and open it like any other app."
