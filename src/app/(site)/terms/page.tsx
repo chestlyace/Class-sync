@@ -1,10 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import Link from 'next/link'
 import { PageHeader, Panel, SectionHeading } from '@/components/page-header'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteNav } from '@/components/site-nav'
 import { supportEmail } from '@/lib/contact'
-import { getSessionUser } from '@/server/auth/session'
 
 /** Change along with the text: shown as "Last updated". */
 const UPDATED = new Date('2026-11-11T12:00:00Z')
@@ -33,8 +30,6 @@ const sections = [
 export default async function TermsPage() {
   const t = await getTranslations('terms')
   const locale = await getLocale()
-  // Best effort, like the 404 page: a session lookup failure must not hide the terms.
-  const user = await getSessionUser().catch(() => null)
   const date = new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(UPDATED)
   const address = supportEmail()
   const linkClass = 'font-medium text-primary underline-offset-4 hover:underline'
@@ -54,7 +49,6 @@ export default async function TermsPage() {
 
   return (
     <>
-      <SiteNav user={user} />
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-4 pt-8 pb-20 sm:pt-12">
         <PageHeader eyebrow={t('updated', { date })} title={t('title')} description={t('description')} />
         <p className="leading-relaxed">{t.rich('intro', rich)}</p>
@@ -75,7 +69,6 @@ export default async function TermsPage() {
           </section>
         ))}
       </main>
-      <SiteFooter />
     </>
   )
 }

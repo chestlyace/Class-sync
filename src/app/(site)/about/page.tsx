@@ -2,8 +2,6 @@ import { LockKeyhole, Smartphone, UserCheck } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import Link from 'next/link'
 import { Eyebrow, Panel, SectionHeading } from '@/components/page-header'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteNav } from '@/components/site-nav'
 import { buttonVariants } from '@/components/ui/button'
 import { HELLO_EMAIL, supportEmail } from '@/lib/contact'
 import { getSessionUser } from '@/server/auth/session'
@@ -31,7 +29,6 @@ export default async function AboutPage() {
 
   return (
     <>
-      <SiteNav user={user} />
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-20 px-4 pt-12 pb-24 sm:gap-24 sm:pt-20">
         <header className="flex flex-col gap-6">
           <Eyebrow>{t('eyebrow')}</Eyebrow>
@@ -87,7 +84,6 @@ export default async function AboutPage() {
           </Panel>
         </section>
       </main>
-      <SiteFooter />
     </>
   )
 }

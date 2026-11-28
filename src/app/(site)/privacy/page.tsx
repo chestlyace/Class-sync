@@ -1,8 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import { PageHeader, Panel, SectionHeading } from '@/components/page-header'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteNav } from '@/components/site-nav'
-import { getSessionUser } from '@/server/auth/session'
 
 /** Where privacy questions and deletion requests go (forwards to the owner). */
 const PRIVACY_CONTACT = 'chestlyace@clasync.online'
@@ -33,8 +30,6 @@ const sections = [
 export default async function PrivacyPage() {
   const t = await getTranslations('privacy')
   const locale = await getLocale()
-  // Best effort, like the 404 page: a session lookup failure must not hide the policy.
-  const user = await getSessionUser().catch(() => null)
   const date = new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(UPDATED)
   const rich = {
     address: PRIVACY_CONTACT,
@@ -47,7 +42,6 @@ export default async function PrivacyPage() {
 
   return (
     <>
-      <SiteNav user={user} />
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-4 pt-8 pb-20 sm:pt-12">
         <PageHeader eyebrow={t('updated', { date })} title={t('title')} description={t('description')} />
         <p className="leading-relaxed">{t.rich('intro', rich)}</p>
@@ -69,7 +63,6 @@ export default async function PrivacyPage() {
           </section>
         ))}
       </main>
-      <SiteFooter />
     </>
   )
 }

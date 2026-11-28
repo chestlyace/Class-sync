@@ -2,11 +2,8 @@ import { CalendarCheck, Calculator, Smartphone, Users } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import Link from 'next/link'
 import { Eyebrow, Panel, SectionHeading } from '@/components/page-header'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteNav } from '@/components/site-nav'
 import { buttonVariants } from '@/components/ui/button'
 import { HELLO_EMAIL } from '@/lib/contact'
-import { getSessionUser } from '@/server/auth/session'
 
 export async function generateMetadata() {
   const t = await getTranslations('forSchools')
@@ -25,13 +22,10 @@ const steps = ['talk', 'setup', 'join'] as const
 /** The public page for departments and schools, ending in a "talk to us" email to hello@. */
 export default async function ForSchoolsPage() {
   const t = await getTranslations('forSchools')
-  // Best effort, like the 404 page: a session lookup failure must not hide the page.
-  const user = await getSessionUser().catch(() => null)
   const mailto = `mailto:${HELLO_EMAIL}?subject=${encodeURIComponent(t('contact.subject'))}`
 
   return (
     <>
-      <SiteNav user={user} />
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-20 px-4 pt-12 pb-24 sm:gap-24 sm:pt-20">
         <header className="flex flex-col gap-6">
           <Eyebrow>{t('eyebrow')}</Eyebrow>
@@ -90,7 +84,6 @@ export default async function ForSchoolsPage() {
           </Panel>
         </section>
       </main>
-      <SiteFooter />
     </>
   )
 }

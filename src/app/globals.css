@@ -53,6 +53,27 @@
   --color-alert-soft: var(--alert-soft);
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
+  /* Public site only (defined on [data-site], below): colours the app's tokens have no name for. */
+  --color-site-accent: var(--site-accent);
+  --color-site-on-accent: var(--site-on-accent);
+  --color-site-accent-text: var(--site-accent-text);
+  --color-site-nav: var(--site-nav-bg);
+  --color-site-shadow: var(--site-shadow);
+  --color-site-glow: var(--site-glow);
+  --color-site-screen: var(--site-screen);
+  --color-site-screen-ink: var(--site-screen-ink);
+  --color-site-screen-muted: var(--site-screen-muted);
+  --color-site-screen-line: var(--site-screen-line);
+  --color-site-screen-soft: var(--site-screen-soft);
+  --color-site-ok-bg: var(--site-ok-bg);
+  --color-site-ok-ink: var(--site-ok-ink);
+  --color-site-foot: var(--site-foot-bg);
+  --color-site-foot-ink: var(--site-foot-ink);
+  --color-site-foot-text: var(--site-foot-text);
+  --color-site-foot-muted: var(--site-foot-muted);
+  --color-site-foot-line: var(--site-foot-line);
+  --color-site-foot-button-line: var(--site-foot-button-line);
+  --ease-site: cubic-bezier(0.23, 1, 0.32, 1);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -182,6 +203,114 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* ---------- Public site: light and dark (app/(site)/layout.tsx) ----------
+   The public layout's wrapper carries [data-site]; its inline script and ThemeToggle set
+   data-site-theme="light|dark" on it. The app's own token names are re-pointed here, so the moved
+   pages (About, Privacy, ...) follow the theme untouched; --site-* holds what has no app token.
+   The same values go on <html> while a public page is shown (:root:has), so the page canvas,
+   overscroll and anything portalled to <body> never show white under a dark page. Without
+   JavaScript there is no attribute and the system setting decides. Nothing here reaches the
+   signed-in app: it never renders [data-site]. */
+[data-site],
+:root:has([data-site]) {
+  --border: #d9d9de;
+  --site-accent: #2563eb;
+  --site-on-accent: #ffffff;
+  --site-accent-text: #2563eb;
+  --site-nav-bg: rgba(255, 255, 255, 0.86);
+  --site-shadow: rgba(29, 29, 31, 0.22);
+  --site-glow: rgba(37, 99, 235, 0);
+  /* Screens drawn inside the scenes (projector, phone, laptop) stay light in both themes. */
+  --site-screen: #ffffff;
+  --site-screen-ink: #1d1d1f;
+  --site-screen-muted: #6e6e73;
+  --site-screen-line: #e3e3e8;
+  --site-screen-soft: #f5f5f7;
+  --site-ok-bg: #dcfce7;
+  --site-ok-ink: #166534;
+  /* The footer is dark in both themes. */
+  --site-foot-bg: #1d1d1f;
+  --site-foot-ink: #ffffff;
+  --site-foot-text: #d2d2d7;
+  --site-foot-muted: #a1a1a6;
+  --site-foot-line: #3a3a3d;
+  --site-foot-button-line: #4a4a4f;
+  color-scheme: light;
+}
+[data-site][data-site-theme='dark'],
+:root:has([data-site][data-site-theme='dark']) {
+  --background: #131314;
+  --foreground: #f5f5f7;
+  --card: #131314;
+  --card-foreground: #f5f5f7;
+  --popover: #131314;
+  --popover-foreground: #f5f5f7;
+  /* Blue as text and icons on the dark page; filled blue buttons use --site-accent. */
+  --primary: #7aa7ff;
+  --primary-foreground: #131314;
+  --secondary: #1f1f21;
+  --secondary-foreground: #f5f5f7;
+  --muted: #1f1f21;
+  --muted-foreground: #a1a1a6;
+  --accent: #2a2a2d;
+  --accent-foreground: #f5f5f7;
+  --destructive: #f87171;
+  --border: #3a3a3d;
+  --input: #4a4a4f;
+  --ring: #7aa7ff;
+  --subtle: #d2d2d7;
+  --site-accent-text: #7aa7ff;
+  --site-nav-bg: rgba(31, 31, 33, 0.86);
+  --site-shadow: rgba(0, 0, 0, 0.6);
+  --site-glow: rgba(122, 167, 255, 0.28);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-site]:not([data-site-theme]),
+  :root:has([data-site]:not([data-site-theme])) {
+    --background: #131314;
+    --foreground: #f5f5f7;
+    --card: #131314;
+    --card-foreground: #f5f5f7;
+    --popover: #131314;
+    --popover-foreground: #f5f5f7;
+    --primary: #7aa7ff;
+    --primary-foreground: #131314;
+    --secondary: #1f1f21;
+    --secondary-foreground: #f5f5f7;
+    --muted: #1f1f21;
+    --muted-foreground: #a1a1a6;
+    --accent: #2a2a2d;
+    --accent-foreground: #f5f5f7;
+    --destructive: #f87171;
+    --border: #3a3a3d;
+    --input: #4a4a4f;
+    --ring: #7aa7ff;
+    --subtle: #d2d2d7;
+    --site-accent-text: #7aa7ff;
+    --site-nav-bg: rgba(31, 31, 33, 0.86);
+    --site-shadow: rgba(0, 0, 0, 0.6);
+    --site-glow: rgba(122, 167, 255, 0.28);
+    color-scheme: dark;
+  }
+}
+/* The theme toggle's icon and label: one of the two pairs is shown, by the current theme. */
+[data-site] .site-theme-dark-only,
+[data-site][data-site-theme='dark'] .site-theme-light-only {
+  display: none;
+}
+[data-site][data-site-theme='dark'] .site-theme-dark-only {
+  display: inline-flex;
+}
+@media (prefers-color-scheme: dark) {
+  [data-site]:not([data-site-theme]) .site-theme-light-only {
+    display: none;
+  }
+  [data-site]:not([data-site-theme]) .site-theme-dark-only {
+    display: inline-flex;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -191,6 +320,12 @@
   }
   html {
     @apply font-sans;
+  }
+  /* Public site: the prototype's focus outline. Components that draw their own ring
+     (outline-none + focus-visible:ring) keep it, since utilities win over this layer. */
+  [data-site] :focus-visible {
+    outline: 2px solid var(--site-accent-text);
+    outline-offset: 3px;
   }
 }
 /* Taking a test: no pull-to-refresh or overscroll bounce (a reload mid-test is never wanted). */

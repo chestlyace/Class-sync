@@ -1,8 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import { PageHeader } from '@/components/page-header'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteNav } from '@/components/site-nav'
-import { getSessionUser } from '@/server/auth/session'
 
 export async function generateMetadata() {
   const t = await getTranslations('changelog')
@@ -24,13 +21,10 @@ const releases = [
 export default async function ChangelogPage() {
   const t = await getTranslations('changelog')
   const locale = await getLocale()
-  // Best effort, like the 404 page: a session lookup failure must not hide the page.
-  const user = await getSessionUser().catch(() => null)
   const format = new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' })
 
   return (
     <>
-      <SiteNav user={user} />
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-12 px-4 pt-8 pb-20 sm:pt-12">
         <PageHeader eyebrow={t('eyebrow')} title={t('title')} description={t('description')} />
         <ol className="flex flex-col">
@@ -54,7 +48,6 @@ export default async function ChangelogPage() {
           ))}
         </ol>
       </main>
-      <SiteFooter />
     </>
   )
 }
