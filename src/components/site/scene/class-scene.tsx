@@ -31,20 +31,20 @@ type ClassSceneProps = {
    */
   hero?: ReactNode
   /**
-   * Feature pages: with reduced motion, after mount, show one still frame of `window` (its middle),
-   * laid out as in pinned mode but in the page flow and following nothing (engine.ts). Without it,
-   * reduced motion keeps the server's still layout (the home page).
+   * Feature pages (FEATURES[slug].poster): with reduced motion, after mount, show one still frame at
+   * this timeline time, laid out as in pinned mode but in the page flow and following nothing
+   * (engine.ts). Without it, reduced motion keeps the server's still layout (the home page).
    */
-  frozen?: boolean
+  frozenAt?: number
 }
 
 /**
  * The class played by scrolling: a projector, a student's phone and the room. The server renders
- * the still layout (also what shows with JavaScript off, or reduced motion without `frozen`); after
- * mount, when motion is allowed, the stage pins and scroll plays `window` of the master timeline
- * (engine.ts). With reduced motion and `frozen`, it shows the middle of `window` instead.
+ * the still layout (also what shows with JavaScript off, or reduced motion without `frozenAt`);
+ * after mount, when motion is allowed, the stage pins and scroll plays `window` of the master
+ * timeline (engine.ts). With reduced motion and `frozenAt`, it shows that one moment instead.
  */
-export function ClassScene({ window: timeWindow, hero, frozen = false }: ClassSceneProps) {
+export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassSceneProps) {
   const t = useTranslations('site')
   const router = useRouter()
   const rootRef = useRef<HTMLElement>(null)
@@ -62,9 +62,9 @@ export function ClassScene({ window: timeWindow, hero, frozen = false }: ClassSc
       text,
       underNav,
       onRailSelect: (index) => router.push(`/features/${FEATURE_SLUGS[index]}`),
-      frozen,
+      frozenAt,
     })
-  }, [from, to, text, underNav, frozen, router])
+  }, [from, to, text, underNav, frozenAt, router])
 
   return (
     <section ref={rootRef} className="cs" style={{ '--units': trackUnits(timeWindow) } as CSSProperties}>

@@ -68,8 +68,9 @@
   opacity: var(--on);
 }
 
-/* pinned (and frozen): across the bottom of the stage (the still layout's column gives the gutters otherwise) */
-:is(.cs[data-pinned], .cs[data-frozen]) > .stage > .seats {
+/* staged (pinned or frozen): across the bottom of the stage (the still layout's column gives the
+   gutters otherwise) */
+.cs[data-staged] > .stage > .seats {
   position: absolute;
   z-index: 3;
   left: 0;
@@ -90,7 +91,7 @@
   .cs > .stage > .seats .chips {
     gap: 5px;
   }
-  :is(.cs[data-pinned], .cs[data-frozen]) > .stage > .seats {
+  .cs[data-staged] > .stage > .seats {
     bottom: calc(40px + 1vh);
   }
   .cs > .stage > .seats .seat-label strong {

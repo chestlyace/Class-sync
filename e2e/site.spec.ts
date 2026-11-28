@@ -233,10 +233,10 @@ const FEATURE_PAGES: Record<string, { name: string; title: string; next: string 
 }
 
 /**
- * English scene text (site.scene and site.home.grid in en.json) that a French page must never show.
- * "Check in" as two whole words, so "Checked in" or "check-in" do not count.
+ * English scene text (site.scene and site.home.grid in en.json) that a French page must never show,
+ * as whole words: "Checked in", "check-in" or "Question 4 of 100" do not count.
  */
-const ENGLISH_SCENE_TEXT = [/\bCheck in\b/, /Question 4 of 10/, /Start test/]
+const ENGLISH_SCENE_TEXT = [/\bCheck in\b/, /\bQuestion 4 of 10\b/, /\bStart test\b/]
 
 test.describe('feature pages', () => {
   test.describe('desktop', () => {
@@ -302,21 +302,36 @@ test.describe('feature pages', () => {
       await page.goto('/features/ca')
       const scene = page.locator('section.cs')
       await expect(scene).toHaveAttribute('data-frozen')
+      await expect(scene).toHaveAttribute('data-staged')
       await expect(scene).not.toHaveAttribute('data-pinned')
-      // The middle of the CA window (33.45): her test mark has landed in her CA card
-      // (site.scene.ca.card.tests.counted; the prototype writes it from 31.1, the card shows 29.7 to 34.3).
+      // The CA poster (32.7, FEATURES.ca.poster): her test mark has landed in her CA card
+      // (site.scene.ca.card.tests.counted; written from 31.1, the card shows 30.3 to 33.8).
       await expect(scene.getByText('CA 1: 16 / 20, counted as 8 of 10', { exact: true })).toBeVisible()
     })
 
-    test('/features/attendance shows the phone checked in, nothing pinned', async ({ page }) => {
+    test('/features/attendance shows the phone checked in and the count at 38, nothing pinned', async ({ page }) => {
       await page.goto('/features/attendance')
       const scene = page.locator('section.cs')
       await expect(scene).toHaveAttribute('data-frozen')
+      await expect(scene).toHaveAttribute('data-staged')
       await expect(scene).not.toHaveAttribute('data-pinned')
-      // The middle of [1.9, 10] is 5.95: the form has gone (5.4 to 5.7) and "Checked in" is up
-      // (5.6 to 6.0). The still layout shows the opposite, so this is the frozen frame.
+      // The attendance poster (6.6, FEATURES.attendance.poster): the form has gone (5.4 to 5.7),
+      // "Checked in" is up (5.6 to 6.0) and the count has rolled from 37 to 38 (5.7 to 6.2). The
+      // still layout shows the form and 37, so this is the frozen frame.
       await expect(scene.getByText('Checked in', { exact: true })).toBeVisible()
       await expect(scene.locator('[data-cs="check-in-form"]')).toBeHidden()
+      // The roll shows its second number, 38, fully inside its window (top edges level).
+      const roll = scene.locator('[data-cs="count-roll"]')
+      await expect(roll.locator('b').nth(1)).toHaveText('38')
+      await expect
+        .poll(() =>
+          roll.evaluate((el) => {
+            const box = (el.parentElement as HTMLElement).getBoundingClientRect()
+            const here = (el.children[1] as HTMLElement).getBoundingClientRect()
+            return Math.abs(here.top - box.top)
+          }),
+        )
+        .toBeLessThan(1)
     })
   })
 })

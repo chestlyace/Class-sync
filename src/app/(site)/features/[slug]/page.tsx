@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<'/features/[slug]'>
 
 /**
  * One feature of Clasync (prototype 1265-1283): what it is, its own stretch of the class played by
- * scrolling (a still frame of it with reduced motion), what you get, the next feature, and the
+ * scrolling (its poster frame with reduced motion), what you get, the next feature, and the
  * closing call to action. Signed-in visitors may read it too.
  */
 export default async function FeaturePage({ params }: PageProps<'/features/[slug]'>) {
@@ -31,7 +31,7 @@ export default async function FeaturePage({ params }: PageProps<'/features/[slug
   return (
     <main className="flex flex-1 flex-col">
       <FeatureHeader slug={slug} />
-      <ClassScene window={FEATURES[slug].window} frozen />
+      <ClassScene window={FEATURES[slug].window} frozenAt={FEATURES[slug].poster} />
       <RevealOnScroll>
         <FeaturePoints slug={slug} />
         <ClosingCta />

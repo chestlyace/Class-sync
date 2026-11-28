@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FEATURE_SLUGS, isFeatureSlug, nextFeature } from './features'
+import { FEATURES, FEATURE_SLUGS, isFeatureSlug, nextFeature } from './features'
 
 describe('isFeatureSlug', () => {
   it('accepts the six feature slugs', () => {
@@ -24,5 +24,15 @@ describe('nextFeature', () => {
 
   it('wraps from the last feature to the first', () => {
     expect(nextFeature('assistant')).toBe('attendance')
+  })
+})
+
+describe('FEATURES posters', () => {
+  it('lie strictly inside their window', () => {
+    for (const slug of FEATURE_SLUGS) {
+      const { window, poster } = FEATURES[slug]
+      expect(poster, slug).toBeGreaterThan(window[0])
+      expect(poster, slug).toBeLessThan(window[1])
+    }
   })
 })

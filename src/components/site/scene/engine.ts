@@ -17,6 +17,11 @@ const FROZEN_WIDE = '(min-width: 900px) and (prefers-reduced-motion: reduce)'
 const FROZEN_NARROW = '(max-width: 899.98px) and (prefers-reduced-motion: reduce)'
 /** How long a frozen frame waits for resizing to settle before it lays itself out again. */
 const FROZEN_RESIZE_DELAY = 150
+/**
+ * On a touch screen, a height-only change smaller than this is the address bar showing or hiding
+ * while the page scrolls: the frozen frame keeps its layout (a turn or a new width re-lays out).
+ */
+const ADDRESS_BAR_SLACK = 160
 
 export type SceneOptions = {
   /** The stretch of the class timeline this page plays. */
@@ -27,10 +32,11 @@ export type SceneOptions = {
   /** A click on time-rail item i. */
   onRailSelect: (index: number) => void
   /**
-   * With reduced motion, show one still frame of the window (its middle) laid out as in pinned
-   * mode, instead of the server's still layout. Feature pages only.
+   * With reduced motion, show one still frame at this timeline time (a feature's poster) laid out
+   * as in pinned mode, instead of the server's still layout. Feature pages only; `undefined` keeps
+   * the still layout.
    */
-  frozen: boolean
+  frozenAt: number | undefined
 }
 
 const viewport = (): Viewport => ({ width: window.innerWidth, height: window.innerHeight })
@@ -105,8 +111,10 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
       contextSafe ? (contextSafe(fn) as unknown as F) : fn
     let live = true
 
-    // Pinned mode on (the prototype's `.js` class), before anything is measured.
+    // Pinned mode on (the prototype's `.js` class), before anything is measured. `data-staged`
+    // carries the stage layout pinned mode shares with the frozen frame.
     root.setAttribute('data-pinned', '')
+    root.setAttribute('data-staged', '')
 
     // At the top of the page the track slides up by the sticky nav's height, so the stage fills
     // the viewport from the top while the nav floats over it, whatever else is on the page.
@@ -200,40 +208,62 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
       writeCode(els, CODES[0])
       applyState(STILL_TIME, els, text)
       root.removeAttribute('data-pinned')
+      root.removeAttribute('data-staged')
       root.style.removeProperty('--cs-pull')
     }
   })
 
-  // Reduced motion on a feature page: one still frame of the page's own window, laid out as in
-  // pinned mode (data-frozen shares pinned mode's stage rules in the stylesheets). Nothing follows
-  // the scroll: no ScrollTrigger, no pin, no tall track, no tilt, no code rotation, no glide.
-  if (options.frozen) {
+  // Reduced motion on a feature page: one still frame of the page's own chapter (its poster), laid
+  // out as in pinned mode (`data-staged` carries the shared stage rules in the stylesheets).
+  // Nothing follows the scroll: no ScrollTrigger, no pin, no tall track, no tilt, no code
+  // rotation, no glide.
+  const { frozenAt } = options
+  if (frozenAt !== undefined) {
     mm.add({ wide: FROZEN_WIDE, narrow: FROZEN_NARROW }, (context) => {
       const wide = Boolean(context.conditions?.wide)
-      const time = at(0.5)
+      const time = frozenAt
       let live = true
 
       root.setAttribute('data-frozen', '')
-      const layout = computeLayout(viewport(), wide)
+      root.setAttribute('data-staged', '')
+      let laidOut = viewport()
+      const layout = computeLayout(laidOut, wide)
       const tl = buildTimeline(els, text, layout)
       tl.time(time)
       applyState(tl.time(), els, text)
       const stopRail = listenToRail(els, options.onRailSelect)
 
+      const layOutAgain = () => {
+        laidOut = viewport()
+        relayout(tl, els, text, layout, wide, time)
+      }
       // A resize or a turn of the phone lays the frame out again once it settles (crossing 900 px
-      // is a change of media query: gsap reverts this context and runs it again).
+      // is a change of media query: gsap reverts this context and runs it again). On a touch
+      // screen, a small height-only change (the address bar showing or hiding while the page
+      // scrolls) is left alone, so the devices don't shift; a new width or a turn always counts.
+      const touch = window.matchMedia('(pointer: coarse)').matches
       let timer: ReturnType<typeof setTimeout> | undefined
-      const onResize = () => {
+      let turned = false
+      const schedule = (turn: boolean) => {
+        turned ||= turn
         clearTimeout(timer)
         timer = setTimeout(() => {
-          if (live) relayout(tl, els, text, layout, wide, time)
+          const force = turned
+          turned = false
+          if (!live) return
+          const now = viewport()
+          const barOnly =
+            touch && now.width === laidOut.width && Math.abs(now.height - laidOut.height) < ADDRESS_BAR_SLACK
+          if (force || !barOnly) layOutAgain()
         }, FROZEN_RESIZE_DELAY)
       }
+      const onResize = () => schedule(false)
+      const onTurn = () => schedule(true)
       window.addEventListener('resize', onResize)
-      window.addEventListener('orientationchange', onResize)
+      window.addEventListener('orientationchange', onTurn)
       // Late fonts change sizes the tweens measured (tap positions).
       document.fonts?.ready.then(() => {
-        if (live) relayout(tl, els, text, layout, wide, time)
+        if (live) layOutAgain()
       })
 
       return () => {
@@ -241,10 +271,11 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
         clearTimeout(timer)
         gsap.killTweensOf(tl)
         window.removeEventListener('resize', onResize)
-        window.removeEventListener('orientationchange', onResize)
+        window.removeEventListener('orientationchange', onTurn)
         stopRail()
         applyState(STILL_TIME, els, text)
         root.removeAttribute('data-frozen')
+        root.removeAttribute('data-staged')
       }
     })
   }

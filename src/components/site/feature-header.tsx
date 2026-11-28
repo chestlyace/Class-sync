@@ -29,7 +29,7 @@ export async function FeatureHeader({ slug }: { slug: FeatureSlug }) {
         <span>{t(`${slug}.time`)}</span>
       </nav>
       <h1
-        className="m-0 max-w-[11em] font-display text-[clamp(52px,8.4vw,128px)] leading-[0.88] font-normal text-balance"
+        className="m-0 max-w-[11em] font-display text-[clamp(52px,8.4vw,128px)] leading-[0.88] font-normal tracking-[0.004em] text-balance"
       >
         {t(`${slug}.title`)}
       </h1>

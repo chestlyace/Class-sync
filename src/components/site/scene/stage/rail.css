@@ -40,7 +40,7 @@
   }
 }
 
-:is(.cs[data-pinned], .cs[data-frozen]) > .stage > .rail {
+.cs[data-staged] > .stage > .rail {
   display: block;
   position: absolute;
   z-index: 3;
@@ -91,7 +91,7 @@
   .cs[data-pinned] > .stage > .cue {
     display: none;
   }
-  :is(.cs[data-pinned], .cs[data-frozen]) > .stage > .rail {
+  .cs[data-staged] > .stage > .rail {
     left: 16px;
     right: 16px;
     height: 40px;
