@@ -67,6 +67,13 @@
   --color-site-screen-soft: var(--site-screen-soft);
   --color-site-ok-bg: var(--site-ok-bg);
   --color-site-ok-ink: var(--site-ok-ink);
+  --color-site-ok-line: var(--site-ok-line);
+  --color-site-bad-bg: var(--site-bad-bg);
+  --color-site-bad-line: var(--site-bad-line);
+  --color-site-chip-bg: var(--site-chip-bg);
+  --color-site-chip-ink: var(--site-chip-ink);
+  --color-site-draft-line: var(--site-draft-line);
+  --color-site-fan-shadow: var(--site-fan-shadow);
   --color-site-foot: var(--site-foot-bg);
   --color-site-foot-ink: var(--site-foot-ink);
   --color-site-foot-text: var(--site-foot-text);
@@ -229,6 +236,15 @@
   --site-screen-soft: #f5f5f7;
   --site-ok-bg: #dcfce7;
   --site-ok-ink: #166534;
+  /* The home page's small screens and class cards (components/site/feature-grid.tsx,
+     schools-band.tsx): light in both themes, like the screens. */
+  --site-ok-line: #16a34a;
+  --site-bad-bg: #fee2e2;
+  --site-bad-line: #dc2626;
+  --site-chip-bg: #dbeafe;
+  --site-chip-ink: #1e40af;
+  --site-draft-line: #93b4f6;
+  --site-fan-shadow: rgba(10, 30, 90, 0.28);
   /* The devices drawn in the scenes (components/site/scene): the same in both themes, like the
      screens, so the dark blocks below do not repeat them. */
   --site-accent-ring: rgba(37, 99, 235, 0.14);
