@@ -380,6 +380,33 @@ test.describe('feature pages', () => {
     })
   })
 
+  test.describe('test scene, motion setting changed', () => {
+    test.use({ viewport: DESKTOP })
+
+    // Turning reduced motion on and off tears the scene down twice (pinned, then frozen, then
+    // pinned again) on the same elements: nothing a run wrote may survive into the next.
+    test('/features/tests shows the test on her phone after reduced motion goes on and off', async ({ page }) => {
+      await page.goto('/features/tests')
+      const scene = page.locator('section.cs')
+      await expect(scene).toHaveAttribute('data-pinned')
+      await scrollSceneTo(page, 0.3)
+      await expectTestOnPhone(scene)
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await expect(scene).toHaveAttribute('data-frozen')
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await expect(scene).toHaveAttribute('data-pinned')
+      await expect(scene).not.toHaveAttribute('data-frozen')
+      await scrollSceneTo(page, 0.3)
+      await expectTestOnPhone(scene)
+      // No left-over offset on the runner: no 538 px, and every translate in it is zero.
+      const transform = await scene.locator('[data-cs="test-app"]').evaluate((el) => (el as HTMLElement).style.transform)
+      expect(transform).not.toContain('538')
+      for (const [, args] of transform.matchAll(/translate(?:3d|X|Y)?\(([^)]*)\)/g)) {
+        for (const n of args.split(',')) expect(Math.abs(parseFloat(n)), transform).toBe(0)
+      }
+    })
+  })
+
   test.describe('reduced motion', () => {
     test.use({ viewport: DESKTOP, reducedMotion: 'reduce' })
 

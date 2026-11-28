@@ -1,42 +1,32 @@
 import { gsap } from 'gsap'
+import { restorePlan, type NameValues } from './restore-plan'
 import type { StageEls } from './timeline/types'
 
 /**
- * The inline style properties the scene writes while it plays: through GSAP (transforms and the
- * individual translate/rotate/scale it neutralises, opacity and visibility from autoAlpha, clip
- * paths, the code glyphs' colour, dash offsets, radii, the seats' --on) and through the chapters'
- * placers (the wire tag's left/top). React's own inline styles (the laptop screen's matrix3d, bar
- * widths, --units, --k) are either not listed or put back as the server rendered them.
+ * Inline values someone other than the timeline owns and may change after the record, so a
+ * teardown leaves them as they are now:
+ * - `--k`: the laptop's fit, set by its ResizeObserver (stage/laptop.tsx) whenever its box resizes;
+ * - `--units`: the track length, rendered by React (class-scene.tsx) and changed with the window
+ *   before the old run's cleanup;
+ * - `--cs-pull`: the pull under the nav, set and removed by the engine itself.
+ * Everything else on the stage (React's other inline styles included) goes back to its record.
  */
-const PLAYED_PROPS = [
-  'transform',
-  'translate',
-  'rotate',
-  'scale',
-  'transform-origin',
-  'opacity',
-  'visibility',
-  'clip-path',
-  'color',
-  'stroke-dashoffset',
-  'border-radius',
-  'left',
-  'top',
-  '--on',
-] as const
-/** Attributes the placers write (the wire's curve). */
-const PLAYED_ATTRS = ['d'] as const
-
-type Saved = { style: ReadonlyMap<string, string>; attrs: ReadonlyMap<string, string | null> }
-
+const OWNED = new Set(['--k', '--units', '--cs-pull'])
 /**
- * Each element's server state, recorded the first time a scene runs on it. Kept per element for
- * the life of the element, so a second run (React Strict Mode's double effect, a change of layout
- * or motion setting, a new locale) can never record what an earlier run left behind.
+ * Attributes a run may write: the wire's curve (`d`, placers) and GSAP's SVG transform bookkeeping.
+ * Recorded on SVG elements only (HTML elements get their transforms inline).
  */
-const serverState = new WeakMap<Element, Saved>()
+const SVG_ATTRS = ['d', 'transform', 'data-svg-origin'] as const
 
 type Styled = Element & ElementCSSInlineStyle
+type Saved = { style: NameValues; attrs: NameValues }
+
+/**
+ * Each element's server state, recorded the first time a scene runs on it. Kept for the life of
+ * the element, so a later run (React Strict Mode's double effect, a change of layout or motion
+ * setting, a new locale) can never record what an earlier run left behind.
+ */
+const serverState = new WeakMap<Element, Saved>()
 
 /** The stage's elements the scene may write to: everything in it but the hero's own content. */
 function stageElements({ root, copy }: StageEls): Styled[] {
@@ -44,10 +34,25 @@ function stageElements({ root, copy }: StageEls): Styled[] {
   return all.filter((el) => el.style && !(copy && el !== copy && copy.contains(el)))
 }
 
+/** Every inline style property on the element now (longhands and custom properties). */
+function inlineStyle(el: Styled): Map<string, string> {
+  const style = new Map<string, string>()
+  for (let i = 0; i < el.style.length; i++) {
+    const name = el.style.item(i)
+    style.set(name, el.style.getPropertyValue(name))
+  }
+  return style
+}
+
+function svgAttrs(el: Element): Map<string, string | null> {
+  return new Map(el instanceof SVGElement ? SVG_ATTRS.map((a) => [a, el.getAttribute(a)]) : [])
+}
+
 /**
- * Records the stage's server state (once per element) and returns what puts it back: every
- * property the scene plays is set again to its server value (or removed), and GSAP's cached
- * transforms are reset, so the next run starts as a first mount would.
+ * Records the stage's server state (once per element) and returns what puts it back: after GSAP's
+ * transform cache is reset, every inline style property a run added is removed and every one it
+ * changed is set back (OWNED aside), and the SVG attributes are restored. No list of what chapters
+ * tween: whatever they write, the record is the reference.
  *
  * Why: a run leaves inline residue that GSAP's own revert cannot undo. A re-layout does
  * `tl.pause(0).invalidate()`, which renders every from-tween's start values inline (the test
@@ -60,32 +65,23 @@ function stageElements({ root, copy }: StageEls): Styled[] {
 export function rememberServerState(els: StageEls): () => void {
   const elements = stageElements(els)
   for (const el of elements) {
-    if (serverState.has(el)) continue
-    serverState.set(el, {
-      style: new Map(PLAYED_PROPS.map((p) => [p, el.style.getPropertyValue(p)])),
-      attrs: new Map(PLAYED_ATTRS.map((a) => [a, el.getAttribute(a)])),
-    })
+    if (!serverState.has(el)) serverState.set(el, { style: inlineStyle(el), attrs: svgAttrs(el) })
   }
   return () => {
     // GSAP's transform cache (el._gsap) would otherwise keep the last run's x/y/scale: clearing
-    // the transform through GSAP resets it to identity and re-reads it on the next tween.
+    // the transform through GSAP resets it to identity and re-reads it on the next tween. The
+    // record then puts back whatever transform the server had (the laptop screen's matrix3d).
     const touched = elements.filter((el) => '_gsap' in el)
     if (touched.length) gsap.set(touched, { clearProps: 'transform' })
     for (const el of elements) {
       const saved = serverState.get(el)
       if (!saved) continue
-      for (const [prop, value] of saved.style) {
-        if (value) {
-          if (el.style.getPropertyValue(prop) !== value) el.style.setProperty(prop, value)
-        } else if (el.style.getPropertyValue(prop)) {
-          el.style.removeProperty(prop)
-        }
-      }
-      for (const [name, value] of saved.attrs) {
-        if (el.getAttribute(name) === value) continue
-        if (value === null) el.removeAttribute(name)
-        else el.setAttribute(name, value)
-      }
+      const style = restorePlan(saved.style, inlineStyle(el), OWNED)
+      for (const name of style.remove) el.style.removeProperty(name)
+      for (const [name, value] of style.set) el.style.setProperty(name, value)
+      const attrs = restorePlan(saved.attrs, svgAttrs(el))
+      for (const name of attrs.remove) el.removeAttribute(name)
+      for (const [name, value] of attrs.set) el.setAttribute(name, value)
     }
   }
 }

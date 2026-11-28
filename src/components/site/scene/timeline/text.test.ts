@@ -3,10 +3,10 @@ import en from '../../../../../messages/en.json'
 import fr from '../../../../../messages/fr.json'
 import { buildSceneText, type Translate } from './text'
 
-/** A stand-in for next-intl: looks the key up under site.scene and fills {placeholders}. */
-/** Either message file: only the shape this helper walks. */
+/** Either message file: only the shape the stand-in walks. */
 type Messages = { site: { scene: object } }
 
+/** A stand-in for next-intl: looks the key up under site.scene and fills {placeholders}. */
 function translator(messages: Messages): Translate {
   return (key, values = {}) => {
     const found = key.split('.').reduce<unknown>(
