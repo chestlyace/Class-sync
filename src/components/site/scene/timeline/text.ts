@@ -1,4 +1,6 @@
 import {
+  CA_PARTS,
+  CA_TOTAL,
   CONFIRMED_AFTER,
   CONFIRMED_BEFORE,
   HERE,
@@ -50,11 +52,32 @@ export type SceneText = Readonly<{
     /** The notification on her phone when the results are out. */
     notification: string
   }>
+  ca: Readonly<{
+    /** Her CA total, every half mark from CA_TOTAL.before to CA_TOTAL.plus ("15.5" ... "24.5"). */
+    totals: readonly string[]
+    /** Her Tests line: "0 / 10", then "8 / 10" once her mark lands; its note, before and after. */
+    tests: readonly [before: string, after: string]
+    pending: string
+    counted: string
+    /** Her Participation line: "3 / 5", then "4 / 5" after the tap. */
+    participation: readonly [before: string, after: string]
+    /** The laptop's export button: "Export to Excel", then "Exported". */
+    export: string
+    exported: string
+  }>
 }>
 
-const OPTION_KEYS = ['o1', 'o2', 'o3', 'o4'] as const
+/** The options of a question on her phone (keys under each question in the message files). */
+export const OPTION_KEYS = ['o1', 'o2', 'o3', 'o4'] as const
+
+/** Her CA totals, every half mark from CA_TOTAL.before to CA_TOTAL.plus (SceneText `ca.totals`). */
+export function caTotalSteps(): number[] {
+  const count = Math.round((CA_TOTAL.plus - CA_TOTAL.before) * 2) + 1
+  return Array.from({ length: count }, (_, i) => CA_TOTAL.before + i / 2)
+}
 
 export function buildSceneText(tr: Translate): SceneText {
+  const score = (value: number, max: number) => tr('shared.score', { value, max })
   const question = (n: number, key: string): QuestionText => ({
     number: tr('test.phone.question.number', { n, total: QUESTION_COUNT }),
     text: tr(`test.phone.question.${key}.text`),
@@ -103,6 +126,18 @@ export function buildSceneText(tr: Translate): SceneText {
         told: tr('marking.laptop.release.told'),
       },
       notification: tr('marking.phone.notification'),
+    },
+    ca: {
+      totals: caTotalSteps().map((total) => tr('ca.card.value', { total })),
+      tests: [score(CA_PARTS.tests.before, CA_PARTS.tests.max), score(CA_PARTS.tests.after, CA_PARTS.tests.max)],
+      pending: tr('ca.card.tests.pending'),
+      counted: tr('ca.card.tests.counted'),
+      participation: [
+        score(CA_PARTS.participation.before, CA_PARTS.participation.max),
+        score(CA_PARTS.participation.after, CA_PARTS.participation.max),
+      ],
+      export: tr('ca.laptop.export'),
+      exported: tr('ca.laptop.exported'),
     },
   }
 }

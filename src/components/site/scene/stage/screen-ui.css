@@ -22,6 +22,10 @@
   background: var(--site-ok-bg);
   color: var(--site-ok-ink);
 }
+.cs > .stage > :is(.scene, .ac-gate) .mv-chip.bad {
+  background: var(--site-bad-bg);
+  color: var(--site-bad-ink);
+}
 .cs > .stage > :is(.scene, .ac-gate) .mv-confirm {
   display: inline-flex;
   align-items: center;
@@ -70,4 +74,24 @@
   background: var(--site-screen-ink);
   border-color: var(--site-screen-ink);
   color: var(--site-screen);
+}
+/* A button on the laptop's later screens (Export to Excel, Turn into practice, Start catch-up);
+   .done once pressed. */
+.cs > .stage > :is(.scene, .ac-gate) .cv-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 2.4em;
+  padding: 0 1.2em;
+  border-radius: 999px;
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+.cs > .stage > :is(.scene, .ac-gate) .cv-btn.done {
+  background: var(--site-ok-bg);
+  color: var(--site-ok-ink);
 }

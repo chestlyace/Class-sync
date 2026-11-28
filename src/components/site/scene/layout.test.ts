@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import {
+  CARD_WIDTH,
   cardAtLaptop,
   cardScale,
   computeLayout,
+  excelAt,
+  onCard,
   onLaptop,
   onPhone,
   phoneBox,
   phoneScale,
+  widthScale,
   wireGeometry,
   type Layout,
   type Viewport,
@@ -222,5 +226,31 @@ describe('cardAtLaptop', () => {
     const at = cardAtLaptop(layout, 390 * 1.3, 420)
     expect(at.y).toBeGreaterThanOrEqual(92)
     expect(at.s).toBeCloseTo(358 / 440)
+  })
+})
+
+describe('onCard', () => {
+  it('maps a point of the unscaled card onto the stage around its top centre', () => {
+    const at = { x: 500, y: 120, s: 0.8 }
+    expect(onCard(at, CARD_WIDTH / 2, 0)).toEqual({ x: 500, y: 120 })
+    const p = onCard(at, 300, 200)
+    expect(p.x).toBeCloseTo(500 + (300 - 220) * 0.8)
+    expect(p.y).toBeCloseTo(120 + 200 * 0.8)
+  })
+})
+
+describe('widthScale', () => {
+  it('is 1 when the card fits, and fits the width otherwise', () => {
+    expect(widthScale({ width: 1440, height: 400 })).toBe(1)
+    expect(widthScale({ width: 390, height: 844 })).toBeCloseTo(358 / 440)
+  })
+})
+
+describe('excelAt', () => {
+  it('lands a little right of the middle and low when wide, in the middle on a phone', () => {
+    const wide = excelAt(computeLayout({ width: 1440, height: 900 }, true))
+    expect(wide.x).toBeCloseTo(720 + 1440 * 0.045)
+    expect(wide.y).toBeCloseTo(450 + 900 * 0.13)
+    expect(excelAt(computeLayout({ width: 390, height: 844 }, false))).toEqual({ x: 195, y: 422 })
   })
 })

@@ -4393,6 +4393,7 @@
         "projectorLabel": "The classroom projector showing a six-character check-in code and how many students have checked in",
         "laptopLabel": "The lecturer's laptop on the live view of a test: who is working, who is away, and how many have handed in",
         "phoneLabel": "A student's phone on the Clasync check-in screen",
+        "score": "{value, number} / {max, number}",
         "rail": {
           "checkIn": {
             "time": "08:00",
@@ -4649,6 +4650,7 @@
         },
         "card": {
           "outOf": "CA out of 30",
+          "value": "{total, number, ::.0}",
           "total": "/ 30",
           "onTrack": "On track",
           "attendance": {
@@ -4681,7 +4683,8 @@
           "contents": "Matricule, name, each part and the total"
         },
         "laptop": {
-          "title": "Database Systems · HND 2 · CA out of 30",
+          "title": "Database Systems",
+          "status": "HND 2 · CA out of 30",
           "export": "Export to Excel",
           "exported": "Exported",
           "columns": {

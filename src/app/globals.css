@@ -281,6 +281,11 @@
   /* Marking (scene/stage/laptop-marking.css): the shimmer while a mark is suggested. */
   --site-shimmer: #e9ebf0;
   --site-shimmer-light: #f6f7f9;
+  /* The CA (scene/stage/excel-file.css): the exported spreadsheet. */
+  --site-excel: #1d6f42;
+  --site-excel-ink: #ffffff;
+  --site-excel-line: #d5ddd8;
+  --site-excel-head: #e8f3ec;
   /* The footer is dark in both themes. */
   --site-foot-bg: #1d1d1f;
   --site-foot-ink: #ffffff;

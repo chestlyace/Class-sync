@@ -67,3 +67,36 @@ export const RESULT_BARS = [
   { band: '16-17', height: '72%', high: false },
   { band: '18-20', height: '34%', high: false },
 ] as const
+
+/** Her name and matricule, at the top of her CA card. */
+export const HER_LABEL = 'Ngo Bassa Mireille · HND2-SWE-014'
+/** The student who is slipping, on his card. */
+export const SLIPPING_LABEL = 'Mbarga Joel · HND2-SWE-031'
+/** The CA (09:10) is out of 30. */
+export const CA_MAX = 30
+/** Her CA parts out of their maximums: Tests and Participation change during the chapter. */
+export const CA_PARTS = {
+  attendance: { value: 5, max: 5, bar: '100%' },
+  assignments: { value: 7.5, max: 10, bar: '75%' },
+  /** Her test mark lands: 0, then 8 of 10. */
+  tests: { before: 0, after: 8, max: 10 },
+  /** One tap of +1: 3, then 4 of 5. */
+  participation: { before: 3, after: 4, max: 5 },
+} as const
+/** Her CA total before her test mark lands, once it has, and after the +1. */
+export const CA_TOTAL = { before: 15.5, landed: 23.5, plus: 24.5 } as const
+/**
+ * The whole class's CA on the laptop: attendance, assignments, tests, participation and the total.
+ * `wideOnly` rows are left out on a phone; `slip` is the student who is slipping.
+ */
+export const CA_CLASS = [
+  { name: 'Ayuk Sandra', parts: [5, 9, 7, 4], ca: 25, me: false, wideOnly: false, slip: false },
+  { name: 'Tchoua Brice', parts: [5, 7, 10, 3], ca: 25, me: false, wideOnly: false, slip: false },
+  { name: 'Ngo Bassa Mireille', parts: [5, 7.5, 8, 4], ca: 24.5, me: true, wideOnly: false, slip: false },
+  { name: 'Fon Emmanuella', parts: [4, 6.5, 9, 2], ca: 21.5, me: false, wideOnly: true, slip: false },
+  { name: 'Mbarga Joel', parts: [2, 3, 0, 1], ca: 6, me: false, wideOnly: false, slip: true },
+] as const
+/** His CA, on his card. */
+export const SLIPPING_TOTAL = 6
+/** The participation buttons beside her name (the lecturer taps +1). */
+export const PARTICIPATION_TAPS = ['−1', '+1'] as const

@@ -1,0 +1,52 @@
+/* The exported Excel file (excel-file.tsx), in its gate (card.css). Part of the class scene: see
+   scene.css. Not shown in the still layout; the timeline places it by its centre. */
+
+.cs[data-staged] > .stage > .ac-gate > .xls {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 230px;
+  filter: drop-shadow(0 22px 30px color-mix(in srgb, var(--site-screen-ink) 22%, transparent));
+}
+.cs > .stage > .ac-gate .xls-in {
+  display: grid;
+  gap: 8px;
+  padding: 0 0 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--site-screen);
+  color: var(--site-screen-ink);
+}
+.cs > .stage > .ac-gate .xls-top {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  background: var(--site-excel);
+  color: var(--site-excel-ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+/* A sheet: a header row, then cells. */
+.cs > .stage > .ac-gate .xls-grid {
+  height: 92px;
+  margin: 4px 14px 0;
+  border: 1px solid var(--site-excel-line);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 39px, var(--site-excel-line) 39px 40px),
+    repeating-linear-gradient(180deg, transparent 0 17px, var(--site-excel-line) 17px 18px),
+    linear-gradient(180deg, var(--site-excel-head) 0 18px, var(--site-screen) 18px);
+}
+.cs > .stage > .ac-gate .xls-in b {
+  padding: 0 14px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.cs > .stage > .ac-gate .xls-in small {
+  padding: 0 14px;
+  font-size: 11.5px;
+  color: var(--site-screen-muted);
+}

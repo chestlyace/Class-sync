@@ -331,6 +331,22 @@ test.describe('feature pages', () => {
     }
   })
 
+  // The later chapters' own strings: a French page of that chapter shows none of them.
+  const ENGLISH_CHAPTER_TEXT: Record<string, RegExp[]> = {
+    '/features/ca': [/\bExport to Excel\b/i, /\bOn track\b/i, /\bcounted as 8 of 10\b/i, /\bIt adds itself up\b/i],
+  }
+  for (const [path, english] of Object.entries(ENGLISH_CHAPTER_TEXT)) {
+    test(`French ${path} shows none of its chapter's English text`, async ({ page, context, baseURL }) => {
+      await context.addCookies([{ name: 'NEXT_LOCALE', value: 'fr', url: baseURL! }])
+      await page.goto(path)
+      await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+      // Let the scene start, so whatever it writes on the stage is in the text too.
+      await page.waitForLoadState('networkidle')
+      const text = await pageText(page)
+      for (const pattern of [...ENGLISH_SCENE_TEXT, ...english]) expect(text).not.toMatch(pattern)
+    })
+  }
+
   // The scene's text is translated: the French pages show none of the English scene strings.
   for (const path of ['/', '/features/tests']) {
     test(`French ${path} shows no English scene text`, async ({ page, context, baseURL }) => {
@@ -418,7 +434,15 @@ test.describe('feature pages', () => {
       await expect(scene).not.toHaveAttribute('data-pinned')
       // The CA poster (32.7, FEATURES.ca.poster): her test mark has landed in her CA card
       // (site.scene.ca.card.tests.counted; written from 31.1, the card shows 30.3 to 33.8).
-      await expect(scene.getByText('CA 1: 16 / 20, counted as 8 of 10', { exact: true })).toBeVisible()
+      const counted = scene.getByText('CA 1: 16 / 20, counted as 8 of 10', { exact: true })
+      await expect(counted).toBeVisible()
+      // The total has counted itself up (31.1 to 31.6) and the +1 is not in yet (33.22).
+      const total = scene.locator('[data-cs="ca-total"]')
+      await expect(total).toHaveText('23.5')
+      // The frame sits below the page header: bring it up, then the card is on screen.
+      await scene.evaluate((el) => el.scrollIntoView())
+      await expect(total).toBeInViewport()
+      await expect(counted).toBeInViewport()
     })
 
     test('/features/attendance shows the phone checked in and the count at 38, nothing pinned', async ({ page }) => {

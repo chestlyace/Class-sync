@@ -4393,6 +4393,7 @@
         "projectorLabel": "Le projecteur de la salle, avec un code de pointage de six caractères et le nombre d'étudiants qui ont pointé",
         "laptopLabel": "L'ordinateur de l'enseignant sur le suivi en direct d'un test : qui compose, qui est sorti, et combien ont rendu",
         "phoneLabel": "Le téléphone d'un étudiant sur l'écran de pointage de Clasync",
+        "score": "{value, number} / {max, number}",
         "rail": {
           "checkIn": {
             "time": "08:00",
@@ -4649,6 +4650,7 @@
         },
         "card": {
           "outOf": "CC sur 30",
+          "value": "{total, number, ::.0}",
           "total": "/ 30",
           "onTrack": "En bonne voie",
           "attendance": {
@@ -4681,7 +4683,8 @@
           "contents": "Matricule, nom, chaque composante et le total"
         },
         "laptop": {
-          "title": "Bases de données · HND 2 · CC sur 30",
+          "title": "Bases de données",
+          "status": "HND 2 · CC sur 30",
           "export": "Exporter vers Excel",
           "exported": "Exporté",
           "columns": {

@@ -164,3 +164,21 @@ export function wireGeometry(layout: Layout, laptopEnd: Point): { d: string; tag
   const mx = (px + lx) / 2
   return { d: `M${px} ${py} C${mx} ${py} ${mx} ${ly} ${lx} ${ly}`, tag: { x: mx, y: (py + ly) / 2 } }
 }
+
+/**
+ * A point of a travelling card on the stage, for the card placed at `at` (its top centre, scale
+ * `at.s`): `ox`, `oy` are offsets inside the card's unscaled box (CARD_WIDTH wide).
+ */
+export function onCard(at: Point & { s: number }, ox: number, oy: number): Point {
+  return { x: at.x + (ox - CARD_WIDTH / 2) * at.s, y: at.y + oy * at.s }
+}
+
+/** A card's scale that only has to fit the screen's width (the slipping student's card). */
+export function widthScale(viewport: Viewport): number {
+  return Math.min(1, (viewport.width - 32) / CARD_WIDTH)
+}
+
+/** Where the Excel file lands (its centre): in the middle of the stage, a little right and low when wide. */
+export function excelAt({ viewport: { width: W, height: H }, wide }: Layout): Point {
+  return { x: W / 2 + (wide ? W * 0.045 : 0), y: H / 2 + H * (wide ? 0.13 : 0) }
+}

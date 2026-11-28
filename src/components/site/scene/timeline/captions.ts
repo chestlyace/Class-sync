@@ -17,6 +17,10 @@ export const CAPTIONS = [
   { id: 'againstGuide', key: 'marking.captions.againstGuide', still: false },
   { id: 'youDecide', key: 'marking.captions.youDecide', still: false },
   { id: 'releaseReady', key: 'marking.captions.releaseReady', still: false },
+  { id: 'herMark', key: 'ca.captions.herMark', still: false },
+  { id: 'addsUp', key: 'ca.captions.addsUp', still: false },
+  { id: 'slipping', key: 'ca.captions.slipping', still: false },
+  { id: 'excel', key: 'ca.captions.excel', still: false },
 ] as const
 
 export type CaptionId = (typeof CAPTIONS)[number]['id']

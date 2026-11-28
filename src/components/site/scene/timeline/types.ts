@@ -99,6 +99,38 @@ export type StageEls = {
   cardConfirm: HTMLElement
   /** The card's own cursor (the lecturer's, over the card). */
   cardCursor: SVGSVGElement
+
+  // The CA (09:10), and later chapters: grouped by chapter.
+  ca: CaEls
+}
+
+/** The CA chapter: her CA card, her mark flying into it, the slipping student, the Excel file. */
+export type CaEls = {
+  /** Her released mark on the phone (16 / 20), where the flying mark starts. */
+  resultMark: HTMLElement
+  gate: HTMLElement
+  card: HTMLElement
+  cardIn: HTMLElement
+  total: HTMLElement
+  /** Her CA lines: attendance, assignments, tests, participation. */
+  rows: HTMLElement[]
+  testsBar: HTMLElement
+  testsValue: HTMLElement
+  testsNote: HTMLElement
+  participationBar: HTMLElement
+  participationValue: HTMLElement
+  /** The +1 button beside her name. */
+  plus: HTMLElement
+  /** The card's own cursor. */
+  cursor: SVGSVGElement
+  chipGate: HTMLElement
+  chip: HTMLElement
+  slipGate: HTMLElement
+  slip: HTMLElement
+  excelGate: HTMLElement
+  excel: HTMLElement
+  /** On the laptop's CA screen. */
+  exportButton: HTMLElement
 }
 
 /**

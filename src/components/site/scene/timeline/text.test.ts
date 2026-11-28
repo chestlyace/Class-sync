@@ -14,7 +14,10 @@ function translator(messages: Messages): Translate {
       messages.site.scene,
     )
     if (typeof found !== 'string') throw new Error(`missing message site.scene.${key}`)
-    return found.replace(/\{(\w+)\}/g, (_, name: string) => String(values[name]))
+    // {name}, {name, number} and {name, number, ::.0} (one decimal place), without the locale.
+    return found.replace(/\{(\w+)(, number(, ::\.0)?)?\}/g, (_, name: string, _number, oneDecimal) =>
+      oneDecimal ? Number(values[name]).toFixed(1) : String(values[name]),
+    )
   }
 }
 
@@ -46,6 +49,22 @@ describe('buildSceneText', () => {
     expect(marking.notification).toBe('Clasync: your result for Normalisation quiz is out. Tap to see it.')
   })
 
+  it('finds every string the CA chapter writes, in English', () => {
+    const { ca } = buildSceneText(translator(en))
+    // Every half mark from 15.5 to 24.5.
+    expect(ca.totals).toHaveLength(19)
+    expect(ca.totals[0]).toBe('15.5')
+    expect(ca.totals[1]).toBe('16.0')
+    expect(ca.totals[16]).toBe('23.5')
+    expect(ca.totals[18]).toBe('24.5')
+    expect(ca.tests).toEqual(['0 / 10', '8 / 10'])
+    expect(ca.participation).toEqual(['3 / 5', '4 / 5'])
+    expect(ca.pending).toBe('CA 1 not released yet')
+    expect(ca.counted).toBe('CA 1: 16 / 20, counted as 8 of 10')
+    expect(ca.export).toBe('Export to Excel')
+    expect(ca.exported).toBe('Exported')
+  })
+
   it('finds them in French too', () => {
     const { test } = buildSceneText(translator(fr))
     expect(test.questions[0].number).toBe('Question 4 sur 10')
@@ -54,5 +73,8 @@ describe('buildSceneText', () => {
     const { marking } = buildSceneText(translator(fr))
     expect(marking.student).toBe('Étudiant 12')
     expect(marking.comment).toBe('Donnez un exemple la prochaine fois que vous expliquez la 2FN.')
+    const { ca } = buildSceneText(translator(fr))
+    expect(ca.counted).toBe('CC 1 : 16 / 20, compté 8 sur 10')
+    expect(ca.export).toBe('Exporter vers Excel')
   })
 })

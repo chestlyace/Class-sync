@@ -3,9 +3,8 @@ import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 import { timeLeftAt } from '../timeline/clock'
 import { STILL_TIME } from '../timeline/state'
+import { OPTION_KEYS } from '../timeline/text'
 import { QUESTION_COUNT, QUESTIONS } from './data'
-
-const OPTION_KEYS = ['o1', 'o2', 'o3', 'o4'] as const
 
 /**
  * The phone's test runner, which slides up over the check-in screen when the test starts: the

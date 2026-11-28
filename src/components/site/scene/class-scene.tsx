@@ -8,16 +8,22 @@ import { trackUnits } from '@/lib/site/window'
 import { startScene } from './engine'
 import { AnswerCard } from './stage/answer-card'
 import { AnswerViews } from './stage/answer-views'
+import { CaCard } from './stage/ca-card'
+import { CaView } from './stage/ca-view'
 import { Captions } from './stage/captions'
 import { CheckInApp } from './stage/check-in-app'
 import { collectStageEls } from './stage/els'
+import { ExcelFile } from './stage/excel-file'
 import { Laptop } from './stage/laptop'
+import { LaptopCa } from './stage/laptop-ca'
 import { LaptopLive } from './stage/laptop-live'
 import { LaptopMarking } from './stage/laptop-marking'
+import { MarkChip } from './stage/mark-chip'
 import { Phone } from './stage/phone'
 import { Projector } from './stage/projector'
 import { Rail, ScrollCue } from './stage/rail'
 import { Seats } from './stage/seats'
+import { SlipCard } from './stage/slip-card'
 import { OtherApp } from './stage/other-app'
 import { TestApp } from './stage/test-app'
 import { Wire } from './stage/wire'
@@ -31,12 +37,17 @@ import './stage/laptop.css'
 import './stage/screen-ui.css'
 import './stage/laptop-live.css'
 import './stage/laptop-marking.css'
+import './stage/laptop-ca.css'
 import './stage/wire.css'
 import './stage/test-app.css'
 import './stage/other-app.css'
 import './stage/answer-views.css'
+import './stage/ca-view.css'
 import './stage/card.css'
 import './stage/answer-card.css'
+import './stage/ca-card.css'
+import './stage/mark-chip.css'
+import './stage/excel-file.css'
 import './stage/seats.css'
 import './stage/rail.css'
 
@@ -100,6 +111,7 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
           <Laptop photo={to <= LAPTOP_IN ? null : from >= LAPTOP_IN ? 'eager' : 'lazy'}>
             <LaptopLive />
             <LaptopMarking />
+            <LaptopCa />
           </Laptop>
           <Wire />
           <Phone>
@@ -107,10 +119,15 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
             <OtherApp />
             <TestApp>
               <AnswerViews />
+              <CaView />
             </TestApp>
           </Phone>
         </div>
         <AnswerCard />
+        <CaCard />
+        <MarkChip />
+        <SlipCard />
+        <ExcelFile />
         <Captions />
         <Seats />
         <ScrollCue label={t('home.hero.scrollCue')} />
