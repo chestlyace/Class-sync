@@ -267,9 +267,20 @@ describe('notesAt', () => {
     expect(notesAt(computeLayout({ width: 1280, height: 640 }, true), 400).s).toBeCloseTo(350 / 400)
   })
 
-  it('runs across the top of a phone, as wide as the screen allows', () => {
-    const at = notesAt(computeLayout({ width: 390, height: 844 }, false), 400)
-    expect(at).toEqual({ x: 195, y: 92, s: 358 / 440 })
+  it('runs across the top of a narrow stage, centred, as wide as the screen allows up to 1.15', () => {
+    const phone = notesAt(computeLayout({ width: 390, height: 844 }, false), 400)
+    expect(phone.x).toBe(195)
+    expect(phone.y).toBe(92)
+    expect(phone.s).toBeCloseTo(358 / 440)
+    // A tablet in portrait: the width would allow 1.67, the cap holds it at 1.15.
+    const tablet = notesAt(computeLayout({ width: 768, height: 1024 }, false), 400)
+    expect(tablet.x).toBe(384)
+    expect(tablet.s).toBeCloseTo(1.15)
+    // Just under 900 px wide but short: the height decides (it stays clear of the captions).
+    const short = notesAt(computeLayout({ width: 899, height: 700 }, false), 400)
+    expect(short.x).toBeCloseTo(449.5)
+    expect(short.s).toBeCloseTo(1)
+    expect(notesAt(computeLayout({ width: 390, height: 560 }, false), 400).s).toBeCloseTo(260 / 400)
   })
 })
 

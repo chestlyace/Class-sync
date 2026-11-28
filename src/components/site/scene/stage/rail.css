@@ -95,6 +95,23 @@
     left: 16px;
     right: 16px;
     height: 40px;
+    isolation: isolate;
+  }
+  /* On a phone the devices sit low and would show through the rail: a page-coloured backing,
+     solid behind the line and the labels down to the stage's bottom, with a 12 px fade above. It
+     stays under the rail's own items (z-index -1 in the rail's own stacking context), above the
+     devices, and below the captions' baseline (they sit about 57 px up; the fade starts 52 px up).
+     Both themes; wide screens are unchanged. */
+  .cs[data-staged] > .stage > .rail::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: -16px;
+    right: -16px;
+    top: -12px;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent, var(--background) 12px);
+    pointer-events: none;
   }
   .cs > .stage > .rail li b {
     display: none;

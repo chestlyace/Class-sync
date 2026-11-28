@@ -96,8 +96,10 @@ export const CA_CLASS = [
   { name: 'Fon Emmanuella', parts: [4, 6.5, 9, 2], ca: 21.5, me: false, wideOnly: true, slip: false },
   { name: 'Mbarga Joel', parts: [2, 3, 0, 1], ca: 6, me: false, wideOnly: false, slip: true },
 ] as const
-/** His CA, on his card. */
-export const SLIPPING_TOTAL = 6
+/** His CA, on his card: his row of the class table. */
+const slipping = CA_CLASS.find((row) => row.slip)
+if (!slipping) throw new Error('Class scene: CA_CLASS has no slipping student')
+export const SLIPPING_TOTAL = slipping.ca
 /** The participation buttons beside her name (the lecturer taps +1). */
 export const PARTICIPATION_TAPS = ['−1', '+1'] as const
 
@@ -105,6 +107,8 @@ export const PARTICIPATION_TAPS = ['−1', '+1'] as const
 export const FLYING_QUESTIONS = [3, 4, 5] as const
 /** The practice question on her phone (question 4 of the test); she first picks option 0, wrong. */
 export const PRACTICE_QUESTION = 4
+/** Her score at the end of the practice round, out of the test's questions. */
+export const PRACTICE_SCORE = 8
 /** The files under the topic on her notes card: badge colour by kind. */
 export const NOTE_FILES = [
   { key: 'pdf', kind: 'pdf' },

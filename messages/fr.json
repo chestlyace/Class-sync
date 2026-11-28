@@ -4334,7 +4334,7 @@
         "time": "Après le cours",
         "name": "Cours et révision",
         "title": "Tous les supports de chaque cours, au même endroit.",
-        "sub": "Notes, fichiers et questions d'entraînement par thème, avec recherche depuis un téléphone.",
+        "sub": "Notes de cours, supports et questions d'entraînement par thème, avec recherche depuis un téléphone.",
         "meta": {
           "title": "Cours et révision par thème",
           "description": "Gardez les notes de cours, les fichiers et les questions d'entraînement de chaque thème au même endroit. Les étudiants s'entraînent sur leur téléphone, et rien de ce qu'ils font à l'entraînement ne compte dans le CC."
@@ -4342,11 +4342,11 @@
         "points": {
           "p1": {
             "title": "Des thèmes dans votre ordre",
-            "body": "Chacun contient des notes, des fichiers (PDF, Word, PowerPoint) et des liens."
+            "body": "Chacun contient des notes de cours, des fichiers (PDF, Word, PowerPoint) et des liens."
           },
           "p2": {
             "title": "Écrivez une fois",
-            "body": "Partagez une note avec vos autres cours. Modifiez-la une fois et elle change partout."
+            "body": "Partagez une note de cours avec vos autres cours. Modifiez-la une fois et elle change partout."
           },
           "p3": {
             "title": "Un entraînement qui ne compte jamais",
@@ -4668,7 +4668,7 @@
           },
           "participation": {
             "label": "Participation",
-            "note": "touchés à côté de son nom en classe"
+            "note": "ajoutés d'un geste à côté de son nom, en cours"
           }
         },
         "slip": {
@@ -4698,19 +4698,18 @@
         },
         "phone": {
           "eyebrow": "Votre CC · Bases de données",
-          "total": "24,5 / 30",
           "attendance": "Présences",
           "assignments": "Devoirs",
           "tests": "Tests",
           "participation": "Participation",
-          "private": "Seuls vous et votre enseignant voyez ceci."
+          "private": "Vous seul et votre enseignant voyez ceci."
         }
       },
       "revision": {
         "captions": {
           "becomesPractice": "Le test devient de l'entraînement.",
           "neverCounts": "Un entraînement qui ne compte jamais.",
-          "notesByTopic": "Notes et fichiers, par thème.",
+          "notesByTopic": "Notes de cours et supports, par thème.",
           "nextClass": "Prêt pour le prochain cours."
         },
         "laptop": {
@@ -4747,14 +4746,13 @@
           },
           "done": {
             "eyebrow": "Série d'entraînement terminée",
-            "score": "8 / 10",
-            "note": "Rien ici ne compte dans votre CC. Recommencez quand vous voulez.",
+              "note": "Rien ici ne compte dans votre CC. Recommencez quand vous voulez.",
             "again": "S'entraîner encore"
           }
         },
         "notes": {
           "course": "Bases de données · Thème 4",
-          "kind": "Notes et fichiers",
+          "kind": "Notes de cours et supports",
           "title": "Normalisation",
           "excerptBefore": "Une table est en deuxième forme normale quand elle est en première forme normale et n'a aucune ",
           "excerptHit": "dépendance partielle",
@@ -4762,7 +4760,7 @@
           "files": {
             "pdf": {
               "badge": "PDF",
-              "name": "Notes de normalisation.pdf"
+              "name": "Cours de normalisation.pdf"
             },
             "ppt": {
               "badge": "PPT",

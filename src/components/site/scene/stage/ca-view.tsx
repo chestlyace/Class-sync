@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { barWidth } from '../timeline/ca-state'
-import { CA_PARTS } from './data'
+import { CA_MAX, CA_PARTS, CA_TOTAL } from './data'
 
 const LINES = ['attendance', 'assignments', 'tests', 'participation'] as const
 
@@ -18,7 +18,7 @@ export function CaView() {
   return (
     <div className="tv tv-ca">
       <span className="tv-eyebrow">{t('eyebrow')}</span>
-      <span className="tv-big">{t('total')}</span>
+      <span className="tv-big">{tShared('score', { value: CA_TOTAL.plus, max: CA_MAX })}</span>
       <div className="pc-rows">
         {LINES.map((line) => {
           const { value, max } = part(line)

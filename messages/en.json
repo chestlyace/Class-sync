@@ -4698,7 +4698,6 @@
         },
         "phone": {
           "eyebrow": "Your CA · Database Systems",
-          "total": "24.5 / 30",
           "attendance": "Attendance",
           "assignments": "Assignments",
           "tests": "Tests",
@@ -4747,8 +4746,7 @@
           },
           "done": {
             "eyebrow": "Practice round done",
-            "score": "8 / 10",
-            "note": "Nothing here counts toward your CA. Go again whenever you like.",
+              "note": "Nothing here counts toward your CA. Go again whenever you like.",
             "again": "Practise again"
           }
         },

@@ -183,14 +183,20 @@ export function excelAt({ viewport: { width: W, height: H }, wide }: Layout): Po
   return { x: W / 2 + (wide ? W * 0.045 : 0), y: H / 2 + H * (wide ? 0.13 : 0) }
 }
 
+/** The notes card's largest scale on a narrow stage (a tablet in portrait). */
+export const NOTES_MAX_SCALE = 1.15
+
 /**
  * Where her notes card stands (its top centre) and its scale (prototype `nAt`): beside the phone
- * in the middle of the stage when wide, across the top of the screen on a phone.
+ * in the middle of the stage when wide, centred across the top of the screen on a narrow stage.
+ * Narrow, the prototype filled the width with no cap (1.67x on a 768 px tablet); here it stops at
+ * NOTES_MAX_SCALE, and like `cardScale` it never runs lower than 300 px above the stage's bottom
+ * (the captions).
  */
 export function notesAt({ viewport: { width: W, height: H }, wide }: Layout, cardHeight: number): Point & { s: number } {
   return wide
     ? { x: W / 2 - W * 0.11, y: 112, s: Math.min(1, (H - 290) / cardHeight) }
-    : { x: W / 2, y: 92, s: (W - 32) / CARD_WIDTH }
+    : { x: W / 2, y: 92, s: Math.min(NOTES_MAX_SCALE, (W - 32) / CARD_WIDTH, (H - 300) / cardHeight) }
 }
 
 /** Where the test's questions leave the laptop (prototype `qStart`): 150 px below a card's top there. */

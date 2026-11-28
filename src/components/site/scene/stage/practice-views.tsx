@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { OPTION_KEYS } from '../timeline/text'
-import { PRACTICE_QUESTION, QUESTION_COUNT } from './data'
+import { PRACTICE_QUESTION, PRACTICE_SCORE, QUESTION_COUNT } from './data'
 
 /**
  * Practice on her phone, after class (views of the test runner, by its data-view): the test
@@ -9,6 +9,7 @@ import { PRACTICE_QUESTION, QUESTION_COUNT } from './data'
  */
 export function PracticeViews() {
   const t = useTranslations('site.scene.revision.phone')
+  const tShared = useTranslations('site.scene.shared')
   return (
     <>
       <div className="tv tv-prac">
@@ -33,7 +34,7 @@ export function PracticeViews() {
       </div>
       <div className="tv tv-pend">
         <span className="tv-eyebrow">{t('done.eyebrow')}</span>
-        <span className="tv-big">{t('done.score')}</span>
+        <span className="tv-big">{tShared('score', { value: PRACTICE_SCORE, max: QUESTION_COUNT })}</span>
         <p>{t('done.note')}</p>
         <span className="tv-wide">{t('done.again')}</span>
       </div>

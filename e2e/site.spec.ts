@@ -457,6 +457,18 @@ test.describe('feature pages', () => {
       await expect(counted).toBeInViewport()
     })
 
+    test('/features/ca in French shows her CA total with a decimal comma', async ({ page, context, baseURL }) => {
+      await context.addCookies([{ name: 'NEXT_LOCALE', value: 'fr', url: baseURL! }])
+      await page.goto('/features/ca')
+      const scene = page.locator('section.cs')
+      await expect(scene).toHaveAttribute('data-frozen')
+      // The CA poster (32.7): 23.5 in French (site.scene.ca.card.value, {total, number, ::.0}).
+      const total = scene.locator('[data-cs="ca-total"]')
+      await expect(total).toHaveText('23,5')
+      await scene.evaluate((el) => el.scrollIntoView())
+      await expect(total).toBeInViewport()
+    })
+
     test('/features/revision shows her notes card with the search typed and found', async ({ page }) => {
       await page.goto('/features/revision')
       const scene = page.locator('section.cs')
