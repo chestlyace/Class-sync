@@ -1,8 +1,9 @@
 import type { gsap } from 'gsap'
 import type { Layout } from '../layout'
 import type { CaptionId } from './captions'
+import type { SceneText } from './text'
 
-export type { Layout }
+export type { Layout, SceneText }
 
 /**
  * The DOM elements the timeline animates and `applyState` writes to, found once in the rendered
@@ -42,20 +43,49 @@ export type StageEls = {
   rail: HTMLElement
   railFill: HTMLElement
   railItems: HTMLElement[]
-}
 
-/**
- * Translated strings that `applyState` writes while the timeline plays. Check-in writes none (only
- * clock digits and classes); later chapters add their keys here and fill them in class-scene.tsx.
- */
-export type SceneText = Readonly<Record<never, string>>
+  // The test (08:20): the lecturer's laptop, the link, and the test on her phone.
+  laptop: HTMLElement
+  laptopScreen: HTMLElement
+  laptopDark: HTMLElement
+  /** The lecturer's cursor on the laptop's screen. */
+  cursor: SVGSVGElement
+  startButton: HTMLElement
+  laptopTimer: HTMLElement
+  workingCount: HTMLElement
+  handedInCount: HTMLElement
+  /** Her row first, then two classmates: status, answers and exits change. */
+  liveRows: HTMLElement[]
+  wire: SVGSVGElement
+  wireBase: SVGPathElement
+  wirePulse: SVGPathElement
+  wireTag: HTMLElement
+  otherApp: HTMLElement
+  testApp: HTMLElement
+  testTimer: HTMLElement
+  testProgress: HTMLElement
+  questionBody: HTMLElement
+  questionNumber: HTMLElement
+  questionText: HTMLElement
+  options: HTMLElement[]
+  sync: HTMLElement
+  syncText: HTMLElement
+  nextButton: HTMLElement
+  /** The notice that drops in at the top of the test (offline, back, exit, a notification). */
+  net: HTMLElement
+}
 
 /**
  * One chapter of the class: adds its tweens to the master timeline at the prototype's absolute
  * times. `layout` is refreshed in place before every rebuild, so read it inside function-based
- * values (`x: () => layout.f1.x`), never at build time.
+ * values (`x: () => layout.f1.x`), never at build time. A chapter may return a function that
+ * places what is not tweened (the wire's curve): the engine runs it after the chapters are built
+ * and again on every re-layout.
  */
-export type Chapter = (tl: gsap.core.Timeline, els: StageEls, layout: Layout) => void
+export type Chapter = (tl: gsap.core.Timeline, els: StageEls, layout: Layout) => void | (() => void)
+
+/** One chapter's part of `applyState`: what it shows at time t (state.ts composes them). */
+export type ChapterState = (t: number, els: StageEls, text: SceneText) => void
 
 /** Everything on the stage that depends on the moment, derived from timeline time alone. */
 export type ApplyState = (t: number, els: StageEls, text: SceneText) => void

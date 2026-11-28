@@ -63,6 +63,10 @@
 .cs > .stage > .caps .capclock {
   display: none;
 }
+/* The still layout is the check-in still: later chapters' captions wait for the staged stage. */
+.cs:not([data-staged]) > .stage > .caps .cap:not([data-still]) {
+  display: none;
+}
 
 /* ---------- pinned mode (motion allowed, after mount) ----------
    The frozen frame (reduced motion on a feature page, .cs[data-frozen], engine.ts) lays the stage

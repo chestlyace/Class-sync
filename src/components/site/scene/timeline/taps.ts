@@ -1,21 +1,22 @@
 /**
- * When a finger taps the phone, recorded by `tapAt` as chapters build the timeline and read by
- * `applyState`, which shows the tap mark only around these times. Keyed by the tap element, so each
- * mounted stage has its own list; the engine clears it before the chapters run, and a refresh only
- * invalidates the timeline (chapters do not run again), so the list never grows on a rebuild.
+ * When a transient mark shows (a finger tap on the phone, a pulse along the wire), recorded by
+ * `tapAt` / `pulseAt` as chapters build the timeline and read by `applyState`, which shows each
+ * mark only around its times. Keyed by the mark's element, so each mounted stage has its own
+ * lists; the engine clears them before the chapters run, and a refresh only invalidates the
+ * timeline (chapters do not run again), so the lists never grow on a rebuild.
  */
-const timesByTap = new WeakMap<Element, number[]>()
+const timesByMark = new WeakMap<Element, number[]>()
 
-export function clearTapTimes(tap: Element): void {
-  timesByTap.set(tap, [])
+export function clearMarkTimes(mark: Element): void {
+  timesByMark.set(mark, [])
 }
 
-export function addTapTime(tap: Element, at: number): void {
-  const times = timesByTap.get(tap)
-  if (!times) timesByTap.set(tap, [at])
+export function addMarkTime(mark: Element, at: number): void {
+  const times = timesByMark.get(mark)
+  if (!times) timesByMark.set(mark, [at])
   else if (!times.includes(at)) times.push(at)
 }
 
-export function tapTimes(tap: Element): readonly number[] {
-  return timesByTap.get(tap) ?? []
+export function markTimes(mark: Element): readonly number[] {
+  return timesByMark.get(mark) ?? []
 }

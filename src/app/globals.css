@@ -267,6 +267,17 @@
   --site-phone-glass: #0d0d10;
   --site-phone-lens: #3b4a6b;
   --site-phone-lens-dark: #0b0d14;
+  /* The test on the phone and the laptop (scene/stage/test-app.css, laptop*.css, wire.css). */
+  --site-screen-radio: #b9b9c0;
+  --site-warn-bg: #fef3c7;
+  --site-warn-ink: #92400e;
+  --site-warn-line: #d97706;
+  --site-bad-ink: #991b1b;
+  --site-other-app-bar: #1e6f5c;
+  --site-other-app-on-bar: #ffffff;
+  --site-other-app-bg: #efeae2;
+  --site-other-app-out: #d9fdd3;
+  --site-laptop-off: #060607;
   /* The footer is dark in both themes. */
   --site-foot-bg: #1d1d1f;
   --site-foot-ink: #ffffff;

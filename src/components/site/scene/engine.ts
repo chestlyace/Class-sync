@@ -5,7 +5,7 @@ import { computeLayout, type Layout, type Viewport } from './layout'
 import { CODES } from './stage/data'
 import { CHAPTERS } from './timeline/chapters'
 import { setText } from './timeline/helpers'
-import { clearTapTimes } from './timeline/taps'
+import { clearMarkTimes } from './timeline/taps'
 import { applyState, STILL_TIME } from './timeline/state'
 import type { SceneText, StageEls } from './timeline/types'
 
@@ -56,26 +56,38 @@ function writeCode(els: StageEls, code: string) {
   els.typedKeys.forEach((k, i) => setText(k, code[i]))
 }
 
+/** The master timeline, and what places the stage's drawn pieces (the wire) for the layout. */
+type Built = { tl: gsap.core.Timeline; place: () => void }
+
 /**
  * The master timeline, paused: every chapter's tweens at their own times (CHAPTERS), with
- * `applyState` following it. Chapters read `layout` lazily, so a re-layout refreshes it in place.
+ * `applyState` following it. Chapters read `layout` lazily, so a re-layout refreshes it in place;
+ * what a chapter returns places pieces that are not tweened (run now and on every re-layout).
  */
-function buildTimeline(els: StageEls, text: SceneText, layout: Layout): gsap.core.Timeline {
+function buildTimeline(els: StageEls, text: SceneText, layout: Layout): Built {
   const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, paused: true })
   tl.eventCallback('onUpdate', () => applyState(tl.time(), els, text))
-  clearTapTimes(els.tap)
+  clearMarkTimes(els.tap)
+  clearMarkTimes(els.wirePulse)
   applyState(0, els, text)
-  for (const chapter of CHAPTERS) chapter(tl, els, layout)
-  return tl
+  const placers: Array<() => void> = []
+  for (const chapter of CHAPTERS) {
+    const place = chapter(tl, els, layout)
+    if (place) placers.push(place)
+  }
+  const place = () => placers.forEach((p) => p())
+  place()
+  return { tl, place }
 }
 
 /**
  * Lays the stage out again for the current viewport: fresh positions, recorded values cleared, and
  * the timeline put back at `time`.
  */
-function relayout(tl: gsap.core.Timeline, els: StageEls, text: SceneText, layout: Layout, wide: boolean, time: number) {
+function relayout({ tl, place }: Built, els: StageEls, text: SceneText, layout: Layout, wide: boolean, time: number) {
   gsap.killTweensOf(tl)
   Object.assign(layout, computeLayout(viewport(), wide))
+  place()
   tl.pause(0).invalidate()
   tl.time(time)
   applyState(tl.time(), els, text)
@@ -127,7 +139,8 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
 
     // Wide or narrow comes from the media query that matched, as the CSS does.
     const layout = computeLayout(viewport(), wide)
-    const tl = buildTimeline(els, text, layout)
+    const built = buildTimeline(els, text, layout)
+    const { tl } = built
 
     // The phone leans toward the pointer.
     let onMove: ((e: PointerEvent) => void) | null = null
@@ -186,7 +199,7 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
     })
     // A refresh (resize, fonts, load) re-lays out: fresh positions, recorded values cleared, and
     // the timeline put back where the scroll is.
-    const rebuild = () => relayout(tl, els, text, layout, wide, at(st.progress))
+    const rebuild = () => relayout(built, els, text, layout, wide, at(st.progress))
     ScrollTrigger.addEventListener('refreshInit', pullUnderNav)
     ScrollTrigger.addEventListener('refresh', rebuild)
     tl.time(at(st.progress))
@@ -228,14 +241,15 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
       root.setAttribute('data-staged', '')
       let laidOut = viewport()
       const layout = computeLayout(laidOut, wide)
-      const tl = buildTimeline(els, text, layout)
+      const built = buildTimeline(els, text, layout)
+      const { tl } = built
       tl.time(time)
       applyState(tl.time(), els, text)
       const stopRail = listenToRail(els, options.onRailSelect)
 
       const layOutAgain = () => {
         laidOut = viewport()
-        relayout(tl, els, text, layout, wide, time)
+        relayout(built, els, text, layout, wide, time)
       }
       // A resize or a turn of the phone lays the frame out again once it settles (crossing 900 px
       // is a change of media query: gsap reverts this context and runs it again). On a touch

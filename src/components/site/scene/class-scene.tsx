@@ -9,15 +9,24 @@ import { startScene } from './engine'
 import { Captions } from './stage/captions'
 import { CheckInApp } from './stage/check-in-app'
 import { collectStageEls } from './stage/els'
+import { Laptop } from './stage/laptop'
+import { LaptopLive } from './stage/laptop-live'
 import { Phone } from './stage/phone'
 import { Projector } from './stage/projector'
 import { Rail, ScrollCue } from './stage/rail'
 import { Seats } from './stage/seats'
-import type { SceneText } from './timeline/types'
+import { OtherApp, TestApp } from './stage/test-app'
+import { Wire } from './stage/wire'
+import { LAPTOP_IN } from './timeline/test'
+import { buildSceneText } from './timeline/text'
 import './scene.css'
 import './stage/projector.css'
 import './stage/phone.css'
 import './stage/check-in-app.css'
+import './stage/laptop.css'
+import './stage/laptop-live.css'
+import './stage/wire.css'
+import './stage/test-app.css'
 import './stage/seats.css'
 import './stage/rail.css'
 
@@ -49,8 +58,9 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
   const router = useRouter()
   const rootRef = useRef<HTMLElement>(null)
   const [from, to] = timeWindow
-  // Check-in writes no translated text while it plays; later chapters fill this from `t`.
-  const text = useMemo<SceneText>(() => ({}), [])
+  // The translated strings applyState writes while the class plays; a new locale (a new `t`)
+  // builds them again, which restarts the engine with them.
+  const text = useMemo(() => buildSceneText((key, values) => t(`scene.${key}`, values)), [t])
   const hasHero = hero != null
   const underNav = hasHero
 
@@ -76,8 +86,15 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
         )}
         <div className="scene" role="img" aria-label={t('scene.shared.stageLabel')}>
           <Projector />
+          {/* Only a window that reaches the test loads the laptop's photo. */}
+          <Laptop photo={to > LAPTOP_IN}>
+            <LaptopLive />
+          </Laptop>
+          <Wire />
           <Phone>
             <CheckInApp />
+            <OtherApp />
+            <TestApp />
           </Phone>
         </div>
         <Captions />

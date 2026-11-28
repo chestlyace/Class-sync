@@ -38,6 +38,11 @@ export function testElapsedAt(t: number): number {
   return 1200
 }
 
+/** The test's countdown as MM:SS at timeline time t (20:00 down to 00:00), on the phone and the laptop. */
+export function timeLeftAt(t: number): string {
+  return minSec(1200 - Math.round(testElapsedAt(t)))
+}
+
 /** The clock as HH:MM:SS at timeline time t. */
 export function clockAt(t: number): string {
   if (t < 1.2) return '08:00:00'

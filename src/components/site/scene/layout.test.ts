@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { computeLayout, phoneBox, phoneScale, type Layout, type Viewport } from './layout'
+import {
+  cardScale,
+  computeLayout,
+  onLaptop,
+  onPhone,
+  phoneBox,
+  phoneScale,
+  wireGeometry,
+  type Layout,
+  type Viewport,
+} from './layout'
+import { LAPTOP_SCREEN } from './stage/laptop-geometry'
 
 type Case = Viewport & { wide: boolean }
 
@@ -111,5 +122,82 @@ describe('phoneScale', () => {
     expect(phoneScale(900)).toBe(1)
     expect(phoneScale(746)).toBeCloseTo(1)
     expect(phoneScale(700)).toBeCloseTo(510 / 556)
+  })
+})
+
+describe('laptop poses', () => {
+  it('matches the prototype at 1440 x 900', () => {
+    const layout = computeLayout({ width: 1440, height: 900 }, true)
+    expect(layout.viewport).toEqual({ width: 1440, height: 900 })
+    expect(layout.l0.x).toBeCloseTo(-1440)
+    expect(layout.l0.y).toBeCloseTo(-27)
+    expect(layout.l1.x).toBeCloseTo(-244.8)
+    expect(layout.l1.y).toBeCloseTo(-67.5)
+  })
+
+  it('matches the prototype on a phone (390 x 844)', () => {
+    const layout = computeLayout({ width: 390, height: 844 }, false)
+    expect(layout.l0.x).toBeCloseTo(-663)
+    expect(layout.l0.y).toBeCloseTo(-151.92)
+    expect(layout.l1.x).toBeCloseTo(-20.28)
+    expect(layout.l1.y).toBeCloseTo(-168.8)
+  })
+
+  it.each(VIEWPORTS)('keeps the laptop off stage before it comes in at $width x $height', (viewport) => {
+    const layout = computeLayout(viewport, viewport.wide)
+    // The laptop is at most 58vw wide (wide) or 130vw (narrow), centred on l0.x from the middle.
+    const half = viewport.width * (viewport.wide ? 0.29 : 0.65)
+    expect(viewport.width / 2 + layout.l0.x + half).toBeLessThan(0)
+  })
+})
+
+describe('onPhone', () => {
+  it('maps the glass onto the stage around the phone centre', () => {
+    const viewport = { width: 1000, height: 800 }
+    // The centre of the drawn phone (glass offset = centre minus the bezel) is the pose point.
+    const centre = onPhone(viewport, { x: 100, y: -20 }, 0.5, 135 - 9, 278 - 9)
+    expect(centre.x).toBeCloseTo(600)
+    expect(centre.y).toBeCloseTo(380)
+    // The glass's top-left corner, at half size.
+    const corner = onPhone(viewport, { x: 100, y: -20 }, 0.5, 0, 0)
+    expect(corner.x).toBeCloseTo(600 - 126 * 0.5)
+    expect(corner.y).toBeCloseTo(380 - 269 * 0.5)
+  })
+})
+
+describe('onLaptop', () => {
+  it('maps photo pixels onto the stage at the drawn size', () => {
+    const viewport = { width: 1440, height: 900 }
+    const at = { x: -244.8, y: -67.5 }
+    // 488 px wide is half the photo: the photo's top-left and centre.
+    const tl = onLaptop(viewport, at, 488, [0, 0])
+    expect(tl.x).toBeCloseTo(720 - 244.8 - 244)
+    expect(tl.y).toBeCloseTo(450 - 67.5 - 151.75)
+    const mid = onLaptop(viewport, at, 488, [488, 303.5])
+    expect(mid.x).toBeCloseTo(720 - 244.8)
+    expect(mid.y).toBeCloseTo(450 - 67.5)
+  })
+})
+
+describe('cardScale', () => {
+  it('is 1 on a large screen, and fits narrow or short screens', () => {
+    expect(cardScale({ width: 1440, height: 900 }, 420)).toBe(1)
+    expect(cardScale({ width: 390, height: 844 }, 420)).toBeCloseTo(358 / 440)
+    expect(cardScale({ width: 1280, height: 640 }, 425)).toBeCloseTo(340 / 425)
+  })
+})
+
+describe('wireGeometry', () => {
+  it('runs from beside the phone to the laptop end, with the tag in the middle', () => {
+    const layout = computeLayout({ width: 1440, height: 900 }, true)
+    const end = onLaptop(layout.viewport, layout.l1, 840, LAPTOP_SCREEN.project(560, 200))
+    const { d, tag } = wireGeometry(layout, end)
+    // The phone end: left of the phone (half its width, 12 px more), 40 px below its centre.
+    const px = 720 + 360 - 135 - 12
+    const py = 450 - 9 + 40
+    expect(d.startsWith(`M${px} ${py} C`)).toBe(true)
+    expect(d.endsWith(`${end.x} ${end.y}`)).toBe(true)
+    expect(tag.x).toBeCloseTo((px + end.x) / 2)
+    expect(tag.y).toBeCloseTo((py + end.y) / 2)
   })
 })

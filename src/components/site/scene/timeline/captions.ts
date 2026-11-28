@@ -1,11 +1,18 @@
 /**
  * The captions under the stage, in reading order. `key` is under `site.scene` in the message files.
  * Later chapters append theirs; chapters find each caption's element by `id` (els.captions).
+ * `still` marks the check-in captions: the still layout (server render, no JavaScript, reduced
+ * motion on the home page) is the check-in still and lists only those.
  */
 export const CAPTIONS = [
-  { id: 'codeUp', key: 'checkIn.captions.codeUp' },
-  { id: 'typeIn', key: 'checkIn.captions.typeIn' },
-  { id: 'present', key: 'checkIn.captions.present' },
+  { id: 'codeUp', key: 'checkIn.captions.codeUp', still: true },
+  { id: 'typeIn', key: 'checkIn.captions.typeIn', still: true },
+  { id: 'present', key: 'checkIn.captions.present', still: true },
+  { id: 'startRoom', key: 'test.captions.startRoom', still: false },
+  { id: 'saved', key: 'test.captions.saved', still: false },
+  { id: 'offline', key: 'test.captions.offline', still: false },
+  { id: 'exitLogged', key: 'test.captions.exitLogged', still: false },
+  { id: 'mcqMarks', key: 'test.captions.mcqMarks', still: false },
 ] as const
 
 export type CaptionId = (typeof CAPTIONS)[number]['id']

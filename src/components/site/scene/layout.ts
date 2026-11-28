@@ -5,9 +5,15 @@
  * refreshes it in place before each rebuild, so tweens must read it through function-based values.
  */
 
-/** The drawn phone's size before scaling (`.phone` in scene.css). */
+import { LAPTOP_PHOTO_HEIGHT, LAPTOP_PHOTO_WIDTH } from './stage/laptop-geometry'
+
+/** The drawn phone's size before scaling (`.phone` in phone.css), and its bezel (padding). */
 export const PHONE_WIDTH = 270
 export const PHONE_HEIGHT = 556
+export const PHONE_PADDING = 9
+
+/** The cards that travel over the stage (the answer card, later the CA card, notes and chat). */
+export const CARD_WIDTH = 440
 
 export type Viewport = { width: number; height: number }
 
@@ -18,6 +24,8 @@ export type Pose = Point & { s: number; rx: number; ry: number; rz: number }
 
 export type Layout = {
   wide: boolean
+  /** The viewport this layout was computed for (stage pixels: the stage fills it). */
+  viewport: Viewport
   /** The wide layout's phone scale, so the phone fits short screens. */
   phoneScale: number
   /** Projector: facing the hero (p0), in front for check-in (p1), stepped back over the room (p4). */
@@ -61,6 +69,7 @@ export function computeLayout({ width: W, height: H }: Viewport, wide: boolean):
   if (wide) {
     return {
       wide: true,
+      viewport: { width: W, height: H },
       phoneScale: ps,
       p0: pose(W * 0.26, H * -0.07, 1, { ry: -16, rx: 3 }),
       f0: pose(W * 0.085, H * 0.15, 0.8 * ps, { ry: 20, rx: 6, rz: -5 }),
@@ -78,6 +87,7 @@ export function computeLayout({ width: W, height: H }: Viewport, wide: boolean):
   }
   return {
     wide: false,
+    viewport: { width: W, height: H },
     phoneScale: ps,
     p0: pose(0, H * 0.17, 1, { ry: -10, rx: 2 }),
     f0: pose(W * 0.22, H * 0.29, 0.44, { ry: 16, rx: 5, rz: -5 }),
@@ -101,4 +111,46 @@ export function phoneBox(viewport: Viewport, p: Pose): { left: number; top: numb
   const hw = (PHONE_WIDTH * p.s) / 2
   const hh = (PHONE_HEIGHT * p.s) / 2
   return { left: cx - hw, top: cy - hh, right: cx + hw, bottom: cy + hh }
+}
+
+/**
+ * Where a point of the phone's screen lands on the stage (pixels from the stage's top-left), for the
+ * phone at `at` with scale `s`, unrotated. `gx`, `gy` are offsets inside the glass (the screen).
+ */
+export function onPhone(viewport: Viewport, at: Point, s: number, gx: number, gy: number): Point {
+  return {
+    x: viewport.width / 2 + at.x + (PHONE_PADDING + gx - PHONE_WIDTH / 2) * s,
+    y: viewport.height / 2 + at.y + (PHONE_PADDING + gy - PHONE_HEIGHT / 2) * s,
+  }
+}
+
+/**
+ * Where a point of the laptop photo (photo pixels, e.g. from LAPTOP_SCREEN.project) lands on the
+ * stage, for the laptop at `at`, drawn `laptopWidth` pixels wide, unscaled.
+ */
+export function onLaptop(viewport: Viewport, at: Point, laptopWidth: number, photo: readonly [number, number]): Point {
+  const k = laptopWidth / LAPTOP_PHOTO_WIDTH
+  const laptopHeight = (laptopWidth * LAPTOP_PHOTO_HEIGHT) / LAPTOP_PHOTO_WIDTH
+  return {
+    x: viewport.width / 2 + at.x - laptopWidth / 2 + photo[0] * k,
+    y: viewport.height / 2 + at.y - laptopHeight / 2 + photo[1] * k,
+  }
+}
+
+/** A travelling card's scale: reading size, but never wider than the screen or taller than it allows. */
+export function cardScale(viewport: Viewport, cardHeight: number): number {
+  return Math.min(1, (viewport.width - 32) / CARD_WIDTH, (viewport.height - 300) / cardHeight)
+}
+
+/**
+ * The link between the phone and the laptop (wide layout): a curve from beside the phone to
+ * `laptopEnd`, and the middle of it, where the "No connection" tag sits.
+ */
+export function wireGeometry(layout: Layout, laptopEnd: Point): { d: string; tag: Point } {
+  const { viewport, f1, phoneScale: ps } = layout
+  const px = viewport.width / 2 + f1.x - (PHONE_WIDTH / 2) * ps - 12
+  const py = viewport.height / 2 + f1.y + 40
+  const { x: lx, y: ly } = laptopEnd
+  const mx = (px + lx) / 2
+  return { d: `M${px} ${py} C${mx} ${py} ${mx} ${ly} ${lx} ${ly}`, tag: { x: mx, y: (py + ly) / 2 } }
 }

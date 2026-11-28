@@ -23,3 +23,23 @@ export const COUNT_BEFORE = HERE - 1
 export const CLASS_START = '08:00'
 export const CHECK_IN_CLOSES = '08:10'
 export const NUDGE_AT = '08:03'
+
+/** The lecturer's initials on the laptop's app bar. */
+export const LECTURER_INITIALS = 'CA'
+
+/** The test (08:20): ten questions; the scene shows her on questions 4 and 5. */
+export const QUESTION_COUNT = 10
+export const QUESTIONS = [
+  // `pick` is the option she taps; `progress` is the bar at the top of the test on her phone.
+  { n: 4, key: 'q4', pick: 1, progress: '40%' },
+  { n: 5, key: 'q5', pick: 2, progress: '50%' },
+] as const
+
+/** The laptop's live view: her row first, then three classmates (the last two only when wide). */
+export const LIVE_ROWS = [
+  { name: 'Ngo Bassa Mireille', me: true, wideOnly: false },
+  { name: 'Tchoua Brice', me: false, wideOnly: false },
+  { name: 'Fon Emmanuella', me: false, wideOnly: true },
+] as const
+/** The one who has not joined the test (a fixed row). */
+export const NOT_JOINED = 'Mbarga Joel'

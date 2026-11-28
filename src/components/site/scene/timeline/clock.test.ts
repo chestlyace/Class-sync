@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clockAt, testElapsedAt } from './clock'
+import { clockAt, testElapsedAt, timeLeftAt } from './clock'
 
 describe('clockAt', () => {
   it('holds at 08:00:00 before check-in, then counts ten seconds', () => {
@@ -35,5 +35,15 @@ describe('testElapsedAt', () => {
     expect(testElapsedAt(12.6)).toBeCloseTo(250)
     expect(testElapsedAt(12.3)).toBeCloseTo(125)
     expect(testElapsedAt(30)).toBe(1200)
+  })
+})
+
+describe('timeLeftAt', () => {
+  it('counts the 20 minutes down with the class clock', () => {
+    expect(timeLeftAt(0)).toBe('20:00')
+    expect(timeLeftAt(12.6)).toBe('15:50')
+    expect(timeLeftAt(13.6)).toBe('15:00')
+    expect(timeLeftAt(17.7)).toBe('00:00')
+    expect(timeLeftAt(40)).toBe('00:00')
   })
 })

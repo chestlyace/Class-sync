@@ -1,5 +1,5 @@
 import type { gsap } from 'gsap'
-import { addTapTime } from './taps'
+import { addMarkTime } from './taps'
 import type { StageEls } from './types'
 
 /** An element's offset inside one of its offset-parent ancestors (layout read: tween setup only). */
@@ -32,6 +32,16 @@ export function setAttr(el: Element, name: string, value: string): void {
   if (el.getAttribute(name) !== value) el.setAttribute(name, value)
 }
 
+/** Adds or removes a class only when it changes. */
+export function toggle(el: Element, name: string, on: boolean): void {
+  if (el.classList.contains(name) !== on) el.classList.toggle(name, on)
+}
+
+/** Writes one inline style property only when it changes (the markup sets the still value). */
+export function setStyle(el: HTMLElement, name: 'width', value: string): void {
+  if (el.style[name] !== value) el.style[name] = value
+}
+
 /** True while t is inside any [at - before, at + after) window. */
 export function inWindows(t: number, times: readonly number[], before: number, after: number): boolean {
   return times.some((at) => t >= at - before && t < at + after)
@@ -59,7 +69,7 @@ export function captionOut(tl: gsap.core.Timeline, el: HTMLElement, at: number):
  * `applyState` shows the tap mark only around it, so nothing else needs editing for a new tap.
  */
 export function tapAt(tl: gsap.core.Timeline, els: StageEls, el: HTMLElement, at: number, fx: number): void {
-  addTapTime(els.tap, at)
+  addMarkTime(els.tap, at)
   const px = () => offsetWithin(el, els.glass).x + el.offsetWidth * fx - 15
   const py = () => offsetWithin(el, els.glass).y + el.offsetHeight / 2 - 15
   tl.set(els.tap, { x: px, y: py }, at - 0.02)
@@ -70,4 +80,20 @@ export function tapAt(tl: gsap.core.Timeline, els: StageEls, el: HTMLElement, at
       at,
     )
     .to(els.tap, { scale: 1.35, autoAlpha: 0, duration: 0.25, ease: 'power1.out' }, at + 0.12)
+}
+
+/**
+ * A pulse of data along the wire between the phone and the laptop, toward the laptop or back. The
+ * time is recorded (taps.ts) and `applyState` shows the pulse only around it.
+ */
+export function pulseAt(tl: gsap.core.Timeline, els: StageEls, at: number, toLaptop: boolean): void {
+  addMarkTime(els.wirePulse, at)
+  tl.set(els.wirePulse, { autoAlpha: 1 }, at - 0.01)
+    .fromTo(
+      els.wirePulse,
+      { strokeDashoffset: toLaptop ? 0.3 : -1.3 },
+      { strokeDashoffset: toLaptop ? -1.3 : 0.3, duration: 0.24, ease: 'none', immediateRender: false },
+      at,
+    )
+    .set(els.wirePulse, { autoAlpha: 0 }, at + 0.25)
 }

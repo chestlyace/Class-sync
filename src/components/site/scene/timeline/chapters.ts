@@ -1,8 +1,9 @@
 import { checkIn } from './check-in'
+import { test } from './test'
 import type { Chapter } from './types'
 
 /**
  * The class, in order. Each chapter places its tweens at absolute times on the one master
  * timeline, so a page only chooses which stretch of it to play (its window).
  */
-export const CHAPTERS: readonly Chapter[] = [checkIn]
+export const CHAPTERS: readonly Chapter[] = [checkIn, test]

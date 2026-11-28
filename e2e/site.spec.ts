@@ -333,6 +333,26 @@ test.describe('feature pages', () => {
         )
         .toBeLessThan(1)
     })
+
+    test('/features/tests shows question 4 answered and saved on her phone, nothing pinned', async ({ page }) => {
+      await page.goto('/features/tests')
+      const scene = page.locator('section.cs')
+      await expect(scene).toHaveAttribute('data-frozen')
+      await expect(scene).toHaveAttribute('data-staged')
+      await expect(scene).not.toHaveAttribute('data-pinned')
+      // The tests poster (13.55, FEATURES.tests.poster): the test runner is on question 4 (from
+      // 12.15), she has picked "Second normal form" (13.15) and it is saved. The still layout
+      // shows the check-in screen, so this is the frozen frame.
+      await expect(scene.locator('[data-cs="test-app"]')).toHaveAttribute('data-view', 'q')
+      const number = scene.locator('[data-cs="question-number"]')
+      await expect(number).toHaveText('Question 4 of 10')
+      await expect(number).toBeVisible()
+      const picked = scene.locator('[data-cs="option"]').nth(1)
+      await expect(picked).toHaveText('Second normal form')
+      await expect(picked).toHaveClass(/\bsel\b/)
+      await expect(scene.locator('[data-cs="sync"]')).toHaveClass(/\bshow\b/)
+      await expect(scene.locator('[data-cs="sync-text"]')).toHaveText('Saved')
+    })
   })
 })
 

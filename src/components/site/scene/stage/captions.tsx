@@ -14,8 +14,8 @@ export function Captions() {
       <time className="capclock" data-cs="clock" aria-hidden="true">
         {clockAt(STILL_TIME)}
       </time>
-      {CAPTIONS.map(({ id, key }) => (
-        <p key={id} className="cap" data-cs={`caption-${id}`}>
+      {CAPTIONS.map(({ id, key, still }) => (
+        <p key={id} className="cap" data-cs={`caption-${id}`} data-still={still ? '' : undefined}>
           <strong>{t(key)}</strong>
         </p>
       ))}
