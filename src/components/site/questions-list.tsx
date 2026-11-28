@@ -1,10 +1,10 @@
-"use client";
+'use client'
 
-import { Plus } from "lucide-react";
-import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { Plus } from 'lucide-react'
+import { useState } from 'react'
+import { cn } from '@/lib/utils'
 
-type Question = { id: string; question: string; answer: string };
+type Question = { id: string; question: string; answer: string }
 
 /**
  * The questions page's accordion (prototype 530-537 and 1288-1294): one answer open at a time, the
@@ -19,12 +19,12 @@ type Question = { id: string; question: string; answer: string };
  * JavaScript off, a <noscript> style opens them all (see the page).
  */
 export function QuestionsList({ items }: { items: readonly Question[] }) {
-  const [open, setOpen] = useState<string | null>(items[0]?.id ?? null);
+  const [open, setOpen] = useState<string | null>(items[0]?.id ?? null)
 
   return (
     <div data-questions="" className="min-w-0 flex-[1.6_1_460px]">
       {items.map(({ id, question, answer }) => {
-        const isOpen = open === id;
+        const isOpen = open === id
         return (
           <div key={id} className="border-t border-border">
             <h2 className="m-0">
@@ -41,8 +41,8 @@ export function QuestionsList({ items }: { items: readonly Question[] }) {
                   aria-hidden="true"
                   strokeWidth={2}
                   className={cn(
-                    "size-[22px] shrink-0 [transition:transform_260ms_var(--ease-site)] motion-reduce:transition-none",
-                    isOpen && "rotate-45",
+                    'size-[22px] shrink-0 [transition:transform_260ms_var(--ease-site)] motion-reduce:transition-none',
+                    isOpen && 'rotate-45',
                   )}
                 />
               </button>
@@ -56,14 +56,12 @@ export function QuestionsList({ items }: { items: readonly Question[] }) {
               className="grid grid-rows-[0fr] invisible [transition:grid-template-rows_320ms_var(--ease-site),visibility_0s_linear_320ms] data-[open=true]:visible data-[open=true]:grid-rows-[1fr] data-[open=true]:[transition:grid-template-rows_320ms_var(--ease-site),visibility_0s_linear_0s] motion-reduce:transition-none!"
             >
               <div className="overflow-hidden">
-                <p className="m-0 max-w-[38em] pr-11 pb-6 text-[17px]">
-                  {answer}
-                </p>
+                <p className="m-0 max-w-[38em] pr-11 pb-6 text-[17px]">{answer}</p>
               </div>
             </div>
           </div>
-        );
+        )
       })}
     </div>
-  );
+  )
 }
