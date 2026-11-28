@@ -221,6 +221,106 @@ test.describe('home page', () => {
   })
 })
 
+/** The six feature pages (site.features.<slug> in en.json), in the class day's order. */
+const FEATURE_PAGES: Record<string, { name: string; title: string; next: string }> = {
+  attendance: { name: 'Attendance', title: 'A code that changes every minute.', next: 'tests' },
+  tests: { name: 'Tests', title: 'Tests in class, on their phones.', next: 'marking' },
+  marking: { name: 'Marking', title: 'Marked before you pack up.', next: 'ca' },
+  ca: { name: 'CA', title: 'The CA adds itself up.', next: 'revision' },
+  revision: { name: 'Notes and revision', title: "Every course's material, in one place.", next: 'assistant' },
+  // The last one leads back to the first.
+  assistant: { name: 'AI assistant', title: 'Your own AI assistant, connected to your classes.', next: 'attendance' },
+}
+
+/**
+ * English scene text (site.scene and site.home.grid in en.json) that a French page must never show.
+ * "Check in" as two whole words, so "Checked in" or "check-in" do not count.
+ */
+const ENGLISH_SCENE_TEXT = [/\bCheck in\b/, /Question 4 of 10/, /Start test/]
+
+test.describe('feature pages', () => {
+  test.describe('desktop', () => {
+    test.use({ viewport: DESKTOP })
+
+    for (const [slug, { title, next }] of Object.entries(FEATURE_PAGES)) {
+      test(`/features/${slug} shows its title and leads to the next feature`, async ({ page }) => {
+        const res = await page.goto(`/features/${slug}`)
+        expect(res?.status()).toBe(200)
+        const h1 = page.getByRole('heading', { level: 1 })
+        await expect(h1).toHaveCount(1)
+        await expect(h1).toHaveText(title)
+
+        const crumb = page.getByRole('navigation', { name: 'Breadcrumb' })
+        await expect(crumb.getByRole('link', { name: 'Features', exact: true })).toHaveAttribute('href', '/#features')
+        await expect(page.getByRole('link', { name: 'Start as a lecturer' })).toHaveAttribute('href', '/sign-up')
+        await expect(page.getByRole('heading', { level: 2, name: 'What you get.' })).toBeVisible()
+
+        const nextLink = page
+          .locator('[data-next-feature]')
+          .getByRole('link', { name: FEATURE_PAGES[next].name, exact: true })
+        await expect(nextLink).toHaveAttribute('href', `/features/${next}`)
+      })
+    }
+
+    test('an unknown feature is the 404 page', async ({ page }) => {
+      const res = await page.goto('/features/nope')
+      expect(res?.status()).toBe(404)
+      await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
+    })
+  })
+
+  test.describe('small phone, French', () => {
+    test.use({ viewport: { width: 360, height: 740 } })
+
+    for (const slug of Object.keys(FEATURE_PAGES)) {
+      test(`/features/${slug} never scrolls sideways`, async ({ page, context, baseURL }) => {
+        await context.addCookies([{ name: 'NEXT_LOCALE', value: 'fr', url: baseURL! }])
+        await page.goto(`/features/${slug}`)
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+        await expectNoHorizontalScroll(page)
+      })
+    }
+  })
+
+  // The scene's text is translated: the French pages show none of the English scene strings.
+  for (const path of ['/', '/features/tests']) {
+    test(`French ${path} shows no English scene text`, async ({ page, context, baseURL }) => {
+      await context.addCookies([{ name: 'NEXT_LOCALE', value: 'fr', url: baseURL! }])
+      await page.goto(path)
+      await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+      // Let the scene start, so whatever it writes on the stage is in the text too.
+      await page.waitForLoadState('networkidle')
+      const text = await page.locator('body').innerText()
+      for (const english of ENGLISH_SCENE_TEXT) expect(text).not.toMatch(english)
+    })
+  }
+
+  test.describe('reduced motion', () => {
+    test.use({ viewport: DESKTOP, reducedMotion: 'reduce' })
+
+    test('/features/ca shows a still frame of the CA card, nothing pinned', async ({ page }) => {
+      await page.goto('/features/ca')
+      const scene = page.locator('section.cs')
+      await expect(scene).toHaveAttribute('data-frozen')
+      await expect(scene).not.toHaveAttribute('data-pinned')
+      // The middle of the CA window (33.45): her test mark has landed in her CA card
+      // (site.scene.ca.card.tests.counted; the prototype writes it from 31.1, the card shows 29.7 to 34.3).
+      await expect(scene.getByText('CA 1: 16 / 20, counted as 8 of 10', { exact: true })).toBeVisible()
+    })
+
+    test('/features/attendance shows the phone checked in, nothing pinned', async ({ page }) => {
+      await page.goto('/features/attendance')
+      const scene = page.locator('section.cs')
+      await expect(scene).toHaveAttribute('data-frozen')
+      await expect(scene).not.toHaveAttribute('data-pinned')
+      // The middle of [1.9, 10] is 5.95: the form has gone (5.4 to 5.7) and "Checked in" is up
+      // (5.6 to 6.0). The still layout shows the opposite, so this is the frozen frame.
+      await expect(scene.getByText('Checked in', { exact: true })).toBeVisible()
+      await expect(scene.locator('[data-cs="check-in-form"]')).toBeHidden()
+    })
+  })
+})
+
 test.describe('phone', () => {
   test.use({ viewport: PHONE })
 

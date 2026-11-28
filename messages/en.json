@@ -4199,7 +4199,8 @@
         "startLecturer": "Start as a lecturer",
         "backHome": "Back to home",
         "whatYouGet": "What you get.",
-        "nextLabel": "Next in the class:"
+        "nextLabel": "Next in the class:",
+        "breadcrumbLabel": "Breadcrumb"
       },
       "attendance": {
         "time": "08:00",

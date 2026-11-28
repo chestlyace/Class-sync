@@ -3,6 +3,16 @@ export const FEATURE_SLUGS = ['attendance', 'tests', 'marking', 'ca', 'revision'
 
 export type FeatureSlug = (typeof FEATURE_SLUGS)[number]
 
+/** True for one of the six feature slugs (a URL segment is any string). */
+export function isFeatureSlug(value: string): value is FeatureSlug {
+  return (FEATURE_SLUGS as readonly string[]).includes(value)
+}
+
+/** The feature after this one in the class day; the last wraps to the first (prototype 1272). */
+export function nextFeature(slug: FeatureSlug): FeatureSlug {
+  return FEATURE_SLUGS[(FEATURE_SLUGS.indexOf(slug) + 1) % FEATURE_SLUGS.length]
+}
+
 /**
  * The stretch of the home page's class-day timeline each feature plays, in timeline units.
  * Titles and copy live in the message files.

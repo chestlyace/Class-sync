@@ -4199,7 +4199,8 @@
         "startLecturer": "Commencer comme enseignant",
         "backHome": "Retour à l'accueil",
         "whatYouGet": "Ce que vous obtenez.",
-        "nextLabel": "La suite du cours :"
+        "nextLabel": "La suite du cours :",
+        "breadcrumbLabel": "Fil d'Ariane"
       },
       "attendance": {
         "time": "08:00",

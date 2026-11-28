@@ -1,7 +1,7 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { timeAt } from '@/lib/site/window'
-import { computeLayout, type Viewport } from './layout'
+import { computeLayout, type Layout, type Viewport } from './layout'
 import { CODES } from './stage/data'
 import { CHAPTERS } from './timeline/chapters'
 import { setText } from './timeline/helpers'
@@ -12,6 +12,11 @@ import type { SceneText, StageEls } from './timeline/types'
 /** Pinned mode runs only when motion is allowed; the two layouts switch at 900 px. */
 const WIDE = '(min-width: 900px) and (prefers-reduced-motion: no-preference)'
 const NARROW = '(max-width: 899.98px) and (prefers-reduced-motion: no-preference)'
+/** A frozen frame (feature pages) is for reduced motion, with the same two layouts. */
+const FROZEN_WIDE = '(min-width: 900px) and (prefers-reduced-motion: reduce)'
+const FROZEN_NARROW = '(max-width: 899.98px) and (prefers-reduced-motion: reduce)'
+/** How long a frozen frame waits for resizing to settle before it lays itself out again. */
+const FROZEN_RESIZE_DELAY = 150
 
 export type SceneOptions = {
   /** The stretch of the class timeline this page plays. */
@@ -21,6 +26,11 @@ export type SceneOptions = {
   underNav: boolean
   /** A click on time-rail item i. */
   onRailSelect: (index: number) => void
+  /**
+   * With reduced motion, show one still frame of the window (its middle) laid out as in pinned
+   * mode, instead of the server's still layout. Feature pages only.
+   */
+  frozen: boolean
 }
 
 const viewport = (): Viewport => ({ width: window.innerWidth, height: window.innerHeight })
@@ -38,6 +48,42 @@ function stickyNavHeight(root: HTMLElement): number {
 function writeCode(els: StageEls, code: string) {
   els.codeGlyphs.forEach((g, i) => setText(g, code[i]))
   els.typedKeys.forEach((k, i) => setText(k, code[i]))
+}
+
+/**
+ * The master timeline, paused: every chapter's tweens at their own times (CHAPTERS), with
+ * `applyState` following it. Chapters read `layout` lazily, so a re-layout refreshes it in place.
+ */
+function buildTimeline(els: StageEls, text: SceneText, layout: Layout): gsap.core.Timeline {
+  const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, paused: true })
+  tl.eventCallback('onUpdate', () => applyState(tl.time(), els, text))
+  clearTapTimes(els.tap)
+  applyState(0, els, text)
+  for (const chapter of CHAPTERS) chapter(tl, els, layout)
+  return tl
+}
+
+/**
+ * Lays the stage out again for the current viewport: fresh positions, recorded values cleared, and
+ * the timeline put back at `time`.
+ */
+function relayout(tl: gsap.core.Timeline, els: StageEls, text: SceneText, layout: Layout, wide: boolean, time: number) {
+  gsap.killTweensOf(tl)
+  Object.assign(layout, computeLayout(viewport(), wide))
+  tl.pause(0).invalidate()
+  tl.time(time)
+  applyState(tl.time(), els, text)
+}
+
+/** Time-rail items open their feature page. Returns the cleanup. */
+function listenToRail(els: StageEls, onSelect: (index: number) => void): () => void {
+  const onClick = (e: MouseEvent) => {
+    const item = e.target instanceof Element ? e.target.closest('[data-cs="rail-item"]') : null
+    const index = item ? els.railItems.indexOf(item as HTMLElement) : -1
+    if (index >= 0) onSelect(index)
+  }
+  els.rail.addEventListener('click', onClick)
+  return () => els.rail.removeEventListener('click', onClick)
 }
 
 /**
@@ -73,11 +119,7 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
 
     // Wide or narrow comes from the media query that matched, as the CSS does.
     const layout = computeLayout(viewport(), wide)
-    const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, paused: true })
-    tl.eventCallback('onUpdate', () => applyState(tl.time(), els, text))
-    clearTapTimes(els.tap)
-    applyState(0, els, text)
-    for (const chapter of CHAPTERS) chapter(tl, els, layout)
+    const tl = buildTimeline(els, text, layout)
 
     // The phone leans toward the pointer.
     let onMove: ((e: PointerEvent) => void) | null = null
@@ -122,13 +164,7 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
     })
     els.codeBar.addEventListener('animationiteration', onLap)
 
-    // Time-rail items open their feature page.
-    const onRailClick = (e: MouseEvent) => {
-      const item = e.target instanceof Element ? e.target.closest('[data-cs="rail-item"]') : null
-      const index = item ? els.railItems.indexOf(item as HTMLElement) : -1
-      if (index >= 0) options.onRailSelect(index)
-    }
-    els.rail.addEventListener('click', onRailClick)
+    const stopRail = listenToRail(els, options.onRailSelect)
 
     // Scroll plays the page's window of the class. The timeline glides to where the scroll is, so
     // movement eases out instead of stepping with the wheel.
@@ -142,13 +178,7 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
     })
     // A refresh (resize, fonts, load) re-lays out: fresh positions, recorded values cleared, and
     // the timeline put back where the scroll is.
-    const rebuild = () => {
-      gsap.killTweensOf(tl)
-      Object.assign(layout, computeLayout(viewport(), wide))
-      tl.pause(0).invalidate()
-      tl.time(at(st.progress))
-      applyState(tl.time(), els, text)
-    }
+    const rebuild = () => relayout(tl, els, text, layout, wide, at(st.progress))
     ScrollTrigger.addEventListener('refreshInit', pullUnderNav)
     ScrollTrigger.addEventListener('refresh', rebuild)
     tl.time(at(st.progress))
@@ -165,7 +195,7 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
       ScrollTrigger.removeEventListener('refreshInit', pullUnderNav)
       ScrollTrigger.removeEventListener('refresh', rebuild)
       els.codeBar.removeEventListener('animationiteration', onLap)
-      els.rail.removeEventListener('click', onRailClick)
+      stopRail()
       if (onMove) window.removeEventListener('pointermove', onMove)
       writeCode(els, CODES[0])
       applyState(STILL_TIME, els, text)
@@ -173,6 +203,51 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
       root.style.removeProperty('--cs-pull')
     }
   })
+
+  // Reduced motion on a feature page: one still frame of the page's own window, laid out as in
+  // pinned mode (data-frozen shares pinned mode's stage rules in the stylesheets). Nothing follows
+  // the scroll: no ScrollTrigger, no pin, no tall track, no tilt, no code rotation, no glide.
+  if (options.frozen) {
+    mm.add({ wide: FROZEN_WIDE, narrow: FROZEN_NARROW }, (context) => {
+      const wide = Boolean(context.conditions?.wide)
+      const time = at(0.5)
+      let live = true
+
+      root.setAttribute('data-frozen', '')
+      const layout = computeLayout(viewport(), wide)
+      const tl = buildTimeline(els, text, layout)
+      tl.time(time)
+      applyState(tl.time(), els, text)
+      const stopRail = listenToRail(els, options.onRailSelect)
+
+      // A resize or a turn of the phone lays the frame out again once it settles (crossing 900 px
+      // is a change of media query: gsap reverts this context and runs it again).
+      let timer: ReturnType<typeof setTimeout> | undefined
+      const onResize = () => {
+        clearTimeout(timer)
+        timer = setTimeout(() => {
+          if (live) relayout(tl, els, text, layout, wide, time)
+        }, FROZEN_RESIZE_DELAY)
+      }
+      window.addEventListener('resize', onResize)
+      window.addEventListener('orientationchange', onResize)
+      // Late fonts change sizes the tweens measured (tap positions).
+      document.fonts?.ready.then(() => {
+        if (live) relayout(tl, els, text, layout, wide, time)
+      })
+
+      return () => {
+        live = false
+        clearTimeout(timer)
+        gsap.killTweensOf(tl)
+        window.removeEventListener('resize', onResize)
+        window.removeEventListener('orientationchange', onResize)
+        stopRail()
+        applyState(STILL_TIME, els, text)
+        root.removeAttribute('data-frozen')
+      }
+    })
+  }
 
   return () => mm.revert()
 }

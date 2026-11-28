@@ -1,5 +1,6 @@
-/* The scroll cue and the time rail (rail.tsx): pinned mode only. Part of the class scene: see
-   scene.css. */
+/* The scroll cue and the time rail (rail.tsx): the rail in pinned mode and in a frozen frame, the
+   cue (there is nothing to scroll in a frozen frame) in pinned mode only. Part of the class scene:
+   see scene.css. */
 
 .cs > .stage > .cue,
 .cs > .stage > .rail {
@@ -39,7 +40,7 @@
   }
 }
 
-.cs[data-pinned] > .stage > .rail {
+:is(.cs[data-pinned], .cs[data-frozen]) > .stage > .rail {
   display: block;
   position: absolute;
   z-index: 3;
@@ -90,7 +91,7 @@
   .cs[data-pinned] > .stage > .cue {
     display: none;
   }
-  .cs[data-pinned] > .stage > .rail {
+  :is(.cs[data-pinned], .cs[data-frozen]) > .stage > .rail {
     left: 16px;
     right: 16px;
     height: 40px;

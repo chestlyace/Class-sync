@@ -30,14 +30,21 @@ type ClassSceneProps = {
    * pinned mode it slides up under the sticky nav. `null`/`undefined` mean no hero (no pull).
    */
   hero?: ReactNode
+  /**
+   * Feature pages: with reduced motion, after mount, show one still frame of `window` (its middle),
+   * laid out as in pinned mode but in the page flow and following nothing (engine.ts). Without it,
+   * reduced motion keeps the server's still layout (the home page).
+   */
+  frozen?: boolean
 }
 
 /**
  * The class played by scrolling: a projector, a student's phone and the room. The server renders
- * the still layout (also what shows with JavaScript off or reduced motion); after mount, when motion
- * is allowed, the stage pins and scroll plays `window` of the master timeline (engine.ts).
+ * the still layout (also what shows with JavaScript off, or reduced motion without `frozen`); after
+ * mount, when motion is allowed, the stage pins and scroll plays `window` of the master timeline
+ * (engine.ts). With reduced motion and `frozen`, it shows the middle of `window` instead.
  */
-export function ClassScene({ window: timeWindow, hero }: ClassSceneProps) {
+export function ClassScene({ window: timeWindow, hero, frozen = false }: ClassSceneProps) {
   const t = useTranslations('site')
   const router = useRouter()
   const rootRef = useRef<HTMLElement>(null)
@@ -55,8 +62,9 @@ export function ClassScene({ window: timeWindow, hero }: ClassSceneProps) {
       text,
       underNav,
       onRailSelect: (index) => router.push(`/features/${FEATURE_SLUGS[index]}`),
+      frozen,
     })
-  }, [from, to, text, underNav, router])
+  }, [from, to, text, underNav, frozen, router])
 
   return (
     <section ref={rootRef} className="cs" style={{ '--units': trackUnits(timeWindow) } as CSSProperties}>
