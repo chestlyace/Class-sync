@@ -32,11 +32,13 @@ export const marking: Chapter = (tl, els, layout) => {
   const ay = (el: HTMLElement, fy: number) => () => offsetWithin(el, cardIn).y + el.offsetHeight * fy
 
   gsap.set(card, { xPercent: -50, transformOrigin: '50% 0%' })
-  gsap.set(cardIn, { clipPath: shut })
   gsap.set([els.suggestion, els.comment, els.cardActions], { autoAlpha: 0 })
 
   captionOut(tl, captions.mcqMarks, 19.9)
-  tl.to(phone, { scale: () => f1s() * 0.97, rotationY: 0, duration: 0.6 }, 19.95)
+  // The card's clip is measured on the timeline (just before the card shows), so a re-layout
+  // measures it again; the prototype set it once at build.
+  tl.set(cardIn, { clipPath: shut }, 20.9)
+    .to(phone, { scale: () => f1s() * 0.97, rotationY: 0, duration: 0.6 }, 19.95)
     .to(laptop, { scale: 0.97, duration: 0.6 }, 19.95)
     .to(els.railFill, { scaleX: 0.5, duration: 8.4, ease: 'none' }, 20.3)
     // her answer lifts off the phone and lands in front of the laptop

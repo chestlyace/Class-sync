@@ -1,8 +1,7 @@
-/* The phone's test runner and the other app behind it (test-app.tsx). Part of the class scene: see
-   scene.css. Neither shows in the still layout; staged, the runner covers the check-in screen. */
+/* The phone's test runner (test-app.tsx). Part of the class scene: see scene.css. Not shown in the
+   still layout; staged, it covers the check-in screen. */
 
-.cs > .stage > .scene .app-b,
-.cs > .stage > .scene .sw-card {
+.cs > .stage > .scene .app-b {
   display: none;
 }
 .cs[data-staged] > .stage > .scene .app-b {
@@ -15,9 +14,6 @@
   border-radius: 38px;
   overflow: hidden;
   transform-origin: 50% 55%;
-}
-.cs > .stage > .scene .glass.sys .status {
-  color: var(--site-other-app-on-bar);
 }
 
 .cs > .stage > .scene .tb-top {
@@ -269,42 +265,4 @@
 }
 .cs > .stage > .scene .app-b[data-view='done'] .tv-done .ok-badge {
   transform: none;
-}
-
-/* the other app: her class group chat */
-.cs[data-staged] > .stage > .scene .sw-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  position: absolute;
-  inset: 0;
-  border-radius: 26px;
-  overflow: hidden;
-  background: var(--site-other-app-bg);
-}
-.cs > .stage > .scene .sw-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 52px 14px 12px;
-  background: var(--site-other-app-bar);
-  color: var(--site-other-app-on-bar);
-  font-size: 14px;
-  font-weight: 600;
-}
-.cs > .stage > .scene .sw-b {
-  max-width: 78%;
-  margin: 0 12px;
-  padding: 8px 11px;
-  border-radius: 12px;
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-.cs > .stage > .scene .sw-b.in {
-  align-self: flex-start;
-  background: var(--site-screen);
-}
-.cs > .stage > .scene .sw-b.out {
-  align-self: flex-end;
-  background: var(--site-other-app-out);
 }

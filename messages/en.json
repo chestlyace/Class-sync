@@ -4629,7 +4629,7 @@
             "change": "or change it"
           },
           "release": {
-            "title": "Normalisation quiz · Results",
+            "results": "Results",
             "marked": "38 of 38 marked",
             "average": "Class average",
             "averageValue": "14.2 / 20",

@@ -7,9 +7,11 @@
   height: 100%;
   padding: 1.4em 1.8em;
 }
-/* Later screens slide in over it (data-screen, applyState). */
+/* Later screens slide in by data-screen (applyState); the live view stays on top of them, as it
+   is the prototype's last layer, so it fades out over the incoming screen. */
 .cs > .stage > .scene .lscreen .lv {
   position: absolute;
+  z-index: 1;
   inset: 0;
   height: auto;
   transition:

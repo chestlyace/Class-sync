@@ -18,7 +18,8 @@ import { Phone } from './stage/phone'
 import { Projector } from './stage/projector'
 import { Rail, ScrollCue } from './stage/rail'
 import { Seats } from './stage/seats'
-import { OtherApp, TestApp } from './stage/test-app'
+import { OtherApp } from './stage/other-app'
+import { TestApp } from './stage/test-app'
 import { Wire } from './stage/wire'
 import { LAPTOP_IN } from './timeline/test'
 import { buildSceneText } from './timeline/text'
@@ -32,6 +33,7 @@ import './stage/laptop-live.css'
 import './stage/laptop-marking.css'
 import './stage/wire.css'
 import './stage/test-app.css'
+import './stage/other-app.css'
 import './stage/answer-views.css'
 import './stage/card.css'
 import './stage/answer-card.css'
@@ -94,8 +96,8 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
         )}
         <div className="scene" role="img" aria-label={t('scene.shared.stageLabel')}>
           <Projector />
-          {/* Only a window that reaches the test loads the laptop's photo. */}
-          <Laptop photo={to > LAPTOP_IN}>
+          {/* Only a window that reaches the test loads the laptop's photo; eagerly when it is on stage from the start. */}
+          <Laptop photo={to <= LAPTOP_IN ? null : from >= LAPTOP_IN ? 'eager' : 'lazy'}>
             <LaptopLive />
             <LaptopMarking />
           </Laptop>

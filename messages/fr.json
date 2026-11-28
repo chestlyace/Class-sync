@@ -4629,7 +4629,7 @@
             "change": "ou la modifier"
           },
           "release": {
-            "title": "Quiz normalisation · Résultats",
+            "results": "Résultats",
             "marked": "38 sur 38 corrigées",
             "average": "Moyenne de la classe",
             "averageValue": "14,2 / 20",

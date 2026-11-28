@@ -4,7 +4,10 @@ import fr from '../../../../../messages/fr.json'
 import { buildSceneText, type Translate } from './text'
 
 /** A stand-in for next-intl: looks the key up under site.scene and fills {placeholders}. */
-function translator(messages: typeof en): Translate {
+/** Either message file: only the shape this helper walks. */
+type Messages = { site: { scene: object } }
+
+function translator(messages: Messages): Translate {
   return (key, values = {}) => {
     const found = key.split('.').reduce<unknown>(
       (node, part) => (node as Record<string, unknown> | undefined)?.[part],
@@ -44,11 +47,11 @@ describe('buildSceneText', () => {
   })
 
   it('finds them in French too', () => {
-    const { test } = buildSceneText(translator(fr as unknown as typeof en))
+    const { test } = buildSceneText(translator(fr))
     expect(test.questions[0].number).toBe('Question 4 sur 10')
     expect(test.next).toBe('Suivante')
     expect(test.status.working).toBe('Compose')
-    const { marking } = buildSceneText(translator(fr as unknown as typeof en))
+    const { marking } = buildSceneText(translator(fr))
     expect(marking.student).toBe('Étudiant 12')
     expect(marking.comment).toBe('Donnez un exemple la prochaine fois que vous expliquez la 2FN.')
   })

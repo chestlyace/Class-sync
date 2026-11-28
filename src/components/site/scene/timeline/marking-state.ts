@@ -12,8 +12,11 @@ const RELEASED = 27.2
 const LIFTED: Range = [21.0, 21.9]
 /** The laptop works out the suggested mark (shimmer). */
 const THINKING: Range = [20.4, 23.1]
-/** The answer card, and its cursor, are on the stage. */
-const CARD: Range = [20.96, 26.25]
+/**
+ * The answer card, and its cursor, are on the stage. The prototype opened the card's gate at 20.96,
+ * a moment before the card is placed (21.0), which showed it unplaced at the stage's top left.
+ */
+const CARD: Range = [21.0, 26.25]
 const CARD_CURSOR: Range = [23.68, 25.62]
 /** The card says "Your answer" until it turns over on its way (flip at 21.36 to 21.63). */
 const CARD_NAMED = 21.45

@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { EN, expectNoHorizontalScroll, signUp } from './helpers'
 
 /**
@@ -234,9 +234,58 @@ const FEATURE_PAGES: Record<string, { name: string; title: string; next: string 
 
 /**
  * English scene text (site.scene and site.home.grid in en.json) that a French page must never show,
- * as whole words: "Checked in", "check-in" or "Question 4 of 100" do not count.
+ * as whole words in any case (a label may be drawn in capitals): "Checked in", "check-in" or
+ * "Question 4 of 100" do not count.
  */
-const ENGLISH_SCENE_TEXT = [/\bCheck in\b/, /\bQuestion 4 of 10\b/, /\bStart test\b/]
+const ENGLISH_SCENE_TEXT = [/\bCheck in\b/i, /\bQuestion 4 of 10\b/i, /\bStart test\b/i]
+
+/**
+ * Everything the page's nav, main content and footer hold, hidden or not (textContent): all of it
+ * must be in the page's language, whatever the scene happens to show at the moment.
+ */
+async function pageText(page: Page): Promise<string> {
+  return page.evaluate(() =>
+    Array.from(document.querySelectorAll('[data-site] > header, main, footer'))
+      .map((el) => el.textContent ?? '')
+      .join(' '),
+  )
+}
+
+/** Scrolls so a pinned scene is `progress` (0 to 1) through its track, as ScrollTrigger counts it. */
+async function scrollSceneTo(page: Page, progress: number) {
+  await page.evaluate((p) => {
+    const track = document.querySelector<HTMLElement>('section.cs')!
+    const top = track.getBoundingClientRect().top + window.scrollY
+    window.scrollTo(0, top + p * (track.offsetHeight - window.innerHeight))
+  }, progress)
+}
+
+/** Question 4 on her phone (site.scene.test.phone.question.q4.text in en.json). */
+const QUESTION_4 = 'Which normal form removes partial dependencies on a composite key?'
+
+/**
+ * The test runner is on her phone's screen, not pushed off it: the question is in the viewport and
+ * the runner's box lies inside the glass (a left-over transform from an earlier run of the scene
+ * once kept it a full screen below).
+ */
+async function expectTestOnPhone(scene: Locator) {
+  const question = scene.locator('[data-cs="question-text"]')
+  await expect(question).toHaveText(QUESTION_4)
+  await expect(question).toBeInViewport()
+  await expect
+    .poll(async () => {
+      const app = await scene.locator('[data-cs="test-app"]').boundingBox()
+      const glass = await scene.locator('[data-cs="glass"]').boundingBox()
+      if (!app || !glass) return false
+      return (
+        app.x >= glass.x - 1 &&
+        app.y >= glass.y - 1 &&
+        app.x + app.width <= glass.x + glass.width + 1 &&
+        app.y + app.height <= glass.y + glass.height + 1
+      )
+    })
+    .toBe(true)
+}
 
 test.describe('feature pages', () => {
   test.describe('desktop', () => {
@@ -290,10 +339,46 @@ test.describe('feature pages', () => {
       await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
       // Let the scene start, so whatever it writes on the stage is in the text too.
       await page.waitForLoadState('networkidle')
-      const text = await page.locator('body').innerText()
+      const text = await pageText(page)
       for (const english of ENGLISH_SCENE_TEXT) expect(text).not.toMatch(english)
     })
   }
+
+  test.describe('test scene', () => {
+    test.use({ viewport: DESKTOP })
+
+    // 30% of the tests window (11.3 to 19.6) is 13.79: question 4 is on her phone.
+    test('/features/tests shows the test on her phone partway through', async ({ page }) => {
+      await page.goto('/features/tests')
+      const scene = page.locator('section.cs')
+      await expect(scene).toHaveAttribute('data-pinned')
+      await scrollSceneTo(page, 0.3)
+      await expectTestOnPhone(scene)
+    })
+
+    test('/features/tests still shows the test on her phone after the layout changes and back', async ({ page }) => {
+      await page.goto('/features/tests')
+      const scene = page.locator('section.cs')
+      await expect(scene).toHaveAttribute('data-pinned')
+      await scrollSceneTo(page, 0.3)
+      await expectTestOnPhone(scene)
+      // Under 900 px the scene tears down and runs again with the narrow layout, then again wide.
+      await page.setViewportSize({ width: 800, height: 800 })
+      // The narrow layout is on when the laptop is drawn 130vw wide (wide, it is at most 58vw).
+      await expect
+        .poll(() => scene.locator('[data-cs="laptop"]').evaluate((el) => (el as HTMLElement).offsetWidth))
+        .toBeGreaterThan(800)
+      await scrollSceneTo(page, 0.3)
+      await expectTestOnPhone(scene)
+      await page.setViewportSize(DESKTOP)
+      await expect
+        .poll(() => scene.locator('[data-cs="laptop"]').evaluate((el) => (el as HTMLElement).offsetWidth))
+        .toBeLessThan(800)
+      await expect(scene).toHaveAttribute('data-pinned')
+      await scrollSceneTo(page, 0.3)
+      await expectTestOnPhone(scene)
+    })
+  })
 
   test.describe('reduced motion', () => {
     test.use({ viewport: DESKTOP, reducedMotion: 'reduce' })
@@ -352,6 +437,9 @@ test.describe('feature pages', () => {
       await expect(picked).toHaveClass(/\bsel\b/)
       await expect(scene.locator('[data-cs="sync"]')).toHaveClass(/\bshow\b/)
       await expect(scene.locator('[data-cs="sync-text"]')).toHaveText('Saved')
+      // The frame sits below the page header: bring it up, then the question is on screen.
+      await scene.evaluate((el) => el.scrollIntoView())
+      await expectTestOnPhone(scene)
     })
 
     test('/features/marking shows her answer card with the suggested mark and your comment', async ({ page }) => {
@@ -361,7 +449,7 @@ test.describe('feature pages', () => {
       await expect(scene).toHaveAttribute('data-staged')
       await expect(scene).not.toHaveAttribute('data-pinned')
       // The marking poster (24.92, FEATURES.marking.poster): the answer card is in front of the
-      // laptop (its gate is live 20.96 to 26.25), the suggested 2 / 3 is stamped on (23.1 to
+      // laptop (its gate is live 21.0 to 26.25), the suggested 2 / 3 is stamped on (23.1 to
       // 23.38) and the comment is fully typed (24.0 to 24.9); the card is hidden in the still
       // layout, so this is the frozen frame.
       await expect(scene.locator('[data-cs="answer-gate"]')).toHaveClass(/\blive\b/)

@@ -2,6 +2,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { timeAt } from '@/lib/site/window'
 import { computeLayout, type Layout, type Viewport } from './layout'
+import { rememberServerState } from './server-state'
 import { CODES } from './stage/data'
 import { CHAPTERS } from './timeline/chapters'
 import { setText } from './timeline/helpers'
@@ -122,6 +123,8 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
     const safe = <F extends (...args: never[]) => void>(fn: F): F =>
       contextSafe ? (contextSafe(fn) as unknown as F) : fn
     let live = true
+    // Before anything is written: what the cleanup puts back (server-state.ts).
+    const restoreServerState = rememberServerState(els)
 
     // Pinned mode on (the prototype's `.js` class), before anything is measured. `data-staged`
     // carries the stage layout pinned mode shares with the frozen frame.
@@ -223,6 +226,7 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
       root.removeAttribute('data-pinned')
       root.removeAttribute('data-staged')
       root.style.removeProperty('--cs-pull')
+      context.ignore(restoreServerState)
     }
   })
 
@@ -236,6 +240,7 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
       const wide = Boolean(context.conditions?.wide)
       const time = frozenAt
       let live = true
+      const restoreServerState = rememberServerState(els)
 
       root.setAttribute('data-frozen', '')
       root.setAttribute('data-staged', '')
@@ -290,6 +295,7 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
         applyState(STILL_TIME, els, text)
         root.removeAttribute('data-frozen')
         root.removeAttribute('data-staged')
+        context.ignore(restoreServerState)
       }
     })
   }

@@ -135,6 +135,14 @@
 .cs[data-staged] > .stage > .caps .cap strong {
   font-size: clamp(34px, 4.6vw, 68px);
 }
+/* A frozen frame (reduced motion) is one still moment: nothing on the stage transitions or loops
+   into it, whatever the state classes it was given. */
+.cs[data-frozen] > .stage *,
+.cs[data-frozen] > .stage *::before,
+.cs[data-frozen] > .stage *::after {
+  transition: none !important;
+  animation: none !important;
+}
 .cs[data-staged] > .stage > .caps .capclock {
   display: block;
   position: absolute;
@@ -166,6 +174,25 @@
     left: 16px;
     right: 16px;
     bottom: calc(40px + 2vh);
+  }
+  /* On a phone the captions run over the devices: a page-coloured backing keeps the clock and the
+     caption readable in both themes. Solid from the bottom of the stage up past the clock and two
+     lines of caption, then fading out above; over the devices, under the rail. */
+  .cs[data-staged] > .stage > .caps::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: -16px;
+    right: -16px;
+    bottom: calc(-40px - 2vh);
+    height: calc(40px + 2vh + 150px);
+    background: linear-gradient(
+      to top,
+      var(--background) 0,
+      var(--background) calc(40px + 2vh + 100px),
+      transparent 100%
+    );
+    pointer-events: none;
   }
   .cs[data-staged] > .stage > .caps .cap strong {
     font-size: 28px;

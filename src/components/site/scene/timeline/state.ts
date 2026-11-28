@@ -59,10 +59,15 @@ export const applyState: ApplyState = (t, els, text) => {
   setAttr(els.testApp, 'data-view', stepAt(t, PHONE_VIEWS))
   setAttr(els.laptopScreen, 'data-screen', stepAt(t, LAPTOP_SCREENS))
 
-  // The notice keeps its last text while it slides away.
+  // The notice keeps its last text while it slides away; before the first one it holds the
+  // markup's text (the offline notice), so the still time writes the server state back.
   const notice = NOTICES.find(([range]) => inRanges(t, [range]))?.[1]
   setAttr(els.net, 'data-n', notice ?? '')
-  const noticeText = notice ? (testNoticeText(notice, text) ?? markingNoticeText(notice, text)) : null
+  const noticeText = notice
+    ? (testNoticeText(notice, text) ?? markingNoticeText(notice, text))
+    : t < NOTICES[0][0][0]
+      ? text.test.net.offline
+      : null
   if (noticeText !== null) setText(els.net, noticeText)
 
   els.railItems.forEach((li, i) => {

@@ -10,9 +10,11 @@ import { LAPTOP_PHOTO_HEIGHT, LAPTOP_PHOTO_WIDTH, LAPTOP_SCREEN } from './laptop
  * screen's views are `children`; the lecturer's cursor, the dark screen before it wakes and the
  * glass sheen sit above them. Not shown in the still layout.
  *
- * `photo` loads the photo only on pages whose window reaches the laptop (the home page never does).
+ * `photo` says how to load the photo: `null` on pages whose window never reaches the laptop (the
+ * home page: not loaded at all), `eager` when the laptop is on stage from the window's start,
+ * `lazy` when it comes in later.
  */
-export function Laptop({ photo, children }: { photo: boolean; children: ReactNode }) {
+export function Laptop({ photo, children }: { photo: 'eager' | 'lazy' | null; children: ReactNode }) {
   const mockRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
 
@@ -40,6 +42,7 @@ export function Laptop({ photo, children }: { photo: boolean; children: ReactNod
               width={LAPTOP_PHOTO_WIDTH}
               height={LAPTOP_PHOTO_HEIGHT}
               alt=""
+              loading={photo}
               draggable={false}
             />
           )}

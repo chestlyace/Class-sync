@@ -67,7 +67,8 @@ export function LaptopMarking() {
       <div className="lx rv">
         <div className="mv-top">
           <span>
-            <b>{t('release.title')}</b>
+            <b className="mv-of">{t('mark.title')}</b>
+            {t('release.results')}
           </span>
           <span className="mv-prog">{t('release.marked')}</span>
         </div>
