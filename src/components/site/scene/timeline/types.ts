@@ -103,6 +103,23 @@ export type StageEls = {
   // The CA (09:10), and later chapters: grouped by chapter.
   ca: CaEls
   revision: RevisionEls
+  assistant: AssistantEls
+}
+
+/** The assistant chapter: the chat with the lecturer's own assistant, and the draft it leaves. */
+export type AssistantEls = {
+  chatGate: HTMLElement
+  chat: HTMLElement
+  chatIn: HTMLElement
+  prompt: HTMLElement
+  /** The three things the assistant does, shown one after another. */
+  tools: HTMLElement[]
+  reply: HTMLElement
+  replyText: HTMLElement
+  draft: HTMLElement
+  /** On the laptop's tests screen: the catch-up test it drafted. */
+  catchUpButton: HTMLElement
+  catchUpNote: HTMLElement
 }
 
 /** The revision chapter: the test turned into practice, practice on her phone, her notes. */

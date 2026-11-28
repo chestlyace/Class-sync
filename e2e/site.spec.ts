@@ -340,6 +340,12 @@ test.describe('feature pages', () => {
       /\bStart practising\b/i,
       /\bpartial dependency\b/i,
     ],
+    '/features/assistant': [
+      /\bStart catch-up\b/i,
+      /\bClasync connected\b/i,
+      /\bwaiting for you in Clasync\b/i,
+      /\bIt drafts\. You decide\b/i,
+    ],
   }
   for (const [path, english] of Object.entries(ENGLISH_CHAPTER_TEXT)) {
     test(`French ${path} shows none of its chapter's English text`, async ({ page, context, baseURL }) => {
@@ -470,6 +476,28 @@ test.describe('feature pages', () => {
       await scene.evaluate((el) => el.scrollIntoView())
       await expect(typed).toBeInViewport()
       await expect(hit).toBeInViewport()
+    })
+
+    test('/features/assistant shows the draft your assistant saved on its chat card', async ({ page }) => {
+      await page.goto('/features/assistant')
+      const scene = page.locator('section.cs')
+      await expect(scene).toHaveAttribute('data-frozen')
+      await expect(scene).toHaveAttribute('data-staged')
+      await expect(scene).not.toHaveAttribute('data-pinned')
+      // The assistant poster (52.25, FEATURES.assistant.poster): the chat is in front of the laptop
+      // (its gate is live 46.8 to 52.95), the reply is typed (50.0 to 51.1) and the draft is shown
+      // (51.5); the chat is hidden in the still layout, so this is the frozen frame.
+      await expect(scene.locator('[data-cs="chat-gate"]')).toHaveClass(/\blive\b/)
+      const draft = scene.locator('[data-cs="chat-draft"]')
+      await expect(draft).toHaveClass(/\bon\b/)
+      await expect(draft).toContainText('Catch-up: Normalisation quiz')
+      await expect(draft).toContainText('waiting for you in Clasync')
+      await expect(scene.locator('[data-cs="chat-reply-text"]')).toHaveText(
+        'Mbarga Joel is at 6 of 30. He missed CA 1 and four check-ins. A catch-up test for him is saved as a draft. Nothing has gone to students.',
+      )
+      // The frame sits below the page header: bring it up, then the draft is on screen.
+      await scene.evaluate((el) => el.scrollIntoView())
+      await expect(draft).toBeInViewport()
     })
 
     test('/features/attendance shows the phone checked in and the count at 38, nothing pinned', async ({ page }) => {

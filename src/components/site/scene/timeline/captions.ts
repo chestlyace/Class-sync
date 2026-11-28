@@ -25,6 +25,10 @@ export const CAPTIONS = [
   { id: 'neverCounts', key: 'revision.captions.neverCounts', still: false },
   { id: 'notesByTopic', key: 'revision.captions.notesByTopic', still: false },
   { id: 'nextClass', key: 'revision.captions.nextClass', still: false },
+  { id: 'ask', key: 'assistant.captions.ask', still: false },
+  { id: 'reads', key: 'assistant.captions.reads', still: false },
+  { id: 'drafts', key: 'assistant.captions.drafts', still: false },
+  { id: 'nothingSent', key: 'assistant.captions.nothingSent', still: false },
 ] as const
 
 export type CaptionId = (typeof CAPTIONS)[number]['id']

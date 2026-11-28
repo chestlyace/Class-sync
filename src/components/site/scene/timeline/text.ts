@@ -72,6 +72,16 @@ export type SceneText = Readonly<{
     /** What the student types into the search on her notes (the words it finds in them). */
     search: string
   }>
+  assistant: Readonly<{
+    /** What the lecturer asks, and the assistant's reply, typed into the chat. */
+    prompt: string
+    reply: string
+    /** The draft on the laptop: "Start catch-up", then "Started", and its note before and after. */
+    start: string
+    started: string
+    draftNote: string
+    startedNote: string
+  }>
 }>
 
 /** The options of a question on her phone (keys under each question in the message files). */
@@ -150,6 +160,14 @@ export function buildSceneText(tr: Translate): SceneText {
       turn: tr('revision.laptop.turn'),
       turned: tr('revision.laptop.done'),
       search: tr('revision.notes.excerptHit'),
+    },
+    assistant: {
+      prompt: tr('assistant.chat.prompt'),
+      reply: tr('assistant.chat.reply'),
+      start: tr('assistant.laptop.catchUp.start'),
+      started: tr('assistant.laptop.catchUp.started'),
+      draftNote: tr('assistant.laptop.catchUp.draftNote'),
+      startedNote: tr('assistant.laptop.catchUp.startedNote'),
     },
   }
 }

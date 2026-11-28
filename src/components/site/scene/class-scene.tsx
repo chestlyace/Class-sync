@@ -10,12 +10,14 @@ import { AnswerCard } from './stage/answer-card'
 import { AnswerViews } from './stage/answer-views'
 import { CaCard } from './stage/ca-card'
 import { CaView } from './stage/ca-view'
+import { ChatCard } from './stage/chat-card'
 import { Captions } from './stage/captions'
 import { CheckInApp } from './stage/check-in-app'
 import { collectStageEls } from './stage/els'
 import { ExcelFile } from './stage/excel-file'
 import { Laptop } from './stage/laptop'
 import { LaptopCa } from './stage/laptop-ca'
+import { LaptopDrafts } from './stage/laptop-drafts'
 import { LaptopLive } from './stage/laptop-live'
 import { LaptopMarking } from './stage/laptop-marking'
 import { LaptopPractice } from './stage/laptop-practice'
@@ -43,6 +45,7 @@ import './stage/laptop-live.css'
 import './stage/laptop-marking.css'
 import './stage/laptop-ca.css'
 import './stage/laptop-practice.css'
+import './stage/laptop-drafts.css'
 import './stage/wire.css'
 import './stage/test-app.css'
 import './stage/other-app.css'
@@ -56,6 +59,7 @@ import './stage/mark-chip.css'
 import './stage/excel-file.css'
 import './stage/question-flies.css'
 import './stage/notes-card.css'
+import './stage/chat-card.css'
 import './stage/seats.css'
 import './stage/rail.css'
 
@@ -121,6 +125,7 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
             <LaptopMarking />
             <LaptopCa />
             <LaptopPractice />
+            <LaptopDrafts />
           </Laptop>
           <Wire />
           <Phone>
@@ -140,6 +145,7 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
         <ExcelFile />
         <QuestionFlies />
         <NotesCard />
+        <ChatCard />
         <Captions />
         <Seats />
         <ScrollCue label={t('home.hero.scrollCue')} />

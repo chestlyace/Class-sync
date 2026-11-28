@@ -4797,7 +4797,8 @@
           "draftNote": "vous attend dans Clasync"
         },
         "laptop": {
-          "title": "Bases de données · HND 2 · Tests",
+          "title": "Bases de données",
+          "status": "HND 2 · Tests",
           "count": "2 tests",
           "first": {
             "title": "Quiz normalisation",

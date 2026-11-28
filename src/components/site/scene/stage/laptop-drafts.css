@@ -1,0 +1,36 @@
+/* The laptop's tests screen with the assistant's draft (laptop-drafts.tsx), one of the .lx
+   screens of laptop-marking.css. Part of the class scene: see scene.css. */
+
+.cs > .stage > .scene .lscreen[data-screen='draft'] .dv {
+  opacity: 1;
+  transform: none;
+}
+.cs > .stage > .scene .lscreen[data-screen='draft'] .mv {
+  transform: translateX(-3em);
+}
+.cs > .stage > .scene .dv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.9em 0.8em;
+  border-top: 1px solid var(--site-screen-line);
+}
+.cs > .stage > .scene .dv-row b {
+  display: block;
+  font-size: 1.08em;
+}
+.cs > .stage > .scene .dv-row small {
+  display: block;
+  font-size: 0.85em;
+  color: var(--site-screen-muted);
+}
+/* The new draft, marked out. */
+.cs > .stage > .scene .dv-row.new {
+  background: color-mix(in srgb, var(--site-accent) 7%, transparent);
+  border-radius: 0.8em;
+  border-top-color: transparent;
+}
+.cs > .stage > .scene .dv-foot {
+  padding: 0 0.8em;
+}

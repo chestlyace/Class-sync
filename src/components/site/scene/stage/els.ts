@@ -128,5 +128,17 @@ export function collectStageEls(root: HTMLElement): StageEls {
       searchTyped: one(root, 'search-typed'),
       searchHit: one(root, 'search-hit'),
     },
+    assistant: {
+      chatGate: one(root, 'chat-gate'),
+      chat: one(root, 'chat'),
+      chatIn: one(root, 'chat-in'),
+      prompt: one(root, 'chat-prompt'),
+      tools: all(root, 'chat-tool'),
+      reply: one(root, 'chat-reply'),
+      replyText: one(root, 'chat-reply-text'),
+      draft: one(root, 'chat-draft'),
+      catchUpButton: one(root, 'catch-up-button'),
+      catchUpNote: one(root, 'catch-up-note'),
+    },
   }
 }

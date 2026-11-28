@@ -72,6 +72,16 @@ describe('buildSceneText', () => {
     expect(revision.search).toBe('partial dependency')
   })
 
+  it('finds every string the assistant chapter writes, in English', () => {
+    const { assistant } = buildSceneText(translator(en))
+    expect(assistant.prompt).toBe('Who is slipping in Database Systems? Draft a catch-up test for them.')
+    expect(assistant.reply.startsWith('Mbarga Joel is at 6 of 30.')).toBe(true)
+    expect(assistant.start).toBe('Start catch-up')
+    expect(assistant.started).toBe('Started')
+    expect(assistant.draftNote).toBe('Draft from your assistant · 10 questions · only Mbarga Joel')
+    expect(assistant.startedNote).toBe('Started by you · 10 questions · only Mbarga Joel sees it')
+  })
+
   it('finds them in French too', () => {
     const { test } = buildSceneText(translator(fr))
     expect(test.questions[0].number).toBe('Question 4 sur 10')
@@ -85,5 +95,8 @@ describe('buildSceneText', () => {
     expect(ca.export).toBe('Exporter vers Excel')
     const { revision } = buildSceneText(translator(fr))
     expect(revision.search).toBe('dépendance partielle')
+    const { assistant } = buildSceneText(translator(fr))
+    expect(assistant.prompt).toBe('Qui décroche en Bases de données ? Rédigez un test de rattrapage pour eux.')
+    expect(assistant.started).toBe('Lancé')
   })
 })
