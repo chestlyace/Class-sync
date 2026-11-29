@@ -5,7 +5,7 @@ import { AppError } from '@/server/core/errors'
 import type { Ctx } from '@/server/core/context'
 import { requireRole } from '@/server/core/guards'
 import type { Db } from '@/server/db'
-import { class_, classLecturer, classStudent, course, school, user } from '@/server/db/schema'
+import { class_, classDelegate, classLecturer, classStudent, course, school, user } from '@/server/db/schema'
 import { appLinkBuilder, queueNotifications, type Notification } from '@/server/email/notify'
 import { ClassJoinedEmail } from '@/server/email/templates/class-joined'
 import { ColleagueJoinedClassEmail, LecturerJoinedClassEmail } from '@/server/email/templates/lecturer-joined-class'
@@ -486,14 +486,21 @@ export async function regenerateJoinCode(
   throw new Error('Could not generate a unique join code')
 }
 
+/**
+ * Removes a student from the class. It also ends their role as class delegate: a student who
+ * rejoins with the class code comes back as a plain student, never as a delegate.
+ */
 export async function removeStudentFromClass(ctx: Ctx, classId: string, studentId: string): Promise<void> {
   await requireClassLecturer(ctx, classId)
-  const updated = await ctx.db
-    .update(classStudent)
-    .set({ status: 'removed' })
-    .where(and(eq(classStudent.classId, classId), eq(classStudent.userId, studentId)))
-    .returning({ userId: classStudent.userId })
-  if (updated.length === 0) throw new AppError('NOT_FOUND', 'Student not found in this class')
+  await ctx.db.transaction(async (tx) => {
+    const updated = await tx
+      .update(classStudent)
+      .set({ status: 'removed' })
+      .where(and(eq(classStudent.classId, classId), eq(classStudent.userId, studentId)))
+      .returning({ userId: classStudent.userId })
+    if (updated.length === 0) throw new AppError('NOT_FOUND', 'Student not found in this class')
+    await tx.delete(classDelegate).where(and(eq(classDelegate.classId, classId), eq(classDelegate.studentId, studentId)))
+  })
 }
 
 export async function listMyClasses(ctx: Ctx): Promise<ClassSummary[]> {
