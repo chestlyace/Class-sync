@@ -1,0 +1,123 @@
+/* The cards that travel over the stage (the answer card here; the CA card, the slip, the notes and
+   the chat later): a gate shown only during its own moment, the card, its sheet and the card's own
+   cursor. Part of the class scene: see scene.css. Not shown in the still layout.
+
+   The gate is visible only while applyState marks it live, so a card never lingers after scrolling
+   back; the timeline moves the card itself (xPercent -50, top origin, layout.ts cardAtLaptop). */
+
+.cs > .stage > .ac-gate {
+  display: none;
+}
+.cs[data-staged] > .stage > .ac-gate {
+  display: block;
+  visibility: hidden;
+}
+.cs[data-staged] > .stage > .ac-gate.live {
+  visibility: visible;
+}
+.cs[data-staged] > .stage > .ac-gate > .acard {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 440px;
+  filter: drop-shadow(0 28px 36px color-mix(in srgb, var(--site-screen-ink) 20%, transparent))
+    drop-shadow(0 4px 10px color-mix(in srgb, var(--site-screen-ink) 12%, transparent));
+  will-change: transform;
+}
+.cs > .stage > .ac-gate .ac-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: var(--site-screen);
+  color: var(--site-screen-ink);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.cs > .stage > .ac-gate .ac-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cs > .stage > .ac-gate .ac-head .mono-l {
+  font-size: 11px;
+}
+.cs > .stage > .ac-gate .ac-q {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+/* A text box on a card; .focus while the lecturer types (with a blinking caret). */
+.cs > .stage > .ac-gate .ac-box {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--site-screen-line);
+  border-radius: 12px;
+  font-size: 14px;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+.cs > .stage > .ac-gate .ac-box.focus {
+  border-color: var(--site-accent);
+  box-shadow: 0 0 0 3px var(--site-accent-ring);
+}
+.cs > .stage > .ac-gate .ac-box i {
+  display: none;
+  width: 2px;
+  height: 18px;
+  margin-left: 1px;
+  background: var(--site-accent);
+  animation: cs-blink 1s steps(2, jump-none) infinite;
+}
+.cs > .stage > .ac-gate .ac-box.focus i {
+  display: block;
+}
+.cs > .stage > .ac-gate .ac-act {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cs > .stage > .ac-gate .ac-act .mv-confirm {
+  height: 40px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+.cs > .stage > .ac-gate .ac-act .mv-or {
+  font-size: 12.5px;
+}
+.cs > .stage > .ac-gate .ac-act .mv-picks i {
+  width: 30px;
+  height: 30px;
+  font-size: 12px;
+}
+/* A card's cursor: only shown while applyState marks it live. */
+.cs > .stage > .ac-gate .acur {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  display: none;
+  width: 24px;
+  height: 24px;
+  fill: var(--site-screen-ink);
+  stroke: var(--site-screen);
+  stroke-linejoin: round;
+  visibility: hidden;
+  pointer-events: none;
+}
+.cs > .stage > .ac-gate .acur.live {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs > .stage > .ac-gate .ac-box i {
+    animation: none;
+  }
+}

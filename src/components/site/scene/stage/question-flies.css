@@ -1,0 +1,18 @@
+/* The questions flying to her phone (question-flies.tsx), in their gate (card.css). Part of the
+   class scene: see scene.css. Not shown in the still layout; the timeline places each by its
+   centre. */
+
+.cs[data-staged] > .stage > .ac-gate > .qf {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--site-screen);
+  color: var(--site-screen-ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--site-screen-ink) 22%, transparent);
+}

@@ -1,0 +1,63 @@
+/* Her notes card (notes-card.tsx), on the card frame in card.css. Part of the class scene: see
+   scene.css. */
+
+.cs > .stage > .ac-gate .n-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cs > .stage > .ac-gate .n-title {
+  font-size: 22px;
+}
+.cs > .stage > .ac-gate .n-ex {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+/* The words the search finds, highlighted once found (.hit). */
+.cs > .stage > .ac-gate .n-ex mark {
+  padding: 0 2px;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  transition: background-color 300ms ease;
+}
+.cs > .stage > .ac-gate .n-ex mark.hit {
+  background: var(--site-highlight);
+}
+.cs > .stage > .ac-gate .n-files {
+  display: grid;
+  gap: 8px;
+}
+.cs > .stage > .ac-gate .n-files div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--site-screen-line);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+/* A file's type badge. */
+.cs > .stage > .ac-gate .ft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 42px;
+  height: 26px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--site-file-ink);
+}
+.cs > .stage > .ac-gate .ft.pdf {
+  background: var(--site-file-pdf);
+}
+.cs > .stage > .ac-gate .ft.ppt {
+  background: var(--site-file-ppt);
+}
+.cs > .stage > .ac-gate .ft.lnk {
+  background: var(--site-accent);
+}

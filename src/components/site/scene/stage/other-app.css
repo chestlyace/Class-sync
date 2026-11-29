@@ -1,0 +1,46 @@
+/* The other app she glances at during the test (other-app.tsx): her class group chat, behind the
+   test runner. Part of the class scene: see scene.css. Not shown in the still layout. */
+
+.cs > .stage > .scene .sw-card {
+  display: none;
+}
+/* While it is open, the status bar sits on its dark bar. */
+.cs > .stage > .scene .glass.sys .status {
+  color: var(--site-other-app-on-bar);
+}
+.cs[data-staged] > .stage > .scene .sw-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--site-other-app-bg);
+}
+.cs > .stage > .scene .sw-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 52px 14px 12px;
+  background: var(--site-other-app-bar);
+  color: var(--site-other-app-on-bar);
+  font-size: 14px;
+  font-weight: 600;
+}
+.cs > .stage > .scene .sw-b {
+  max-width: 78%;
+  margin: 0 12px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.cs > .stage > .scene .sw-b.in {
+  align-self: flex-start;
+  background: var(--site-screen);
+}
+.cs > .stage > .scene .sw-b.out {
+  align-self: flex-end;
+  background: var(--site-other-app-out);
+}

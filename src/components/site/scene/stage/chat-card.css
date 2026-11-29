@@ -1,0 +1,89 @@
+/* The assistant's chat card (chat-card.tsx), on the card frame in card.css. Part of the class
+   scene: see scene.css. */
+
+/* The lecturer's question, typed in, with a caret. */
+.cs > .stage > .ac-gate .ch-me {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  max-width: 90%;
+  min-height: 66px;
+  padding: 12px 16px;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font-size: 15px;
+}
+.cs > .stage > .ac-gate .ch-me i {
+  flex: 0 0 2px;
+  height: 18px;
+  margin-left: 2px;
+  background: var(--site-on-accent);
+  animation: cs-blink 1s steps(2, jump-none) infinite;
+}
+/* What the assistant does, one line each as it happens (.on). */
+.cs > .stage > .ac-gate .ch-tools {
+  display: grid;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--site-screen-muted);
+}
+.cs > .stage > .ac-gate .ch-tools span {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 250ms ease,
+    transform 300ms var(--ease-out);
+}
+.cs > .stage > .ac-gate .ch-tools span::before {
+  content: '\203A  ';
+}
+.cs > .stage > .ac-gate .ch-tools span.on {
+  opacity: 1;
+  transform: none;
+}
+/* Its reply (.on once it answers). */
+.cs > .stage > .ac-gate .ch-bot {
+  align-self: flex-start;
+  max-width: 94%;
+  min-height: 108px;
+  padding: 12px 16px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--site-screen-soft);
+  font-size: 15px;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.cs > .stage > .ac-gate .ch-bot.on {
+  opacity: 1;
+}
+/* The draft it saved (.on once saved): waiting for the lecturer. */
+.cs > .stage > .ac-gate .ch-draft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--site-draft-line);
+  border-radius: 14px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 300ms ease,
+    transform 300ms var(--ease-out);
+}
+.cs > .stage > .ac-gate .ch-draft.on {
+  opacity: 1;
+  transform: none;
+}
+.cs > .stage > .ac-gate .ch-draft b {
+  display: block;
+  font-size: 14.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs > .stage > .ac-gate .ch-me i {
+    animation: none;
+  }
+}

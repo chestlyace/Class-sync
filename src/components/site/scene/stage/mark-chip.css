@@ -1,0 +1,18 @@
+/* Her mark flying into her CA (mark-chip.tsx), in its gate (card.css). Part of the class scene:
+   see scene.css. Not shown in the still layout; the timeline places it by its centre. */
+
+.cs[data-staged] > .stage > .ac-gate > .fly {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  padding: 6px 14px 4px;
+  border-radius: 999px;
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font-family: var(--display);
+  font-size: 26px;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--site-accent) 35%, transparent);
+}

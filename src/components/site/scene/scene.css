@@ -1,0 +1,260 @@
+/* The class scene (class-scene.tsx), ported from the approved prototype with its values kept.
+   The still layout comes first (server render, no JavaScript, reduced motion on the home page).
+   engine.ts then sets .cs[data-staged], the stage layout shared by two modes: pinned mode
+   (.cs[data-pinned], motion allowed; the prototype's .js class) and the frozen frame
+   (.cs[data-frozen], reduced motion on a feature page). Colours are theme tokens from globals.css
+   ([data-site] block).
+   Scoping: every rule starts at the stage's own children (.cs > .stage > .scene / .caps / .seats /
+   .cue / .rail), so nothing reaches the page's hero inside .copy; the frozen frame's caption list
+   sits beside the stage (.cs > .caps-list). This file holds the frame, the hero slot and the
+   captions; each piece has its own stylesheet beside its component in stage/ (projector.css,
+   phone.css, check-in-app.css, seats.css, rail.css). */
+
+.cs {
+  /* The app's fonts (globals.css: font-display, font-mono). */
+  --display: var(--font-bebas-neue), var(--font-inter), sans-serif;
+  --mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --gut: max(16px, 6vw);
+  position: relative;
+}
+
+/* ---------- still layout: one centred column ----------
+   The hero, the devices, the captions and the seats share one column: at most 1080px of content,
+   with the pinned layout's side gutter on wide screens and 16px on phones. */
+.cs > .stage {
+  display: grid;
+  gap: 44px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(1080px + 2 * var(--gut));
+  margin-inline: auto;
+  /* The prototype's 120px clears a fixed nav; here the nav is in the flow above. */
+  padding-block: 46px 64px;
+  padding-inline: var(--gut);
+}
+.cs > .stage > .copy {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  max-width: 640px;
+  min-width: 0;
+}
+.cs > .stage > .scene {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* captions: a list in the still layout */
+.cs > .stage > .caps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cs > .stage > .caps .cap {
+  margin: 0;
+}
+.cs > .stage > .caps .cap strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 0.9;
+}
+.cs > .stage > .caps .capclock {
+  display: none;
+}
+/* The still layout lists the page's own chapter's captions (data-still, stage/captions.tsx) under
+   the shared still picture; the other chapters' wait for the staged stage. */
+.cs:not([data-staged]) > .stage > .caps .cap:not([data-still]) {
+  display: none;
+}
+
+/* Under a frozen frame (reduced motion on a feature page, .cs[data-frozen]): the chapter's
+   captions as a plain list in the page flow (CaptionList), in the still layout's column and type.
+   Not shown otherwise: the still layout has them in the stage, pinned mode plays them. */
+.cs > .caps-list {
+  display: none;
+}
+.cs[data-frozen] > .caps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(1080px + 2 * var(--gut));
+  margin: 0 auto;
+  padding: 32px var(--gut) 16px;
+  list-style: none;
+}
+.cs > .caps-list .cap strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 0.9;
+}
+
+/* ---------- pinned mode (motion allowed, after mount) ----------
+   The frozen frame (reduced motion on a feature page, .cs[data-frozen], engine.ts) lays the stage
+   out the same way: the engine sets .cs[data-staged] in both modes, and every rule for the stage's
+   layout (here and in stage/*.css) uses it. Only pinned mode has the tall track, the pull under the
+   nav, the sticky stage and the scroll cue (.cs[data-pinned]); a frozen stage is one screen tall in
+   the page flow. */
+.cs[data-pinned] {
+  height: calc(var(--units, 10) * 46vh);
+  margin-top: calc(-1 * var(--cs-pull, 0px));
+}
+.cs[data-staged] > .stage {
+  position: relative;
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 100vh;
+  height: 100svh;
+  margin-inline: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.cs[data-pinned] > .stage {
+  position: sticky;
+  top: 0;
+}
+.cs[data-staged] > .stage > .copy {
+  position: absolute;
+  z-index: 3;
+  left: var(--gut);
+  top: 0;
+  bottom: 0;
+  width: min(44vw, 640px);
+  justify-content: center;
+  padding-top: 56px;
+}
+.cs[data-staged] > .stage > .scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+}
+.cs[data-staged] > .stage > .scene > .proj,
+.cs[data-staged] > .stage > .scene > .phone-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  will-change: transform;
+}
+.cs[data-staged] > .stage > .caps {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  left: var(--gut);
+  bottom: calc(64px + 7vh);
+  height: 1px;
+  pointer-events: none;
+}
+.cs[data-staged] > .stage > .caps .cap {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  white-space: nowrap;
+}
+.cs[data-staged] > .stage > .caps .cap strong {
+  font-size: clamp(34px, 4.6vw, 68px);
+}
+/* A frozen frame (reduced motion) is one still moment: nothing on the stage transitions or loops
+   into it, whatever the state classes it was given. */
+.cs[data-frozen] > .stage *,
+.cs[data-frozen] > .stage *::before,
+.cs[data-frozen] > .stage *::after {
+  transition: none !important;
+  animation: none !important;
+}
+.cs[data-staged] > .stage > .caps .capclock {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: calc(clamp(34px, 4.6vw, 68px) * 0.9 + 14px);
+  font-family: var(--mono);
+  font-size: clamp(14px, 1.4vw, 19px);
+  font-weight: 600;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- phones (under 900 px) ---------- */
+@media (max-width: 899.98px) {
+  .cs > .stage,
+  .cs[data-frozen] > .caps-list {
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  .cs[data-staged] > .stage > .copy {
+    top: 100px;
+    bottom: auto;
+    width: auto;
+    right: 16px;
+    left: 16px;
+    padding-top: 0;
+    gap: 16px;
+  }
+  .cs[data-staged] > .stage > .caps {
+    left: 16px;
+    right: 16px;
+    bottom: calc(40px + 2vh);
+  }
+  .cs[data-staged] > .stage > .caps .cap strong {
+    font-size: 28px;
+  }
+  .cs[data-staged] > .stage > .caps .capclock {
+    bottom: 38px;
+    font-size: 13px;
+  }
+  /* On a phone the captions run over the devices and may wrap to two balanced lines. They share
+     one grid cell, bottom-aligned, so each grows upward from the same baseline (the rail below is
+     never hit) and the clock sits above the tallest. Each caption carries its own page-coloured
+     backing, as tall as its text plus a short fade above, so it fades with its caption: nothing
+     shows in the hero or between captions, and controls the caption does not reach stay clear.
+     The clock has its own small backing. Both themes; wide screens are unchanged. */
+  .cs[data-staged] > .stage > .caps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    row-gap: 13px;
+    height: auto;
+  }
+  .cs[data-staged] > .stage > .caps .capclock {
+    position: relative;
+    grid-row: 1;
+    justify-self: start;
+    bottom: auto;
+    padding: 0 6px;
+    margin-left: -6px;
+    border-radius: 6px;
+    background: var(--background);
+    box-shadow: 0 0 8px 4px var(--background);
+  }
+  .cs[data-staged] > .stage > .caps .cap {
+    position: relative;
+    isolation: isolate;
+    grid-row: 2;
+    grid-column: 1;
+    left: auto;
+    bottom: auto;
+    font-size: 28px;
+    line-height: 0.9;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .cs[data-staged] > .stage > .caps .cap::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: -16px;
+    right: -16px;
+    top: -20px;
+    bottom: -6px;
+    background: linear-gradient(to bottom, transparent, var(--background) 20px);
+  }
+}

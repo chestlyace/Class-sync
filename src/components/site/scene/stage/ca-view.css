@@ -1,0 +1,44 @@
+/* Her CA on the phone (ca-view.tsx), a view of the test runner. Part of the class scene: see
+   scene.css and test-app.css (the runner it sits in). */
+
+.cs > .stage > .scene .tv-ca {
+  transform: translateX(22px);
+}
+.cs > .stage > .scene .app-b[data-view='ca'] .tv-ca {
+  opacity: 1;
+  transform: none;
+}
+.cs > .stage > .scene .app-b[data-view='ca'] .tv-result {
+  transform: translateX(-22px);
+}
+.cs > .stage > .scene .app-b[data-view='ca'] .tb-timer {
+  opacity: 0;
+}
+.cs > .stage > .scene .pc-rows {
+  display: grid;
+  gap: 8px;
+}
+.cs > .stage > .scene .pc-rows div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  font-size: 12.5px;
+}
+.cs > .stage > .scene .pc-rows b {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+.cs > .stage > .scene .pc-rows i {
+  grid-column: 1 / -1;
+  display: block;
+  height: 5px;
+  border-radius: 5px;
+  background: var(--site-screen-line);
+  overflow: hidden;
+}
+.cs > .stage > .scene .pc-rows i u {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--site-accent);
+}

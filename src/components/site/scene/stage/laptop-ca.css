@@ -1,0 +1,47 @@
+/* The laptop's CA screen (laptop-ca.tsx), one of the .lx screens of laptop-marking.css. Part of
+   the class scene: see scene.css. */
+
+.cs > .stage > .scene .lscreen[data-screen='ca'] .cv {
+  opacity: 1;
+  transform: none;
+}
+.cs > .stage > .scene .lscreen[data-screen='ca'] .mv {
+  transform: translateX(-3em);
+}
+.cs > .stage > .scene .cv-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) repeat(5, minmax(0, 1fr));
+  gap: 0.6em;
+  align-items: center;
+  padding: 0.56em 0.6em;
+  border-top: 1px solid var(--site-screen-line);
+  font-variant-numeric: tabular-nums;
+}
+.cs > .stage > .scene .cv-row.h {
+  border-top: 0;
+  font-family: var(--mono);
+  font-size: 0.72em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--site-screen-muted);
+}
+.cs > .stage > .scene .cv-row > :nth-child(n + 2) {
+  font-family: var(--mono);
+  text-align: right;
+}
+.cs > .stage > .scene .cv-row .nm {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cs > .stage > .scene .cv-row > :last-child {
+  font-weight: 700;
+}
+.cs > .stage > .scene .cv-row.me {
+  background: color-mix(in srgb, var(--site-accent) 7%, transparent);
+}
+.cs > .stage > .scene .cv-row.slip {
+  background: var(--site-bad-bg);
+  color: var(--site-bad-ink);
+}
