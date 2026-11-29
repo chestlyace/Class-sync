@@ -690,6 +690,9 @@ for (const viewport of [{ width: 1440, height: 900 }, PHONE]) {
       await expect(page.getByRole('link', { name: 'Start as a lecturer' })).toHaveCount(0)
     })
 
+    // The position is recorded by a click listener, at the moment the visitor leaves: Playwright
+    // re-aligns a tile that is still rising into view before it clicks, which moves the page
+    // after any earlier reading.
     test('Back from a feature page returns to where the visitor left the home page', async ({ page }) => {
       await page.goto('/')
       await expect(page.locator('section.cs')).toHaveAttribute('data-pinned')
@@ -700,8 +703,18 @@ for (const viewport of [{ width: 1440, height: 900 }, PHONE]) {
       await page.locator('#features').evaluate((el) => el.scrollIntoView())
       const tile = page.locator('#features a[href="/features/ca"]')
       await tile.scrollIntoViewIfNeeded()
-      const before = await page.evaluate(() => window.scrollY)
-      expect(before).toBeGreaterThan(viewport.height)
+      // Settled: on screen and past its reveal-on-scroll rise, so the click does not move the page.
+      await expect(tile).toBeInViewport()
+      await expect
+        .poll(() => tile.evaluate((el) => el.closest('[data-reveal]')?.getAttribute('data-reveal') ?? null))
+        .not.toBe('pending')
+      await page.evaluate(() => {
+        sessionStorage.removeItem('test-left-at')
+        window.addEventListener('click', () => sessionStorage.setItem('test-left-at', String(window.scrollY)), {
+          capture: true,
+          once: true,
+        })
+      })
 
       await tile.click()
       await expect(page).toHaveURL(/\/features\/ca$/)
@@ -709,7 +722,9 @@ for (const viewport of [{ width: 1440, height: 900 }, PHONE]) {
       await page.goBack()
       await expect(page).toHaveURL(/\/$/)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(HEADLINE.en)
-      await expect.poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(5)
+      const leftAt = Number(await page.evaluate(() => sessionStorage.getItem('test-left-at')))
+      expect(leftAt).toBeGreaterThan(viewport.height)
+      await expect.poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - leftAt)).toBeLessThan(5)
     })
   })
 }
