@@ -6,7 +6,7 @@ import { FeatureHeader } from '@/components/site/feature-header'
 import { FeaturePoints } from '@/components/site/feature-points'
 import { RevealOnScroll } from '@/components/site/reveal-on-scroll'
 import { ClassScene } from '@/components/site/scene/class-scene'
-import { FEATURES, FEATURE_SLUGS, isFeatureSlug } from '@/lib/site/features'
+import { FEATURE_CHAPTERS, FEATURES, FEATURE_SLUGS, isFeatureSlug } from '@/lib/site/features'
 
 export function generateStaticParams() {
   return FEATURE_SLUGS.map((slug) => ({ slug }))
@@ -31,7 +31,7 @@ export default async function FeaturePage({ params }: PageProps<'/features/[slug
   return (
     <main className="flex flex-1 flex-col">
       <FeatureHeader slug={slug} />
-      <ClassScene window={FEATURES[slug].window} frozenAt={FEATURES[slug].poster} />
+      <ClassScene window={FEATURES[slug].window} frozenAt={FEATURES[slug].poster} chapter={FEATURE_CHAPTERS[slug]} />
       <RevealOnScroll>
         <FeaturePoints slug={slug} />
         <ClosingCta />

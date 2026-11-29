@@ -34,6 +34,8 @@ export type StageEls = {
   checkedIn: HTMLElement
   tick: SVGPathElement
   tap: HTMLElement
+  /** The captions' box (the clock and every caption). */
+  caps: HTMLElement
   captions: Record<CaptionId, HTMLElement>
   clock: HTMLElement
   seats: HTMLElement

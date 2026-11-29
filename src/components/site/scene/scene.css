@@ -63,9 +63,34 @@
 .cs > .stage > .caps .capclock {
   display: none;
 }
-/* The still layout is the check-in still: later chapters' captions wait for the staged stage. */
+/* The still layout lists the page's own chapter's captions (data-still, stage/captions.tsx) under
+   the shared still picture; the other chapters' wait for the staged stage. */
 .cs:not([data-staged]) > .stage > .caps .cap:not([data-still]) {
   display: none;
+}
+
+/* Under a frozen frame (reduced motion on a feature page, .cs[data-frozen]): the chapter's
+   captions as a plain list in the page flow (CaptionList), in the still layout's column and type.
+   Not shown otherwise: the still layout has them in the stage, pinned mode plays them. */
+.cs > .caps-list {
+  display: none;
+}
+.cs[data-frozen] > .caps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(1080px + 2 * var(--gut));
+  margin: 0 auto;
+  padding: 32px var(--gut) 16px;
+  list-style: none;
+}
+.cs > .caps-list .cap strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 0.9;
 }
 
 /* ---------- pinned mode (motion allowed, after mount) ----------
@@ -158,7 +183,8 @@
 
 /* ---------- phones (under 900 px) ---------- */
 @media (max-width: 899.98px) {
-  .cs > .stage {
+  .cs > .stage,
+  .cs[data-frozen] > .caps-list {
     padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
   }
   .cs[data-staged] > .stage > .copy {

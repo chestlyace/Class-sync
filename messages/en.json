@@ -4042,7 +4042,6 @@
     },
     "scene": {
       "shared": {
-        "stageLabel": "A class on Clasync: the projector shows a check-in code, a student types it on her phone, and the room fills up",
         "projectorLabel": "The classroom projector showing a six-character check-in code and how many students have checked in",
         "laptopLabel": "The lecturer's laptop on the live view of a test: who is working, who is away, and how many have handed in",
         "phoneLabel": "A student's phone on the Clasync check-in screen",
@@ -4075,6 +4074,7 @@
         }
       },
       "checkIn": {
+        "stageLabel": "A class on Clasync: the projector shows a check-in code, a student types it on her phone, and the room fills up",
         "captions": {
           "codeUp": "The code goes up.",
           "typeIn": "They type it in.",
@@ -4105,6 +4105,7 @@
         }
       },
       "test": {
+        "stageLabel": "A test on Clasync: the lecturer starts it from the laptop, a student answers on her phone, and the laptop shows each answer saved and each exit from the test",
         "captions": {
           "startRoom": "One tap starts the room.",
           "saved": "Every answer is saved.",
@@ -4188,6 +4189,7 @@
         }
       },
       "marking": {
+        "stageLabel": "Marking on Clasync: a student's answer reaches the lecturer's laptop with a mark suggested from the marking guide, the lecturer confirms it with a comment and releases the results",
         "captions": {
           "answerReaches": "Her answer reaches you.",
           "againstGuide": "Checked against your guide.",
@@ -4295,6 +4297,7 @@
         }
       },
       "ca": {
+        "stageLabel": "The CA on Clasync: a student's test mark lands in her CA, the total adds itself up, a student who is slipping stands out, and the lecturer exports the class's CA to Excel",
         "captions": {
           "herMark": "Her 16 lands in her CA.",
           "addsUp": "It adds itself up.",
@@ -4359,6 +4362,7 @@
         }
       },
       "revision": {
+        "stageLabel": "Revision on Clasync: the lecturer turns the test into practice, a student practises on her phone without it counting, then finds the topic in her course notes",
         "captions": {
           "becomesPractice": "The test becomes practice.",
           "neverCounts": "Practice that never counts.",
@@ -4427,6 +4431,7 @@
         }
       },
       "assistant": {
+        "stageLabel": "The lecturer's own AI assistant on Clasync: it reads the class's CA and attendance, and saves a catch-up test as a draft without sending anything to students",
         "captions": {
           "ask": "Ask your own assistant.",
           "reads": "It reads what you can see.",

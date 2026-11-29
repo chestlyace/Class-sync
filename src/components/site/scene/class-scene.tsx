@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useLayoutEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
-import { FEATURE_SLUGS } from '@/lib/site/features'
+import { FEATURE_SLUGS, type SceneChapter } from '@/lib/site/features'
 import { trackUnits } from '@/lib/site/window'
 import { startScene } from './engine'
 import { AnswerCard } from './stage/answer-card'
@@ -11,7 +11,7 @@ import { AnswerViews } from './stage/answer-views'
 import { CaCard } from './stage/ca-card'
 import { CaView } from './stage/ca-view'
 import { ChatCard } from './stage/chat-card'
-import { Captions } from './stage/captions'
+import { CaptionList, Captions } from './stage/captions'
 import { CheckInApp } from './stage/check-in-app'
 import { collectStageEls } from './stage/els'
 import { ExcelFile } from './stage/excel-file'
@@ -78,6 +78,12 @@ type ClassSceneProps = {
    * (engine.ts). Without it, reduced motion keeps the server's still layout (the home page).
    */
   frozenAt?: number
+  /**
+   * The part of the class this page is about (FEATURE_CHAPTERS[slug]; the home page plays the
+   * check-in): the stage's accessible label, the captions the still layout lists and assistive
+   * technology reads, and the list under a frozen frame.
+   */
+  chapter?: SceneChapter
 }
 
 /**
@@ -86,7 +92,7 @@ type ClassSceneProps = {
  * after mount, when motion is allowed, the stage pins and scroll plays `window` of the master
  * timeline (engine.ts). With reduced motion and `frozenAt`, it shows that one moment instead.
  */
-export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassSceneProps) {
+export function ClassScene({ window: timeWindow, hero, frozenAt, chapter = 'checkIn' }: ClassSceneProps) {
   const t = useTranslations('site')
   const router = useRouter()
   const rootRef = useRef<HTMLElement>(null)
@@ -121,7 +127,7 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
             {hero}
           </div>
         )}
-        <div className="scene" role="img" aria-label={t('scene.shared.stageLabel')}>
+        <div className="scene" role="img" aria-label={t(`scene.${chapter}.stageLabel`)}>
           <Projector />
           {/* Only a window that reaches the test loads the laptop's photo; eagerly when it is on stage from the start. */}
           <Laptop photo={to <= LAPTOP_IN ? null : from >= LAPTOP_IN ? 'eager' : 'lazy'}>
@@ -150,11 +156,12 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
         <QuestionFlies />
         <NotesCard />
         <ChatCard />
-        <Captions />
+        <Captions chapter={chapter} />
         <Seats />
         <ScrollCue label={t('home.hero.scrollCue')} />
         <Rail />
       </div>
+      {frozenAt !== undefined && <CaptionList chapter={chapter} />}
     </section>
   )
 }

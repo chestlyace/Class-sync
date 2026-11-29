@@ -295,6 +295,9 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
 
       root.setAttribute('data-frozen', '')
       root.setAttribute('data-staged', '')
+      // The chapter's captions are listed under the frame (stage/captions.tsx, CaptionList): the
+      // one on the stage is not read a second time.
+      els.caps.setAttribute('aria-hidden', 'true')
       let laidOut = viewport()
       const layout = computeLayout(laidOut, wide)
       const built = buildTimeline(els, text, layout)
@@ -344,6 +347,7 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
         window.removeEventListener('orientationchange', onTurn)
         stopRail()
         applyState(STILL_TIME, els, text)
+        els.caps.removeAttribute('aria-hidden')
         root.removeAttribute('data-frozen')
         root.removeAttribute('data-staged')
         context.ignore(restoreServerState)

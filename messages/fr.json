@@ -4042,7 +4042,6 @@
     },
     "scene": {
       "shared": {
-        "stageLabel": "Un cours sur Clasync : le projecteur affiche un code de pointage, une étudiante le saisit sur son téléphone, et la salle se remplit",
         "projectorLabel": "Le projecteur de la salle, avec un code de pointage de six caractères et le nombre d'étudiants qui ont pointé",
         "laptopLabel": "L'ordinateur de l'enseignant sur le suivi en direct d'un test : qui compose, qui est sorti, et combien ont rendu",
         "phoneLabel": "Le téléphone d'un étudiant sur l'écran de pointage de Clasync",
@@ -4075,6 +4074,7 @@
         }
       },
       "checkIn": {
+        "stageLabel": "Un cours sur Clasync : le projecteur affiche un code de pointage, une étudiante le saisit sur son téléphone, et la salle se remplit",
         "captions": {
           "codeUp": "Le code s'affiche.",
           "typeIn": "Ils le saisissent.",
@@ -4105,6 +4105,7 @@
         }
       },
       "test": {
+        "stageLabel": "Un test sur Clasync : l'enseignant le lance depuis l'ordinateur, une étudiante répond sur son téléphone, et l'ordinateur montre chaque réponse enregistrée et chaque sortie du test",
         "captions": {
           "startRoom": "Un appui lance toute la salle.",
           "saved": "Chaque réponse est enregistrée.",
@@ -4188,6 +4189,7 @@
         }
       },
       "marking": {
+        "stageLabel": "La correction sur Clasync : la réponse d'une étudiante arrive sur l'ordinateur de l'enseignant avec une note suggérée d'après le barème, l'enseignant la confirme avec un commentaire et publie les résultats",
         "captions": {
           "answerReaches": "Sa réponse vous parvient.",
           "againstGuide": "Comparée à votre barème.",
@@ -4295,6 +4297,7 @@
         }
       },
       "ca": {
+        "stageLabel": "Le CC sur Clasync : la note de test d'une étudiante arrive dans son CC, le total se calcule tout seul, l'étudiant qui décroche ressort, et l'enseignant exporte le CC de la classe vers Excel",
         "captions": {
           "herMark": "Son 16 arrive dans son CC.",
           "addsUp": "Il se calcule tout seul.",
@@ -4359,6 +4362,7 @@
         }
       },
       "revision": {
+        "stageLabel": "La révision sur Clasync : l'enseignant transforme le test en entraînement, une étudiante s'entraîne sur son téléphone sans que cela compte, puis retrouve le thème dans ses notes de cours",
         "captions": {
           "becomesPractice": "Le test devient de l'entraînement.",
           "neverCounts": "Un entraînement qui ne compte jamais.",
@@ -4427,6 +4431,7 @@
         }
       },
       "assistant": {
+        "stageLabel": "L'assistant IA de l'enseignant sur Clasync : il lit le CC et les présences de la classe, et enregistre un test de rattrapage en brouillon sans rien envoyer aux étudiants",
         "captions": {
           "ask": "Interrogez votre propre assistant.",
           "reads": "Il lit ce que vous voyez.",

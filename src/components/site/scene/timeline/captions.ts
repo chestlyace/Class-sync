@@ -1,34 +1,37 @@
+import type { SceneChapter } from '@/lib/site/features'
+
 /**
  * The captions under the stage, in reading order. `key` is under `site.scene` in the message files.
  * Later chapters append theirs; chapters find each caption's element by `id` (els.captions).
- * `still` marks the check-in captions: the still layout (server render, no JavaScript, reduced
- * motion on the home page) is the check-in still and lists only those.
+ * `chapter` is the part of the class each caption belongs to: a page lists its own chapter's
+ * captions in the still layout (server render, no JavaScript, reduced motion on the home page) and
+ * under a frozen frame, and hides the others from assistive technology (stage/captions.tsx).
  */
 export const CAPTIONS = [
-  { id: 'codeUp', key: 'checkIn.captions.codeUp', still: true },
-  { id: 'typeIn', key: 'checkIn.captions.typeIn', still: true },
-  { id: 'present', key: 'checkIn.captions.present', still: true },
-  { id: 'startRoom', key: 'test.captions.startRoom', still: false },
-  { id: 'saved', key: 'test.captions.saved', still: false },
-  { id: 'offline', key: 'test.captions.offline', still: false },
-  { id: 'exitLogged', key: 'test.captions.exitLogged', still: false },
-  { id: 'mcqMarks', key: 'test.captions.mcqMarks', still: false },
-  { id: 'answerReaches', key: 'marking.captions.answerReaches', still: false },
-  { id: 'againstGuide', key: 'marking.captions.againstGuide', still: false },
-  { id: 'youDecide', key: 'marking.captions.youDecide', still: false },
-  { id: 'releaseReady', key: 'marking.captions.releaseReady', still: false },
-  { id: 'herMark', key: 'ca.captions.herMark', still: false },
-  { id: 'addsUp', key: 'ca.captions.addsUp', still: false },
-  { id: 'slipping', key: 'ca.captions.slipping', still: false },
-  { id: 'excel', key: 'ca.captions.excel', still: false },
-  { id: 'becomesPractice', key: 'revision.captions.becomesPractice', still: false },
-  { id: 'neverCounts', key: 'revision.captions.neverCounts', still: false },
-  { id: 'notesByTopic', key: 'revision.captions.notesByTopic', still: false },
-  { id: 'nextClass', key: 'revision.captions.nextClass', still: false },
-  { id: 'ask', key: 'assistant.captions.ask', still: false },
-  { id: 'reads', key: 'assistant.captions.reads', still: false },
-  { id: 'drafts', key: 'assistant.captions.drafts', still: false },
-  { id: 'nothingSent', key: 'assistant.captions.nothingSent', still: false },
-] as const
+  { id: 'codeUp', key: 'checkIn.captions.codeUp', chapter: 'checkIn' },
+  { id: 'typeIn', key: 'checkIn.captions.typeIn', chapter: 'checkIn' },
+  { id: 'present', key: 'checkIn.captions.present', chapter: 'checkIn' },
+  { id: 'startRoom', key: 'test.captions.startRoom', chapter: 'test' },
+  { id: 'saved', key: 'test.captions.saved', chapter: 'test' },
+  { id: 'offline', key: 'test.captions.offline', chapter: 'test' },
+  { id: 'exitLogged', key: 'test.captions.exitLogged', chapter: 'test' },
+  { id: 'mcqMarks', key: 'test.captions.mcqMarks', chapter: 'test' },
+  { id: 'answerReaches', key: 'marking.captions.answerReaches', chapter: 'marking' },
+  { id: 'againstGuide', key: 'marking.captions.againstGuide', chapter: 'marking' },
+  { id: 'youDecide', key: 'marking.captions.youDecide', chapter: 'marking' },
+  { id: 'releaseReady', key: 'marking.captions.releaseReady', chapter: 'marking' },
+  { id: 'herMark', key: 'ca.captions.herMark', chapter: 'ca' },
+  { id: 'addsUp', key: 'ca.captions.addsUp', chapter: 'ca' },
+  { id: 'slipping', key: 'ca.captions.slipping', chapter: 'ca' },
+  { id: 'excel', key: 'ca.captions.excel', chapter: 'ca' },
+  { id: 'becomesPractice', key: 'revision.captions.becomesPractice', chapter: 'revision' },
+  { id: 'neverCounts', key: 'revision.captions.neverCounts', chapter: 'revision' },
+  { id: 'notesByTopic', key: 'revision.captions.notesByTopic', chapter: 'revision' },
+  { id: 'nextClass', key: 'revision.captions.nextClass', chapter: 'revision' },
+  { id: 'ask', key: 'assistant.captions.ask', chapter: 'assistant' },
+  { id: 'reads', key: 'assistant.captions.reads', chapter: 'assistant' },
+  { id: 'drafts', key: 'assistant.captions.drafts', chapter: 'assistant' },
+  { id: 'nothingSent', key: 'assistant.captions.nothingSent', chapter: 'assistant' },
+] as const satisfies ReadonlyArray<{ id: string; key: string; chapter: SceneChapter }>
 
 export type CaptionId = (typeof CAPTIONS)[number]['id']

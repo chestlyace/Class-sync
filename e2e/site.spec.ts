@@ -232,6 +232,24 @@ const FEATURE_PAGES: Record<string, { name: string; title: string; next: string 
   assistant: { name: 'AI assistant', title: 'Your own AI assistant, connected to your classes.', next: 'attendance' },
 }
 
+/** The CA page's stage label (site.scene.ca.stageLabel in en.json). */
+const CA_STAGE_LABEL =
+  "The CA on Clasync: a student's test mark lands in her CA, the total adds itself up, a student who is slipping stands out, and the lecturer exports the class's CA to Excel"
+/** The test and revision chapters' captions (site.scene.<chapter>.captions in en.json), in order. */
+const TEST_CAPTIONS = [
+  'One tap starts the room.',
+  'Every answer is saved.',
+  'No signal? Nothing is lost.',
+  'Leaving the test is logged.',
+  'Multiple choice marks itself.',
+]
+const REVISION_CAPTIONS = [
+  'The test becomes practice.',
+  'Practice that never counts.',
+  'Notes and files, by topic.',
+  'Ready for the next class.',
+]
+
 /**
  * English scene text (site.scene and site.home.grid in en.json) that a French page must never show,
  * as whole words in any case (a label may be drawn in capitals): "Checked in", "check-in" or
@@ -311,10 +329,35 @@ test.describe('feature pages', () => {
       })
     }
 
+    test('/features/ca names its own scene, and only its chapter captions are read', async ({ page }) => {
+      await page.goto('/features/ca')
+      const scene = page.locator('section.cs')
+      await expect(scene).toHaveAttribute('data-pinned')
+      await expect(page.getByRole('img', { name: CA_STAGE_LABEL, exact: true })).toBeVisible()
+      await expect(page.getByRole('img', { name: STAGE_LABEL, exact: true })).toHaveCount(0)
+      // Every chapter's captions stay in the stage, but the other chapters' are not read.
+      await expect(scene.locator('[data-cs="caption-addsUp"]')).not.toHaveAttribute('aria-hidden')
+      await expect(scene.locator('[data-cs="caption-codeUp"]')).toHaveAttribute('aria-hidden', 'true')
+      await expect(scene.locator('[data-cs="caption-saved"]')).toHaveAttribute('aria-hidden', 'true')
+    })
+
     test('an unknown feature is the 404 page', async ({ page }) => {
       const res = await page.goto('/features/nope')
       expect(res?.status()).toBe(404)
       await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
+    })
+  })
+
+  test.describe('without JavaScript', () => {
+    test.use({ viewport: DESKTOP, javaScriptEnabled: false })
+
+    test("/features/tests lists the test chapter's captions, not the check-in's", async ({ page }) => {
+      await page.goto('/features/tests')
+      const stage = page.locator('section.cs [data-cs="stage"]')
+      for (const caption of TEST_CAPTIONS) {
+        await expect(stage.getByText(caption, { exact: true })).toBeVisible()
+      }
+      await expect(page.getByText('The code goes up.', { exact: true })).toBeHidden()
     })
   })
 
@@ -488,6 +531,18 @@ test.describe('feature pages', () => {
       await scene.evaluate((el) => el.scrollIntoView())
       await expect(typed).toBeInViewport()
       await expect(hit).toBeInViewport()
+    })
+
+    test("/features/revision lists all of its chapter's captions under the frame", async ({ page }) => {
+      await page.goto('/features/revision')
+      const scene = page.locator('section.cs')
+      await expect(scene).toHaveAttribute('data-frozen')
+      const list = scene.locator('[data-caption-list]')
+      for (const caption of REVISION_CAPTIONS) {
+        await expect(list.getByText(caption, { exact: true })).toBeVisible()
+      }
+      // The caption on the stage (the poster's) is in the list: it is not read a second time.
+      await expect(scene.locator('[data-cs="caps"]')).toHaveAttribute('aria-hidden', 'true')
     })
 
     test('/features/assistant shows the draft your assistant saved on its chat card', async ({ page }) => {

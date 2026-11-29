@@ -8,6 +8,24 @@ export function isFeatureSlug(value: string): value is FeatureSlug {
   return (FEATURE_SLUGS as readonly string[]).includes(value)
 }
 
+/** The chapters of the class scene, in class order (their strings are under `site.scene.<chapter>`). */
+export const SCENE_CHAPTERS = ['checkIn', 'test', 'marking', 'ca', 'revision', 'assistant'] as const
+
+export type SceneChapter = (typeof SCENE_CHAPTERS)[number]
+
+/**
+ * The chapter each feature page plays: its stage label and its captions (class-scene.tsx). The
+ * home page plays the check-in.
+ */
+export const FEATURE_CHAPTERS: Record<FeatureSlug, SceneChapter> = {
+  attendance: 'checkIn',
+  tests: 'test',
+  marking: 'marking',
+  ca: 'ca',
+  revision: 'revision',
+  assistant: 'assistant',
+}
+
 /** The feature after this one in the class day; the last wraps to the first (prototype 1272). */
 export function nextFeature(slug: FeatureSlug): FeatureSlug {
   return FEATURE_SLUGS[(FEATURE_SLUGS.indexOf(slug) + 1) % FEATURE_SLUGS.length]

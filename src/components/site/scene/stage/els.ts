@@ -40,6 +40,7 @@ export function collectStageEls(root: HTMLElement): StageEls {
     checkedIn: one(root, 'checked-in'),
     tick: one<SVGPathElement>(root, 'tick'),
     tap: one(root, 'tap'),
+    caps: one(root, 'caps'),
     captions,
     clock: one(root, 'clock'),
     seats: one(root, 'seats'),
