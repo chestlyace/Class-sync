@@ -1,6 +1,7 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { timeAt } from '@/lib/site/window'
+import { reportSiteError } from '../report-error'
 import { computeLayout, type Layout, type Viewport } from './layout'
 import { rememberServerState } from './server-state'
 import { CODES } from './stage/data'
@@ -153,7 +154,8 @@ function listenToRail(els: StageEls, onSelect: (index: number) => void): () => v
 /**
  * Runs the scroll scene on a rendered stage and returns its cleanup. Everything is created inside
  * one gsap.matchMedia, so the cleanup (and a change of layout or of the motion setting) reverts
- * every tween, ScrollTrigger and inline style it made, and the still layout comes back.
+ * every tween, ScrollTrigger and inline style it made, and the still layout comes back. A mode
+ * whose setup throws is undone the same way and reported: the still layout stays.
  */
 export function startScene(els: StageEls, options: SceneOptions): () => void {
   gsap.registerPlugin(ScrollTrigger)
@@ -164,6 +166,20 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
   if (loadHashTarget === undefined) loadHashTarget = readLoadHashTarget()
   const mm = gsap.matchMedia()
 
+  // A mode's setup that throws is reported, then its context is reverted: that reverts its tweens,
+  // then runs its cleanup (the steps it got through, then the server state). Each setup catches its
+  // own error, so gsap always gets the cleanup. During this start, the revert happens before
+  // startScene returns; later (a change of media query runs a setup again), right after.
+  let starting = true
+  const failed: gsap.Context[] = []
+  const fail = (context: gsap.Context, error: unknown) => {
+    reportSiteError(error)
+    if (starting) failed.push(context)
+    else queueMicrotask(() => context.revert())
+  }
+  /** Late fonts change sizes the tweens measured. Usually they are in by now: nothing to redo. */
+  const fontsLate = () => document.fonts !== undefined && document.fonts.status !== 'loaded'
+
   mm.add({ wide: WIDE, narrow: NARROW }, (context, contextSafe) => {
     const wide = Boolean(context.conditions?.wide)
     // Tweens started later from event callbacks still belong to this context (reverted with it).
@@ -172,111 +188,127 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
     let live = true
     // Before anything is written: what the cleanup puts back (server-state.ts).
     const restoreServerState = rememberServerState(els)
+    // The cleanup's steps, registered as the setup goes and run last first: a setup that throws
+    // part way undoes what it did, and only that.
+    const undo: Array<() => void> = []
 
-    // Pinned mode on (the prototype's `.js` class), before anything is measured. `data-staged`
-    // carries the stage layout pinned mode shares with the frozen frame.
-    root.setAttribute('data-pinned', '')
-    root.setAttribute('data-staged', '')
+    try {
+      // Pinned mode on (the prototype's `.js` class), before anything is measured. `data-staged`
+      // carries the stage layout pinned mode shares with the frozen frame.
+      root.setAttribute('data-pinned', '')
+      root.setAttribute('data-staged', '')
+      undo.push(() => {
+        root.removeAttribute('data-pinned')
+        root.removeAttribute('data-staged')
+        root.style.removeProperty('--cs-pull')
+      })
 
-    // At the top of the page the track slides up by the sticky nav's height, so the stage fills
-    // the viewport from the top while the nav floats over it, whatever else is on the page.
-    // Re-measured before every ScrollTrigger refresh (the nav changes height at its breakpoint).
-    const pullUnderNav = () => {
-      if (!options.underNav) return
-      root.style.setProperty('--cs-pull', `${stickyNavHeight(root)}px`)
-    }
-    pullUnderNav()
-    // The track has its pinned length: a full load of /#features shows the grid again.
-    keepLoadHashInView()
-
-    // Wide or narrow comes from the media query that matched, as the CSS does.
-    const layout = computeLayout(viewport(), wide)
-    const built = buildTimeline(els, text, layout)
-    const { tl } = built
-
-    // The phone leans toward the pointer.
-    let onMove: ((e: PointerEvent) => void) | null = null
-    if (wide && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      gsap.set(els.phoneTilt, { transformPerspective: 1200 })
-      const qx = gsap.quickTo(els.phoneTilt, 'rotationX', { duration: 0.7, ease: 'power3.out' })
-      const qy = gsap.quickTo(els.phoneTilt, 'rotationY', { duration: 0.7, ease: 'power3.out' })
-      const qs = gsap.quickTo(els.sheen, 'xPercent', { duration: 0.9, ease: 'power3.out' })
-      onMove = (e) => {
-        const nx = e.clientX / window.innerWidth - 0.5
-        const ny = e.clientY / window.innerHeight - 0.5
-        qy(nx * 12)
-        qx(ny * -9)
-        qs(nx * 36)
+      // At the top of the page the track slides up by the sticky nav's height, so the stage fills
+      // the viewport from the top while the nav floats over it, whatever else is on the page.
+      // Re-measured before every ScrollTrigger refresh (the nav changes height at its breakpoint).
+      const pullUnderNav = () => {
+        if (!options.underNav) return
+        root.style.setProperty('--cs-pull', `${stickyNavHeight(root)}px`)
       }
-      window.addEventListener('pointermove', onMove, { passive: true })
-    }
+      pullUnderNav()
+      // The track has its pinned length: a full load of /#features shows the grid again.
+      keepLoadHashInView()
 
-    // The code really rotates (each lap of the bar) while the page is still at the top.
-    let codeIndex = 0
-    const showCode = safe(() => {
-      writeCode(els, CODES[codeIndex])
-      gsap.fromTo(
-        els.codeGlyphs,
-        { yPercent: 70, autoAlpha: 0 },
-        { yPercent: 0, autoAlpha: 1, duration: 0.4, stagger: 0.035, ease: 'power3.out' },
-      )
-    })
-    const onLap = safe(() => {
-      if (tl.time() > 0.8) return
-      codeIndex = (codeIndex + 1) % CODES.length
-      gsap.to(els.codeGlyphs, {
-        yPercent: -70,
-        autoAlpha: 0,
-        duration: 0.22,
-        stagger: 0.035,
-        ease: 'power2.in',
-        onComplete: () => {
-          if (live) showCode()
+      // Wide or narrow comes from the media query that matched, as the CSS does.
+      const layout = computeLayout(viewport(), wide)
+      // The still moment back on the stage: the text and classes applyState writes, which the
+      // server state does not cover.
+      undo.push(() => {
+        writeCode(els, CODES[0])
+        applyState(STILL_TIME, els, text)
+      })
+      const built = buildTimeline(els, text, layout)
+      const { tl } = built
+      undo.push(() => gsap.killTweensOf(tl))
+
+      // The phone leans toward the pointer.
+      if (wide && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        gsap.set(els.phoneTilt, { transformPerspective: 1200 })
+        const qx = gsap.quickTo(els.phoneTilt, 'rotationX', { duration: 0.7, ease: 'power3.out' })
+        const qy = gsap.quickTo(els.phoneTilt, 'rotationY', { duration: 0.7, ease: 'power3.out' })
+        const qs = gsap.quickTo(els.sheen, 'xPercent', { duration: 0.9, ease: 'power3.out' })
+        const onMove = (e: PointerEvent) => {
+          const nx = e.clientX / window.innerWidth - 0.5
+          const ny = e.clientY / window.innerHeight - 0.5
+          qy(nx * 12)
+          qx(ny * -9)
+          qs(nx * 36)
+        }
+        window.addEventListener('pointermove', onMove, { passive: true })
+        undo.push(() => window.removeEventListener('pointermove', onMove))
+      }
+
+      // The code really rotates (each lap of the bar) while the page is still at the top.
+      let codeIndex = 0
+      const showCode = safe(() => {
+        writeCode(els, CODES[codeIndex])
+        gsap.fromTo(
+          els.codeGlyphs,
+          { yPercent: 70, autoAlpha: 0 },
+          { yPercent: 0, autoAlpha: 1, duration: 0.4, stagger: 0.035, ease: 'power3.out' },
+        )
+      })
+      const onLap = safe(() => {
+        if (tl.time() > 0.8) return
+        codeIndex = (codeIndex + 1) % CODES.length
+        gsap.to(els.codeGlyphs, {
+          yPercent: -70,
+          autoAlpha: 0,
+          duration: 0.22,
+          stagger: 0.035,
+          ease: 'power2.in',
+          onComplete: () => {
+            if (live) showCode()
+          },
+        })
+      })
+      els.codeBar.addEventListener('animationiteration', onLap)
+      undo.push(() => els.codeBar.removeEventListener('animationiteration', onLap))
+
+      undo.push(listenToRail(els, options.onRailSelect))
+
+      // Scroll plays the page's window of the class. The timeline glides to where the scroll is,
+      // so movement eases out instead of stepping with the wheel.
+      const st = ScrollTrigger.create({
+        trigger: root,
+        start: 'top top',
+        end: 'bottom bottom',
+        onUpdate: (self) => {
+          gsap.to(tl, { time: at(self.progress), duration: 1.1, ease: 'power3.out', overwrite: true })
         },
       })
-    })
-    els.codeBar.addEventListener('animationiteration', onLap)
-
-    const stopRail = listenToRail(els, options.onRailSelect)
-
-    // Scroll plays the page's window of the class. The timeline glides to where the scroll is, so
-    // movement eases out instead of stepping with the wheel.
-    const st = ScrollTrigger.create({
-      trigger: root,
-      start: 'top top',
-      end: 'bottom bottom',
-      onUpdate: (self) => {
-        gsap.to(tl, { time: at(self.progress), duration: 1.1, ease: 'power3.out', overwrite: true })
-      },
-    })
-    // A refresh (resize, fonts, load) re-lays out: fresh positions, recorded values cleared, and
-    // the timeline put back where the scroll is.
-    const rebuild = () => relayout(built, els, text, layout, wide, at(st.progress))
-    ScrollTrigger.addEventListener('refreshInit', pullUnderNav)
-    ScrollTrigger.addEventListener('refresh', rebuild)
-    tl.time(at(st.progress))
-    applyState(tl.time(), els, text)
-    // Late fonts change sizes the tweens measured (tap positions, the pull under the nav).
-    document.fonts?.ready.then(() => {
-      if (!live) return
-      ScrollTrigger.refresh()
-      keepLoadHashInView()
-    })
+      undo.push(() => st.kill())
+      // A refresh (resize, fonts, load) re-lays out: fresh positions, recorded values cleared, and
+      // the timeline put back where the scroll is.
+      const rebuild = () => relayout(built, els, text, layout, wide, at(st.progress))
+      ScrollTrigger.addEventListener('refreshInit', pullUnderNav)
+      ScrollTrigger.addEventListener('refresh', rebuild)
+      undo.push(() => {
+        ScrollTrigger.removeEventListener('refreshInit', pullUnderNav)
+        ScrollTrigger.removeEventListener('refresh', rebuild)
+      })
+      tl.time(at(st.progress))
+      applyState(tl.time(), els, text)
+      // Late fonts change sizes the tweens measured (tap positions, the pull under the nav).
+      if (fontsLate()) {
+        document.fonts.ready.then(() => {
+          if (!live) return
+          ScrollTrigger.refresh()
+          keepLoadHashInView()
+        })
+      }
+    } catch (error) {
+      fail(context, error)
+    }
 
     return () => {
       live = false
-      gsap.killTweensOf(tl)
-      st.kill()
-      ScrollTrigger.removeEventListener('refreshInit', pullUnderNav)
-      ScrollTrigger.removeEventListener('refresh', rebuild)
-      els.codeBar.removeEventListener('animationiteration', onLap)
-      stopRail()
-      if (onMove) window.removeEventListener('pointermove', onMove)
-      writeCode(els, CODES[0])
-      applyState(STILL_TIME, els, text)
-      root.removeAttribute('data-pinned')
-      root.removeAttribute('data-staged')
-      root.style.removeProperty('--cs-pull')
+      for (const step of undo.reverse()) step()
       context.ignore(restoreServerState)
     }
   })
@@ -292,68 +324,82 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
       const time = frozenAt
       let live = true
       const restoreServerState = rememberServerState(els)
+      // As in pinned mode: the cleanup's steps, run last first.
+      const undo: Array<() => void> = []
 
-      root.setAttribute('data-frozen', '')
-      root.setAttribute('data-staged', '')
-      // The chapter's captions are listed under the frame (stage/captions.tsx, CaptionList): the
-      // one on the stage is not read a second time.
-      els.caps.setAttribute('aria-hidden', 'true')
-      let laidOut = viewport()
-      const layout = computeLayout(laidOut, wide)
-      const built = buildTimeline(els, text, layout)
-      const { tl } = built
-      tl.time(time)
-      applyState(tl.time(), els, text)
-      const stopRail = listenToRail(els, options.onRailSelect)
+      try {
+        root.setAttribute('data-frozen', '')
+        root.setAttribute('data-staged', '')
+        // The chapter's captions are listed under the frame (stage/captions.tsx, CaptionList): the
+        // one on the stage is not read a second time.
+        els.caps.setAttribute('aria-hidden', 'true')
+        undo.push(() => {
+          els.caps.removeAttribute('aria-hidden')
+          root.removeAttribute('data-frozen')
+          root.removeAttribute('data-staged')
+        })
+        let laidOut = viewport()
+        const layout = computeLayout(laidOut, wide)
+        undo.push(() => applyState(STILL_TIME, els, text))
+        const built = buildTimeline(els, text, layout)
+        const { tl } = built
+        undo.push(() => gsap.killTweensOf(tl))
+        tl.time(time)
+        applyState(tl.time(), els, text)
+        undo.push(listenToRail(els, options.onRailSelect))
 
-      const layOutAgain = () => {
-        laidOut = viewport()
-        relayout(built, els, text, layout, wide, time)
+        const layOutAgain = () => {
+          laidOut = viewport()
+          relayout(built, els, text, layout, wide, time)
+        }
+        // A resize or a turn of the phone lays the frame out again once it settles (crossing 900
+        // px is a change of media query: gsap reverts this context and runs it again). On a touch
+        // screen, a small height-only change (the address bar showing or hiding while the page
+        // scrolls) is left alone, so the devices don't shift; a new width or a turn always counts.
+        const touch = window.matchMedia('(pointer: coarse)').matches
+        let timer: ReturnType<typeof setTimeout> | undefined
+        let turned = false
+        const schedule = (turn: boolean) => {
+          turned ||= turn
+          clearTimeout(timer)
+          timer = setTimeout(() => {
+            const force = turned
+            turned = false
+            if (!live) return
+            const now = viewport()
+            const barOnly =
+              touch && now.width === laidOut.width && Math.abs(now.height - laidOut.height) < ADDRESS_BAR_SLACK
+            if (force || !barOnly) layOutAgain()
+          }, FROZEN_RESIZE_DELAY)
+        }
+        const onResize = () => schedule(false)
+        const onTurn = () => schedule(true)
+        window.addEventListener('resize', onResize)
+        window.addEventListener('orientationchange', onTurn)
+        undo.push(() => {
+          clearTimeout(timer)
+          window.removeEventListener('resize', onResize)
+          window.removeEventListener('orientationchange', onTurn)
+        })
+        // Late fonts change sizes the tweens measured (tap positions).
+        if (fontsLate()) {
+          document.fonts.ready.then(() => {
+            if (live) layOutAgain()
+          })
+        }
+      } catch (error) {
+        fail(context, error)
       }
-      // A resize or a turn of the phone lays the frame out again once it settles (crossing 900 px
-      // is a change of media query: gsap reverts this context and runs it again). On a touch
-      // screen, a small height-only change (the address bar showing or hiding while the page
-      // scrolls) is left alone, so the devices don't shift; a new width or a turn always counts.
-      const touch = window.matchMedia('(pointer: coarse)').matches
-      let timer: ReturnType<typeof setTimeout> | undefined
-      let turned = false
-      const schedule = (turn: boolean) => {
-        turned ||= turn
-        clearTimeout(timer)
-        timer = setTimeout(() => {
-          const force = turned
-          turned = false
-          if (!live) return
-          const now = viewport()
-          const barOnly =
-            touch && now.width === laidOut.width && Math.abs(now.height - laidOut.height) < ADDRESS_BAR_SLACK
-          if (force || !barOnly) layOutAgain()
-        }, FROZEN_RESIZE_DELAY)
-      }
-      const onResize = () => schedule(false)
-      const onTurn = () => schedule(true)
-      window.addEventListener('resize', onResize)
-      window.addEventListener('orientationchange', onTurn)
-      // Late fonts change sizes the tweens measured (tap positions).
-      document.fonts?.ready.then(() => {
-        if (live) layOutAgain()
-      })
 
       return () => {
         live = false
-        clearTimeout(timer)
-        gsap.killTweensOf(tl)
-        window.removeEventListener('resize', onResize)
-        window.removeEventListener('orientationchange', onTurn)
-        stopRail()
-        applyState(STILL_TIME, els, text)
-        els.caps.removeAttribute('aria-hidden')
-        root.removeAttribute('data-frozen')
-        root.removeAttribute('data-staged')
+        for (const step of undo.reverse()) step()
         context.ignore(restoreServerState)
       }
     })
   }
 
+  starting = false
+  for (const context of failed) context.revert()
   return () => mm.revert()
 }

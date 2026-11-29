@@ -25,8 +25,14 @@ export function ThemeToggle() {
     const follow = () => {
       if (!storedSiteTheme()) site.setAttribute('data-site-theme', media.matches ? 'dark' : 'light')
     }
-    media.addEventListener('change', follow)
-    return () => media.removeEventListener('change', follow)
+    // Safari before 14 only has the older addListener (gsap guards its media queries the same way).
+    if ('addEventListener' in media) {
+      media.addEventListener('change', follow)
+      return () => media.removeEventListener('change', follow)
+    }
+    const legacy: MediaQueryList = media
+    legacy.addListener(follow)
+    return () => legacy.removeListener(follow)
   }, [])
 
   function toggle() {

@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useLayoutEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 import { FEATURE_SLUGS, type SceneChapter } from '@/lib/site/features'
 import { trackUnits } from '@/lib/site/window'
+import { reportSiteError } from '../report-error'
 import { startScene } from './engine'
 import { AnswerCard } from './stage/answer-card'
 import { AnswerViews } from './stage/answer-views'
@@ -107,16 +108,23 @@ export function ClassScene({ window: timeWindow, hero, frozenAt, chapter = 'chec
   // it runs in the same commit, before Next's scroll handling (a layout effect of the segment
   // above, so after this one: the hash target of /#features), and on Back before the browser
   // restores the scroll position (React commits a popstate navigation inside the event).
+  // If the scene cannot start (a missing element, a failing chapter), the server's still layout
+  // stays and the error is reported, instead of the page giving way to the error page; a mode that
+  // fails part way is undone by the engine itself.
   useLayoutEffect(() => {
     const root = rootRef.current
     if (!root) return
-    return startScene(collectStageEls(root), {
-      window: [from, to],
-      text,
-      underNav,
-      onRailSelect: (index) => router.push(`/features/${FEATURE_SLUGS[index]}`),
-      frozenAt,
-    })
+    try {
+      return startScene(collectStageEls(root), {
+        window: [from, to],
+        text,
+        underNav,
+        onRailSelect: (index) => router.push(`/features/${FEATURE_SLUGS[index]}`),
+        frozenAt,
+      })
+    } catch (error) {
+      reportSiteError(error)
+    }
   }, [from, to, text, underNav, frozenAt, router])
 
   return (
