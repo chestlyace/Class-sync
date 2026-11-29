@@ -31,3 +31,13 @@
     animation: none;
   }
 }
+
+/* The class scene fades the hero out with visibility: hidden once the class starts. The page's
+   only h1 stays in the accessibility tree (a child can opt back in), invisible through the
+   parent's opacity, and never takes a click meant for what is under it. */
+.home-hero {
+  visibility: visible;
+}
+.cs[data-staged] .home-hero {
+  pointer-events: none;
+}

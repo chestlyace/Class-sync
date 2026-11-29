@@ -677,6 +677,19 @@ for (const viewport of [{ width: 1440, height: 900 }, PHONE]) {
       await expectGridUnderNav(page)
     })
 
+    test('past the hero, the main heading stays for screen readers and the hidden links do not', async ({ page }) => {
+      await page.goto('/')
+      await expect(page.locator('section.cs')).toHaveAttribute('data-pinned')
+      await page.evaluate(async () => {
+        await document.fonts.ready
+      })
+      await page.locator('#features').evaluate((el) => el.scrollIntoView())
+      await expectGridUnderNav(page)
+      // The hero has faded out (visibility: hidden): its h1 opts back in, its links must not.
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(HEADLINE.en)
+      await expect(page.getByRole('link', { name: 'Start as a lecturer' })).toHaveCount(0)
+    })
+
     test('Back from a feature page returns to where the visitor left the home page', async ({ page }) => {
       await page.goto('/')
       await expect(page.locator('section.cs')).toHaveAttribute('data-pinned')
