@@ -102,7 +102,6 @@ export function ClassScene({ window: timeWindow, hero, frozenAt, chapter = 'chec
   // builds them again, which restarts the engine with them.
   const text = useMemo(() => buildSceneText((key, values) => t(`scene.${key}`, values)), [t])
   const hasHero = hero != null
-  const underNav = hasHero
 
   // A layout effect, so the page has its pinned height before anything sets the scroll position:
   // it runs in the same commit, before Next's scroll handling (a layout effect of the segment
@@ -118,14 +117,14 @@ export function ClassScene({ window: timeWindow, hero, frozenAt, chapter = 'chec
       return startScene(collectStageEls(root), {
         window: [from, to],
         text,
-        underNav,
+        underNav: hasHero,
         onRailSelect: (index) => router.push(`/features/${FEATURE_SLUGS[index]}`),
         frozenAt,
       })
     } catch (error) {
       reportSiteError(error)
     }
-  }, [from, to, text, underNav, frozenAt, router])
+  }, [from, to, text, hasHero, frozenAt, router])
 
   return (
     <section ref={rootRef} className="cs" style={{ '--units': trackUnits(timeWindow) } as CSSProperties}>

@@ -56,7 +56,11 @@ export async function MarketingNav({ signedIn }: { signedIn: boolean }) {
   )
 
   return (
-    <header className="pointer-events-none sticky top-0 z-50 flex justify-center pl-[max(16px,env(safe-area-inset-left,0px))] pr-[max(16px,env(safe-area-inset-right,0px))] pt-[calc(env(safe-area-inset-top,0px)+14px)]">
+    // data-site-header: the class scene measures this sticky header to slide under it (scene/engine.ts).
+    <header
+      data-site-header=""
+      className="pointer-events-none sticky top-0 z-50 flex justify-center pl-[max(16px,env(safe-area-inset-left,0px))] pr-[max(16px,env(safe-area-inset-right,0px))] pt-[calc(env(safe-area-inset-top,0px)+14px)]"
+    >
       <nav
         aria-label={t('nav.main')}
         className="pointer-events-auto relative flex items-center gap-2 rounded-full border bg-site-nav py-[7px] pr-[7px] pl-5 backdrop-blur-[16px] w-full min-[1000px]:w-auto min-[1000px]:gap-[26px]"

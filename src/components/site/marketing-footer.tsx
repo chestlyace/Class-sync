@@ -49,13 +49,14 @@ export async function MarketingFooter() {
       <div className="mx-auto max-w-[1180px] pl-[max(16px,env(safe-area-inset-left,0px))] pr-[max(16px,env(safe-area-inset-right,0px))] pt-[clamp(56px,8vw,96px)] pb-9">
         <div className="flex flex-wrap justify-between gap-x-16 gap-y-9">
           <p className="max-w-[340px] flex-[1_1_260px] text-[15px] text-site-foot-muted">{t('tagline')}</p>
-          <div className="flex flex-wrap gap-x-16 gap-y-7 text-[15px]">
+          {/* One landmark for the four columns; each column is a headed list. */}
+          <nav aria-label={t('navLabel')} className="flex flex-wrap gap-x-16 gap-y-7 text-[15px]">
             {columns.map((column) => (
-              <nav key={column.key} aria-labelledby={`site-footer-${column.key}`} className="grid content-start gap-[11px]">
+              <div key={column.key} className="grid content-start gap-[11px]">
                 <h2 id={`site-footer-${column.key}`} className="text-[15px] font-bold text-site-foot-ink">
                   {t(`columns.${column.key}`)}
                 </h2>
-                <ul className="grid gap-[11px]">
+                <ul aria-labelledby={`site-footer-${column.key}`} className="grid gap-[11px]">
                   {column.links.map(({ href, label }) => (
                     <li key={href}>
                       {href.startsWith('/') ? (
@@ -70,9 +71,9 @@ export async function MarketingFooter() {
                     </li>
                   ))}
                 </ul>
-              </nav>
+              </div>
             ))}
-          </div>
+          </nav>
         </div>
         <Logo className="mt-[clamp(40px,6vw,76px)] h-auto w-full text-site-foot-ink" />
         <div className="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-2.5 text-sm text-site-foot-muted">

@@ -47,14 +47,24 @@ export function FeaturesMenu({ items, labels, phoneExtras }: FeaturesMenuProps) 
   }, [open])
 
   return (
-    <div ref={rootRef} className="min-[1000px]:relative">
+    <div
+      ref={rootRef}
+      className="min-[1000px]:relative"
+      // Focus moving out of the menu (button and panel), as with Tab, closes it. A blur to nowhere
+      // (a click on the page, another window) is left to the pointer handler above.
+      onBlur={(event) => {
+        const next = event.relatedTarget
+        if (next instanceof Node && !event.currentTarget.contains(next)) setOpen(false)
+      }}
+    >
       <button
         ref={buttonRef}
         type="button"
         aria-expanded={open}
         aria-controls={FEATURES_MENU_ID}
         onClick={() => setOpen((value) => !value)}
-        className="flex size-9 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-muted text-sm font-medium min-[1000px]:size-auto min-[1000px]:justify-start min-[1000px]:bg-transparent min-[1000px]:py-1.5"
+        // On phones, a 44 px hit area around the 36 px button, as the theme toggle has.
+        className="relative flex size-9 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-muted text-sm font-medium after:absolute after:-inset-1 after:content-[''] min-[1000px]:size-auto min-[1000px]:justify-start min-[1000px]:bg-transparent min-[1000px]:py-1.5 min-[1000px]:after:content-none"
       >
         <span className="hidden min-[1000px]:inline">{labels.features}</span>
         <ChevronDown

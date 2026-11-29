@@ -44,12 +44,12 @@ export type SceneOptions = {
 const viewport = (): Viewport => ({ width: window.innerWidth, height: window.innerHeight })
 
 /**
- * The public site's sticky nav: the `<header>` directly inside the `[data-site]` wrapper
- * (app/(site)/layout.tsx, components/site/marketing-nav.tsx). Its height does not depend on the
- * pull, so measuring it never feeds back. 0 when there is no such nav.
+ * The public site's sticky nav: the `[data-site-header]` header (components/site/marketing-nav.tsx)
+ * inside the `[data-site]` wrapper (app/(site)/layout.tsx). Its height does not depend on the pull,
+ * so measuring it never feeds back. 0 when there is no such nav.
  */
 function stickyNavHeight(root: HTMLElement): number {
-  const nav = root.closest('[data-site]')?.querySelector<HTMLElement>(':scope > header')
+  const nav = root.closest('[data-site]')?.querySelector<HTMLElement>('[data-site-header]')
   return nav ? nav.offsetHeight : 0
 }
 

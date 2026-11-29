@@ -3715,6 +3715,7 @@
       "language": "Language"
     },
     "footer": {
+      "navLabel": "Site map",
       "tagline": "Attendance, assignments, tests and marks for lecturers who teach across several classes and schools.",
       "columns": {
         "features": "Features",
@@ -4042,9 +4043,6 @@
     },
     "scene": {
       "shared": {
-        "projectorLabel": "The classroom projector showing a six-character check-in code and how many students have checked in",
-        "laptopLabel": "The lecturer's laptop on the live view of a test: who is working, who is away, and how many have handed in",
-        "phoneLabel": "A student's phone on the Clasync check-in screen",
         "score": "{value, number} / {max, number}",
         "rail": {
           "checkIn": {
@@ -4264,26 +4262,6 @@
             "confirmed": "Confirmed",
             "orPick": "or pick"
           },
-          "assignment": {
-            "title": "ER diagram for a library",
-            "status": "Assignment · 20 marks",
-            "from": "{name} · a photo of his page",
-            "paper": {
-              "l1": "ER diagram : Library",
-              "l2": "Book (ISBN, title, year)",
-              "l3": "Member (memberNo, name)",
-              "l4": "Loan (loanNo, date,",
-              "l5": "memberNo, ISBN)",
-              "l6": "1 member → many loans",
-              "l7": "1 loan → 1 book"
-            },
-            "readFrom": "Read from the photo",
-            "mark": "15 / 20",
-            "suggested": "Suggested",
-            "why": "Entities and keys are right. The link between Book and Author is missing, and only the loan side shows how many.",
-            "use": "Use 15",
-            "change": "or change it"
-          },
           "release": {
             "results": "Results",
             "marked": "38 of 38 marked",
@@ -4403,7 +4381,7 @@
           },
           "done": {
             "eyebrow": "Practice round done",
-              "note": "Nothing here counts toward your CA. Go again whenever you like.",
+            "note": "Nothing here counts toward your CA. Go again whenever you like.",
             "again": "Practise again"
           }
         },

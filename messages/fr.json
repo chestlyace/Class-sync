@@ -3715,6 +3715,7 @@
       "language": "Langue"
     },
     "footer": {
+      "navLabel": "Plan du site",
       "tagline": "Présences, devoirs, tests et notes pour les enseignants qui ont plusieurs classes, dans un ou plusieurs établissements.",
       "columns": {
         "features": "Fonctionnalités",
@@ -4042,9 +4043,6 @@
     },
     "scene": {
       "shared": {
-        "projectorLabel": "Le projecteur de la salle, avec un code de pointage de six caractères et le nombre d'étudiants qui ont pointé",
-        "laptopLabel": "L'ordinateur de l'enseignant sur le suivi en direct d'un test : qui compose, qui est sorti, et combien ont rendu",
-        "phoneLabel": "Le téléphone d'un étudiant sur l'écran de pointage de Clasync",
         "score": "{value, number} / {max, number}",
         "rail": {
           "checkIn": {
@@ -4264,26 +4262,6 @@
             "confirmed": "Confirmé",
             "orPick": "ou choisir"
           },
-          "assignment": {
-            "title": "Schéma entité-association d'une bibliothèque",
-            "status": "Devoir · 20 points",
-            "from": "{name} · une photo de sa page",
-            "paper": {
-              "l1": "Schéma E-A : Bibliothèque",
-              "l2": "Livre (ISBN, titre, année)",
-              "l3": "Membre (numMembre, nom)",
-              "l4": "Prêt (numPrêt, date,",
-              "l5": "numMembre, ISBN)",
-              "l6": "1 membre → plusieurs prêts",
-              "l7": "1 prêt → 1 livre"
-            },
-            "readFrom": "Lu sur la photo",
-            "mark": "15 / 20",
-            "suggested": "Suggérée",
-            "why": "Les entités et les clés sont justes. Le lien entre Livre et Auteur manque, et seul le côté prêt indique le nombre.",
-            "use": "Utiliser 15",
-            "change": "ou la modifier"
-          },
           "release": {
             "results": "Résultats",
             "marked": "38 sur 38 corrigées",
@@ -4403,7 +4381,7 @@
           },
           "done": {
             "eyebrow": "Série d'entraînement terminée",
-              "note": "Rien ici ne compte dans votre CC. Recommencez quand vous voulez.",
+            "note": "Rien ici ne compte dans votre CC. Recommencez quand vous voulez.",
             "again": "S'entraîner encore"
           }
         },

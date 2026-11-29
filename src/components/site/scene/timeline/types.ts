@@ -10,7 +10,11 @@ export type { Layout, SceneText }
  * stage (stage/els.ts). Later chapters add their elements here and in `collectStageEls`.
  */
 export type StageEls = {
-  /** The track: the scene's root, which gets `data-pinned` in pinned mode. */
+  /**
+   * The track: the scene's root. The engine sets `data-staged` on it for the staged stage layout,
+   * with `data-pinned` in pinned mode (motion allowed) or `data-frozen` for a frozen frame (reduced
+   * motion on a feature page); none of them in the still layout.
+   */
   root: HTMLElement
   stage: HTMLElement
   /** The hero slot, when the page passes one. */

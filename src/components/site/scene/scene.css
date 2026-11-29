@@ -1,11 +1,14 @@
 /* The class scene (class-scene.tsx), ported from the approved prototype with its values kept.
-   The still layout comes first (server render, no JavaScript, reduced motion); pinned mode is
-   .cs[data-pinned], set by engine.ts when motion is allowed (the prototype's .js class). Colours
-   are theme tokens from globals.css ([data-site] block).
+   The still layout comes first (server render, no JavaScript, reduced motion on the home page).
+   engine.ts then sets .cs[data-staged], the stage layout shared by two modes: pinned mode
+   (.cs[data-pinned], motion allowed; the prototype's .js class) and the frozen frame
+   (.cs[data-frozen], reduced motion on a feature page). Colours are theme tokens from globals.css
+   ([data-site] block).
    Scoping: every rule starts at the stage's own children (.cs > .stage > .scene / .caps / .seats /
-   .cue / .rail), so nothing reaches the page's hero inside .copy. This file holds the frame, the
-   hero slot and the captions; each piece has its own stylesheet beside its component in stage/
-   (projector.css, phone.css, check-in-app.css, seats.css, rail.css). */
+   .cue / .rail), so nothing reaches the page's hero inside .copy; the frozen frame's caption list
+   sits beside the stage (.cs > .caps-list). This file holds the frame, the hero slot and the
+   captions; each piece has its own stylesheet beside its component in stage/ (projector.css,
+   phone.css, check-in-app.css, seats.css, rail.css). */
 
 .cs {
   /* The app's fonts (globals.css: font-display, font-mono). */
