@@ -177,5 +177,19 @@ describe('class delegates', () => {
       await expect(createSession(ben, algo.id, { requireOnCampus: false })).rejects.toMatchObject({ code: 'FORBIDDEN' })
       expect(await isCourseDelegate(db, ben.user.id, nets.id)).toBe(true)
     })
+
+    it('a delegate removed from the class and back with the class code is a plain student', async () => {
+      const { lecturer, cls, algo, ada, ben, cy } = await setup()
+      await appointDelegate(lecturer, cls.id, ada.user.id)
+      await removeStudentFromClass(lecturer, cls.id, ada.user.id)
+      // Both seats are taken while Ada is away.
+      await appointDelegate(lecturer, cls.id, ben.user.id)
+      await appointDelegate(lecturer, cls.id, cy.user.id)
+
+      await joinClassAsStudent(ada, cls.studentCode!, 'UB1')
+      expect(await isCourseDelegate(db, ada.user.id, algo.id)).toBe(false)
+      await expect(createSession(ada, algo.id, { requireOnCampus: false })).rejects.toMatchObject({ code: 'FORBIDDEN' })
+      expect((await listClassDelegates(lecturer, cls.id)).map((d) => d.name)).toEqual(['Ben', 'Cy'])
+    })
   })
 })
