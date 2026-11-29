@@ -93,6 +93,15 @@ function readLoadHashTarget(): HTMLElement | null {
   return target
 }
 
+/**
+ * Where the page was when a pinned stage last came down, while a new run on the same stage may
+ * still follow in the same task: React Strict Mode runs a layout effect's cleanup and the effect
+ * again back to back (development), and so does a change of the effect's inputs. In between, the
+ * page is a few screens shorter, and any layout then can pull the scroll position up; the new run
+ * puts it back. Cleared at the end of the task, so a later start never jumps.
+ */
+let lastUnpin: { root: HTMLElement; y: number } | null = null
+
 /** Brings a full load's hash target back into view now that the stage is pinned (loadHashTarget). */
 function keepLoadHashInView() {
   if (loadHashTarget?.isConnected) loadHashTarget.scrollIntoView({ block: 'start', behavior: 'instant' })
@@ -211,7 +220,12 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
         root.style.setProperty('--cs-pull', `${stickyNavHeight(root)}px`)
       }
       pullUnderNav()
-      // The track has its pinned length: a full load of /#features shows the grid again.
+      // The track has its pinned length: the page goes back to where the run just before it on
+      // this stage left it (lastUnpin), and a full load of /#features shows the grid again.
+      if (lastUnpin?.root === root) {
+        window.scrollTo({ top: lastUnpin.y, behavior: 'instant' })
+        lastUnpin = null
+      }
       keepLoadHashInView()
 
       // Wide or narrow comes from the media query that matched, as the CSS does.
@@ -308,8 +322,14 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
 
     return () => {
       live = false
+      // Read while the page still has its pinned length (lastUnpin).
+      const unpin = { root, y: window.scrollY }
       for (const step of undo.reverse()) step()
       context.ignore(restoreServerState)
+      lastUnpin = unpin
+      queueMicrotask(() => {
+        if (lastUnpin === unpin) lastUnpin = null
+      })
     }
   })
 
