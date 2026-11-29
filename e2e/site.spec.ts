@@ -582,6 +582,70 @@ test.describe('feature pages', () => {
   })
 })
 
+/**
+ * The home page's feature grid is under the sticky nav, where its scroll margin puts it: in view,
+ * and its top in the band the nav covers (not thousands of px away in the pinned scene).
+ */
+async function expectGridUnderNav(page: Page) {
+  const grid = page.locator('#features')
+  await expect(grid.getByRole('heading', { level: 2, name: 'Everything a class needs.' })).toBeInViewport()
+  await expect
+    .poll(() => grid.evaluate((el) => Math.round(el.getBoundingClientRect().top)))
+    .toBeGreaterThanOrEqual(0)
+  await expect
+    .poll(() => grid.evaluate((el) => Math.round(el.getBoundingClientRect().top)))
+    .toBeLessThanOrEqual(150)
+}
+
+// The scene pins after the server's short still layout and grows the page by a few screens: the
+// scroll position a hash or Back sets must land on the pinned page.
+for (const viewport of [{ width: 1440, height: 900 }, PHONE]) {
+  test.describe(`scroll position at ${viewport.width} px`, () => {
+    test.use({ viewport })
+
+    test('a full load of /#features shows the feature grid under the nav', async ({ page }) => {
+      await page.goto('/#features')
+      await expect(page.locator('section.cs')).toHaveAttribute('data-pinned')
+      await expectGridUnderNav(page)
+    })
+
+    test('the Features breadcrumb on a feature page leads to the feature grid', async ({ page }) => {
+      await page.goto('/features/ca')
+      await expect(page.locator('section.cs')).toHaveAttribute('data-pinned')
+      await page
+        .getByRole('navigation', { name: 'Breadcrumb' })
+        .getByRole('link', { name: 'Features', exact: true })
+        .click()
+      await expect(page).toHaveURL(/\/#features$/)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(HEADLINE.en)
+      await expect(page.locator('section.cs')).toHaveAttribute('data-pinned')
+      await expectGridUnderNav(page)
+    })
+
+    test('Back from a feature page returns to where the visitor left the home page', async ({ page }) => {
+      await page.goto('/')
+      await expect(page.locator('section.cs')).toHaveAttribute('data-pinned')
+      // Late fonts refresh the scene; let that happen before the position is read.
+      await page.evaluate(async () => {
+        await document.fonts.ready
+      })
+      await page.locator('#features').evaluate((el) => el.scrollIntoView())
+      const tile = page.locator('#features a[href="/features/ca"]')
+      await tile.scrollIntoViewIfNeeded()
+      const before = await page.evaluate(() => window.scrollY)
+      expect(before).toBeGreaterThan(viewport.height)
+
+      await tile.click()
+      await expect(page).toHaveURL(/\/features\/ca$/)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(FEATURE_PAGES.ca.title)
+      await page.goBack()
+      await expect(page).toHaveURL(/\/$/)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(HEADLINE.en)
+      await expect.poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(5)
+    })
+  })
+}
+
 test.describe('phone', () => {
   test.use({ viewport: PHONE })
 

@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useLayoutEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 import { FEATURE_SLUGS } from '@/lib/site/features'
 import { trackUnits } from '@/lib/site/window'
 import { startScene } from './engine'
@@ -97,7 +97,11 @@ export function ClassScene({ window: timeWindow, hero, frozenAt }: ClassScenePro
   const hasHero = hero != null
   const underNav = hasHero
 
-  useEffect(() => {
+  // A layout effect, so the page has its pinned height before anything sets the scroll position:
+  // it runs in the same commit, before Next's scroll handling (a layout effect of the segment
+  // above, so after this one: the hash target of /#features), and on Back before the browser
+  // restores the scroll position (React commits a popstate navigation inside the event).
+  useLayoutEffect(() => {
     const root = rootRef.current
     if (!root) return
     return startScene(collectStageEls(root), {

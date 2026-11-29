@@ -52,6 +52,51 @@ function stickyNavHeight(root: HTMLElement): number {
   return nav ? nav.offsetHeight : 0
 }
 
+/**
+ * The element a full page load's URL hash points at (`/#features`), while it still says where the
+ * page should be. The browser scrolled to it in the server's short still layout, before the scene
+ * pinned and the track grew above it; `keepLoadHashInView` brings it back. Read once per document,
+ * at the first start (`undefined` until then); dropped as soon as the visitor scrolls, points or
+ * types, so a later start (a resize across 900 px, React Strict Mode's second run) never takes the
+ * page from where the visitor has taken it. Client navigations need none of this: Next scrolls to
+ * a hash after the scene has pinned (class-scene.tsx).
+ */
+let loadHashTarget: HTMLElement | null | undefined
+
+/** What a visitor does to move the page (or to leave it, which also ends the load's hash). */
+const VISITOR_INPUT = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
+
+function readLoadHashTarget(): HTMLElement | null {
+  // A reload or a Back/Forward load: the browser restores the visitor's own position instead.
+  const entry = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined
+  if (entry && entry.type !== 'navigate') return null
+  let id: string
+  try {
+    id = decodeURIComponent(location.hash.slice(1))
+  } catch {
+    return null
+  }
+  const target = id ? document.getElementById(id) : null
+  if (!target) return null
+  // Only if the page is still where the browser put it: the target at its scroll margin, or the
+  // page scrolled as far as it goes.
+  const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+  const wanted = target.getBoundingClientRect().top + window.scrollY - margin
+  const max = document.documentElement.scrollHeight - window.innerHeight
+  if (Math.abs(window.scrollY - Math.max(0, Math.min(wanted, max))) > 2) return null
+  const drop = () => {
+    loadHashTarget = null
+    for (const type of VISITOR_INPUT) window.removeEventListener(type, drop, true)
+  }
+  for (const type of VISITOR_INPUT) window.addEventListener(type, drop, { capture: true, passive: true })
+  return target
+}
+
+/** Brings a full load's hash target back into view now that the stage is pinned (loadHashTarget). */
+function keepLoadHashInView() {
+  if (loadHashTarget?.isConnected) loadHashTarget.scrollIntoView({ block: 'start', behavior: 'instant' })
+}
+
 function writeCode(els: StageEls, code: string) {
   els.codeGlyphs.forEach((g, i) => setText(g, code[i]))
   els.typedKeys.forEach((k, i) => setText(k, code[i]))
@@ -115,6 +160,8 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
   const { root } = els
   const { text } = options
   const at = (progress: number) => timeAt(options.window, progress)
+  // Before anything pins: where the browser put a full load's hash target (loadHashTarget).
+  if (loadHashTarget === undefined) loadHashTarget = readLoadHashTarget()
   const mm = gsap.matchMedia()
 
   mm.add({ wide: WIDE, narrow: NARROW }, (context, contextSafe) => {
@@ -139,6 +186,8 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
       root.style.setProperty('--cs-pull', `${stickyNavHeight(root)}px`)
     }
     pullUnderNav()
+    // The track has its pinned length: a full load of /#features shows the grid again.
+    keepLoadHashInView()
 
     // Wide or narrow comes from the media query that matched, as the CSS does.
     const layout = computeLayout(viewport(), wide)
@@ -209,7 +258,9 @@ export function startScene(els: StageEls, options: SceneOptions): () => void {
     applyState(tl.time(), els, text)
     // Late fonts change sizes the tweens measured (tap positions, the pull under the nav).
     document.fonts?.ready.then(() => {
-      if (live) ScrollTrigger.refresh()
+      if (!live) return
+      ScrollTrigger.refresh()
+      keepLoadHashInView()
     })
 
     return () => {

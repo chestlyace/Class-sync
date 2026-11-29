@@ -1,6 +1,6 @@
 import { MousePointer2 } from 'lucide-react'
 import Image from 'next/image'
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { LAPTOP_PHOTO_HEIGHT, LAPTOP_PHOTO_WIDTH, LAPTOP_SCREEN } from './laptop-geometry'
 
 /**
@@ -19,13 +19,19 @@ export function Laptop({ photo, children }: { photo: 'eager' | 'lazy' | null; ch
   const innerRef = useRef<HTMLDivElement>(null)
 
   // The drawn laptop follows its box: --k is the box's width over the photo's (prototype fitMock).
-  useEffect(() => {
+  // A layout effect, like the scene's (class-scene.tsx), so the first fit lands before the first
+  // paint. It runs before the scene's (children first), while the stage still has its still layout
+  // and the laptop no box: it only starts observing, without reading a size (that would lay out the
+  // short page before the scene pins it). The observer reports the box once the stage is laid out.
+  useLayoutEffect(() => {
     const mock = mockRef.current
     const inner = innerRef.current
     if (!mock || !inner) return
     const fit = () => inner.style.setProperty('--k', String(mock.offsetWidth / LAPTOP_PHOTO_WIDTH))
-    fit()
-    if (typeof ResizeObserver === 'undefined') return
+    if (typeof ResizeObserver === 'undefined') {
+      fit()
+      return
+    }
     const observer = new ResizeObserver(fit)
     observer.observe(mock)
     return () => observer.disconnect()
