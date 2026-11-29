@@ -49,6 +49,9 @@ export function Laptop({ photo, children }: { photo: 'eager' | 'lazy' | null; ch
               height={LAPTOP_PHOTO_HEIGHT}
               alt=""
               loading={photo}
+              // Served as the file itself: it is a 26 KB webp already, and on Heroku the image
+              // optimizer answers 500 for it ("internal response is invalid").
+              unoptimized
               draggable={false}
             />
           )}
