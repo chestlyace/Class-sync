@@ -17,9 +17,9 @@ export async function SiteFooter() {
       key: 'product',
       links: [
         { href: '/#features', label: t('features') },
-        { href: '/#assistant', label: t('assistant') },
-        { href: '/#how', label: t('how') },
-        { href: '/#faq', label: t('faq') },
+        { href: '/features/assistant', label: t('assistant') },
+        { href: '/features/attendance', label: t('how') },
+        { href: '/questions', label: t('faq') },
         { href: '/changelog', label: t('changelog') },
       ],
     },

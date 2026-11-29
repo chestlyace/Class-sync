@@ -1,0 +1,97 @@
+/* Small pieces of the app's own interface drawn on the scene's screens (the laptop's views) and on
+   the cards that travel over the stage (card.css): labels, chips, the confirm button, the mark
+   picker. Part of the class scene: see scene.css. Sizes are in em, so each screen scales them. */
+
+.cs > .stage > :is(.scene, .ac-gate) .mono-l {
+  font-family: var(--mono);
+  font-size: 0.74em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--site-screen-muted);
+}
+.cs > .stage > :is(.scene, .ac-gate) .mv-chip {
+  padding: 0.15em 0.7em;
+  border-radius: 999px;
+  background: var(--site-chip-bg);
+  color: var(--site-chip-ink);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.cs > .stage > :is(.scene, .ac-gate) .mv-chip.good {
+  background: var(--site-ok-bg);
+  color: var(--site-ok-ink);
+}
+.cs > .stage > :is(.scene, .ac-gate) .mv-chip.bad {
+  background: var(--site-bad-bg);
+  color: var(--site-bad-ink);
+}
+.cs > .stage > :is(.scene, .ac-gate) .mv-confirm {
+  display: inline-flex;
+  align-items: center;
+  height: 2.7em;
+  padding: 0 1.3em;
+  border-radius: 999px;
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+.cs > .stage > :is(.scene, .ac-gate) .mv-confirm.done {
+  background: var(--site-ok-bg);
+  color: var(--site-ok-ink);
+}
+.cs > .stage > :is(.scene, .ac-gate) .mv-or {
+  font-size: 0.85em;
+  color: var(--site-screen-muted);
+  white-space: nowrap;
+}
+.cs > .stage > :is(.scene, .ac-gate) .mv-picks {
+  display: flex;
+  gap: 0.3em;
+}
+.cs > .stage > :is(.scene, .ac-gate) .mv-picks i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.05em;
+  height: 2.05em;
+  border: 1px solid var(--site-screen-line);
+  border-radius: 50%;
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 0.9em;
+  font-weight: 600;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+.cs > .stage > :is(.scene, .ac-gate) .mv-picks i.sel {
+  background: var(--site-screen-ink);
+  border-color: var(--site-screen-ink);
+  color: var(--site-screen);
+}
+/* A button on the laptop's later screens (Export to Excel, Turn into practice, Start catch-up);
+   .done once pressed. */
+.cs > .stage > :is(.scene, .ac-gate) .cv-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 2.4em;
+  padding: 0 1.2em;
+  border-radius: 999px;
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+.cs > .stage > :is(.scene, .ac-gate) .cv-btn.done {
+  background: var(--site-ok-bg);
+  color: var(--site-ok-ink);
+}

@@ -1,0 +1,70 @@
+/* The link between the phone and the laptop (wire.tsx). Part of the class scene: see scene.css.
+   Staged and wide only. */
+
+.cs > .stage > .scene > .wire,
+.cs > .stage > .scene > .wire-tag {
+  display: none;
+}
+.cs[data-staged] > .stage > .scene > .wire {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cs[data-staged] > .stage > .scene > .wire-tag {
+  display: block;
+}
+.cs > .stage > .scene .wire-base {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke 300ms ease;
+}
+.cs > .stage > .scene .wire.off .wire-base {
+  stroke: var(--site-warn-line);
+}
+/* The pulse: only shown while applyState marks it live, so it never lingers. */
+.cs > .stage > .scene .wire-pulse {
+  display: none;
+  fill: none;
+  stroke: var(--site-accent-text);
+  stroke-width: 3.5;
+  stroke-dasharray: 0.09 4;
+  stroke-dashoffset: 0.3;
+}
+.cs > .stage > .scene .wire-pulse.live {
+  display: inline;
+}
+.cs > .stage > .scene .wire-tag {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--site-warn-bg);
+  color: var(--site-warn-ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  transition:
+    opacity 250ms ease,
+    transform 300ms var(--ease-out);
+}
+.cs > .stage > .scene .wire-tag.on {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 899.98px) {
+  .cs[data-staged] > .stage > .scene > .wire,
+  .cs[data-staged] > .stage > .scene > .wire-tag {
+    display: none;
+  }
+}

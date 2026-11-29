@@ -1,0 +1,104 @@
+/* The lecturer's laptop (laptop.tsx): the photo, the live screen mapped onto it, the cursor, the
+   dark screen and the sheen. Part of the class scene: see scene.css. The laptop comes in with the
+   test; the still layout (the check-in still) does not show it. */
+
+.cs > .stage > .scene > .laptop {
+  display: none;
+}
+.cs[data-staged] > .stage > .scene > .laptop {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(320px, min(58vw, calc((100vh - 290px) * 1.608)), 840px);
+  max-width: 100%;
+  will-change: transform;
+}
+.cs > .stage > .scene .mock {
+  position: relative;
+  aspect-ratio: 976 / 607;
+}
+/* Drawn at the photo's size, scaled to the box (--k, set by laptop.tsx). */
+.cs > .stage > .scene .mock-in {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 976px;
+  height: 607px;
+  transform-origin: 0 0;
+  transform: scale(var(--k, 0.5));
+}
+.cs > .stage > .scene .mock-in img {
+  display: block;
+  width: 976px;
+  height: 607px;
+  max-width: none;
+  user-select: none;
+}
+/* The screen's design size; its matrix3d (inline) maps it onto the photo's screen. */
+.cs > .stage > .scene .lscreen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 350px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  border-radius: 9px;
+  outline: 1px solid transparent;
+  color: var(--site-screen-ink);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.cs > .stage > .scene .ldark {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--site-laptop-off);
+  opacity: 0;
+  pointer-events: none;
+}
+.cs > .stage > .scene .lsheen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(
+    118deg,
+    transparent 38%,
+    color-mix(in srgb, var(--site-screen) 16%, transparent) 50%,
+    transparent 62%
+  );
+  pointer-events: none;
+}
+/* The lecturer's cursor: only shown while applyState marks it live, so it never lingers. */
+.cs > .stage > .scene .cursor {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  top: 0;
+  display: none;
+  width: 1.9em;
+  height: 1.9em;
+  fill: var(--site-screen-ink);
+  stroke: var(--site-screen);
+  stroke-linejoin: round;
+  visibility: hidden;
+  pointer-events: none;
+}
+.cs > .stage > .scene .cursor.live {
+  display: block;
+}
+
+@media (max-width: 899.98px) {
+  .cs[data-staged] > .stage > .scene > .laptop {
+    width: 130vw;
+    max-width: none;
+  }
+  .cs > .stage > .scene .lscreen {
+    font-size: 21px;
+  }
+  /* What the laptop's screens leave out on a phone. */
+  .cs > .stage > .scene .hide-n {
+    display: none !important;
+  }
+}
