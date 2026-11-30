@@ -4553,5 +4553,23 @@
       "toDark": "Switch to dark mode",
       "toLight": "Switch to light mode"
     }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "description": "Assignments, marks, class changes and new notes, newest first.",
+    "bell": "Notifications",
+    "bellUnread": "Notifications, {count} unread",
+    "unread": "Unread:",
+    "markAllRead": "Mark all read",
+    "seeAll": "See all",
+    "empty": "Nothing new. Assignments, marks and class changes will show up here.",
+    "noOlder": "No older notifications.",
+    "pages": "More notifications",
+    "newest": "Newest",
+    "showOlder": "Show older",
+    "grouped": {
+      "notesAdded": "New notes were added.",
+      "topicReleased": "New revision topics were released."
+    }
   }
 }
