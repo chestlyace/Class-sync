@@ -26,6 +26,7 @@ const CONFLICT_REASONS = {
   started: 'started',
   not_started: 'notStarted',
   not_ended: 'notEnded',
+  not_handed_in: 'notHandedIn',
   test_over: 'testOver',
   is_catch_up: 'isCatchUp',
 } as const
