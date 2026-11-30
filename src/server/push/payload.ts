@@ -54,6 +54,21 @@ export type PushVars = {
   /** The day a class moved to, or a make-up is on. */
   newDay?: Date
   room?: string | null
+  /** The course the notification is about: its inbox item is removed with the course. */
+  courseId?: string
+  /** The class it is about, when there is no course (e.g. a colleague joined the class). */
+  classId?: string
+}
+
+/**
+ * The variables each payload was built from, for the in-app inbox (which renders them again in the
+ * reader's language). A WeakMap keeps them off the payload itself, so they are never sent to devices.
+ */
+const varsByPayload = new WeakMap<PushPayload, PushVars>()
+
+/** The variables `pushPayload` built this payload from; undefined for a payload built by hand. */
+export function pushVarsOf(payload: PushPayload): PushVars | undefined {
+  return varsByPayload.get(payload)
 }
 
 const VAR_MAX = 150
@@ -122,5 +137,7 @@ export function pushPayload(kind: PushKind, locale: Locale, vars: PushVars): Pus
       : kind === 'colleagueJoinedClass'
         ? singleLine(vars.className)
         : singleLine(vars.courseTitle)
-  return { title, body, url: vars.url, tag: vars.tag, kind }
+  const payload: PushPayload = { title, body, url: vars.url, tag: vars.tag, kind }
+  varsByPayload.set(payload, vars)
+  return payload
 }
