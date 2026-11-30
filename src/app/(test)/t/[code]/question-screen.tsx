@@ -59,6 +59,8 @@ export function QuestionScreen({
   const tc = useTranslations('common')
   const locale = useLocale()
   const [confirming, setConfirming] = useState(false)
+  // Ticked by the student in the dialog before Hand in works; cleared each time the dialog opens.
+  const [sure, setSure] = useState(false)
   const q = paper[Math.min(index, paper.length - 1)]
   const last = index >= paper.length - 1
   const answer = answers[q.id]
@@ -173,13 +175,16 @@ export function QuestionScreen({
 
       {!timeUp && (
         <Dialog open={confirming} onOpenChange={setConfirming}>
+          {/* Set apart from Previous / Next and never the filled button, so a tap meant for Next
+              (greyed out on the last question) does not land on it. */}
           <Button
             type="button"
             size="lg"
-            variant={last ? 'default' : 'outline'}
-            className="w-full"
+            variant="outline"
+            className="mt-4 w-full"
             onClick={() => {
               onHandInOpen()
+              setSure(false)
               setConfirming(true)
             }}
           >
@@ -193,6 +198,15 @@ export function QuestionScreen({
                 {unanswered === 0 ? t('handInAll') : t('handInUnanswered', { count: unanswered })} {t('handInFinal')}
               </DialogDescription>
             </DialogHeader>
+            <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl border p-3 text-sm font-medium has-checked:border-primary has-checked:bg-primary/5">
+              <input
+                type="checkbox"
+                checked={sure}
+                onChange={(e) => setSure(e.target.checked)}
+                className="mt-0.5 size-5 shrink-0 accent-primary"
+              />
+              {t('handInSure')}
+            </label>
             {handInProblem && (
               <p role="alert" className="text-sm text-destructive">
                 {handInProblem === 'offline' ? t('handInOffline') : t('handInFailed')}
@@ -207,7 +221,7 @@ export function QuestionScreen({
               <Button
                 type="button"
                 size="lg"
-                disabled={handingIn}
+                disabled={handingIn || !sure}
                 onClick={async () => {
                   if (await onHandIn()) setConfirming(false)
                 }}
