@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { joinClassAsLecturer } from '@/server/classes/service'
 import type { Db } from '@/server/db'
 import { notification, pushSubscription } from '@/server/db/schema'
+import { setEmailDbForTests } from '@/server/email/db'
 import { setAfterResponseForTests } from '@/server/lib/after-response'
 import { setupNotes } from '@/server/notes/test-support'
 import { pushClassCancelled, pushClassReinstated } from '@/server/push/course-events'
@@ -27,12 +28,16 @@ beforeEach(async () => {
   setAfterResponseForTests((task) => {
     pending.push(task())
   })
+  // queuePush calls sendPush without a db: point its default connection at this test database.
+  // Set after setupNotes, whose own colleague-joined push must not land in the inbox.
+  setEmailDbForTests(db)
   vi.stubEnv('NEXT_PUBLIC_VAPID_PUBLIC_KEY', '')
   vi.stubEnv('VAPID_PRIVATE_KEY', '')
 }, 120_000)
 
 afterEach(() => {
   setAfterResponseForTests(null)
+  setEmailDbForTests(null)
   setPushClientForTests(null)
   vi.unstubAllEnvs()
   vi.restoreAllMocks()

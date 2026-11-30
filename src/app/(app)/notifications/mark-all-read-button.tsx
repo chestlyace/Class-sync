@@ -11,7 +11,15 @@ export function MarkAllReadButton() {
   const t = useTranslations('notifications')
   const [pending, start] = useTransition()
   return (
-    <Button type="button" variant="outline" pending={pending} onClick={() => start(async () => void (await markAllReadAction()))}>
+    <Button type="button" variant="outline" pending={pending} onClick={() =>
+        start(async () => {
+          try {
+            await markAllReadAction()
+          } catch {
+            // A failed request leaves everything as it was.
+          }
+        })
+      }>
       <CheckCheck aria-hidden="true" data-icon="inline-start" />
       {t('markAllRead')}
     </Button>

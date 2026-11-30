@@ -3,8 +3,9 @@
 import { Bell } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
-import { useTransition } from 'react'
-import { markAllReadAction } from '@/app/(app)/notifications/actions'
+import { usePathname } from 'next/navigation'
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
+import { inboxSummaryAction, markAllReadAction } from '@/app/(app)/notifications/actions'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -38,10 +39,35 @@ function Count({ unread }: { unread: number }) {
  * The inbox bell in the nav. From `sm` up it opens the latest items in a menu; on phones it is a
  * plain link to /notifications, where a menu would be cramped.
  */
-export function NotificationBell({ unread, entries }: { unread: number; entries: InboxEntry[] }) {
+export function NotificationBell(props: { unread: number; entries: InboxEntry[] }) {
   const t = useTranslations('notifications')
   const { open } = useOpenNotification()
   const [marking, startMarking] = useTransition()
+  // The layout renders the first values; it doesn't re-render on client navigation, so the bell
+  // fetches its own on each page change and when its menu opens.
+  const [summary, setSummary] = useState(props)
+  // New values from the server (a full render after an action revalidated the layout) win.
+  const [fromServer, setFromServer] = useState(props)
+  if (props.unread !== fromServer.unread || props.entries !== fromServer.entries) {
+    setFromServer(props)
+    setSummary(props)
+  }
+  const refresh = useCallback(async () => {
+    try {
+      const result = await inboxSummaryAction()
+      if (result.ok) setSummary(result.data)
+    } catch {
+      // Keep what is shown; the next navigation tries again.
+    }
+  }, [])
+  const pathname = usePathname()
+  const firstPath = useRef(pathname)
+  useEffect(() => {
+    if (pathname === firstPath.current) return
+    firstPath.current = pathname
+    void refresh()
+  }, [pathname, refresh])
+  const { unread, entries } = summary
   const label = unread > 0 ? t('bellUnread', { count: unread }) : t('bell')
   return (
     <>
@@ -49,7 +75,7 @@ export function NotificationBell({ unread, entries }: { unread: number; entries:
         <Bell aria-hidden="true" className="size-5" />
         <Count unread={unread} />
       </Link>
-      <DropdownMenu modal={false}>
+      <DropdownMenu modal={false} onOpenChange={(isOpen) => isOpen && void refresh()}>
         <DropdownMenuTrigger asChild>
           <button type="button" aria-label={label} className={cn(iconButton, 'max-sm:hidden')}>
             <Bell aria-hidden="true" className="size-5" />
@@ -65,7 +91,16 @@ export function NotificationBell({ unread, entries }: { unread: number; entries:
                 variant="ghost"
                 size="xs"
                 pending={marking}
-                onClick={() => startMarking(async () => void (await markAllReadAction()))}
+                onClick={() =>
+                  startMarking(async () => {
+                    try {
+                      await markAllReadAction()
+                    } catch {
+                      // Nothing changes; the count stays as it was.
+                    }
+                    await refresh()
+                  })
+                }
               >
                 {t('markAllRead')}
               </Button>

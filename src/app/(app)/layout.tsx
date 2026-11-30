@@ -10,10 +10,7 @@ import { isAdmin } from '@/server/core/admin'
 import { isVerificationPending } from '@/server/core/guards'
 import { listSeenGuides } from '@/server/guides/service'
 import { listNotifications, unreadCount } from '@/server/notifications/service'
-import { toEntries } from './notifications/entries'
-
-/** How many of the latest inbox items the bell's menu shows. */
-const NAV_INBOX_ITEMS = 8
+import { NAV_INBOX_ITEMS, toEntries } from './notifications/entries'
 
 /** Signed-in area: pill nav, phone bottom nav, the verification banner when needed, and the in-app guides. */
 export default async function AppLayout({ children }: LayoutProps<'/'>) {

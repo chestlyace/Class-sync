@@ -4556,7 +4556,7 @@
   },
   "notifications": {
     "title": "Notifications",
-    "description": "Devoirs, notes, changements de cours et nouveaux supports, du plus récent au plus ancien.",
+    "description": "Devoirs, résultats, changements de cours et nouvelles notes de cours, du plus récent au plus ancien.",
     "bell": "Notifications",
     "bellUnread": "Notifications, {count} non lues",
     "unread": "Non lu :",
@@ -4568,7 +4568,7 @@
     "newest": "Plus récentes",
     "showOlder": "Plus anciennes",
     "grouped": {
-      "notesAdded": "De nouvelles notes ont été ajoutées.",
+      "notesAdded": "De nouvelles notes de cours ont été ajoutées.",
       "topicReleased": "De nouveaux sujets de révision ont été publiés."
     }
   }
