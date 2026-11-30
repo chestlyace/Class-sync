@@ -5,7 +5,7 @@ import { courseTest, testAnswer, testPracticeOutcome } from '@/server/db/schema'
 import { createTestDb } from '@/test/db'
 import { ctxFor, makeUser } from '@/test/factories'
 import { at, clearMarkingData, insertStartedTest, joinTest, putAnswer, setClock, setupCourse } from '@/test/marking-fixture'
-import { getReviewAccess, getTestPracticePaper, getTestReview, recordTestPracticeOutcomes } from './review'
+import { getReviewAccess, getStudentPaper, getTestPracticePaper, getTestReview, recordTestPracticeOutcomes } from './review'
 
 vi.mock('@/server/push/send', () => ({
   sendPush: vi.fn(async () => ({ sent: 0, skipped: 0, failed: 0, removed: 0 })),
@@ -152,6 +152,31 @@ describe('reviewing a released test', () => {
       code: 'CONFLICT',
       details: { reason: 'waiting_results' },
     })
+  })
+
+  it("gives the lecturer a student's paper with their name, the same answers as the student's own review", async () => {
+    const s = await released()
+    const paper = await getStudentPaper(s.lecturer, s.test.id, s.alice.user.id)
+    expect(paper).toMatchObject({ courseId: s.bio.id, studentId: s.alice.user.id, name: 'Alice', joined: true, score: 7.5 })
+    expect(paper).toEqual({ ...(await getTestReview(s.alice, s.test.id)), courseId: s.bio.id, studentId: s.alice.user.id, name: 'Alice', matricule: 'UB1' })
+    // Review switched off for students: the lecturer still sees the paper.
+    await db.update(courseTest).set({ studentsCanReview: false }).where(eq(courseTest.id, s.test.id))
+    expect((await getStudentPaper(s.lecturer, s.test.id, s.dave.user.id)).joined).toBe(false)
+  })
+
+  it("refuses a student's paper before results are out, to anyone but the test's lecturer, and off the roster", async () => {
+    const c = await setupCourse(db)
+    const t = await insertStartedTest(db, c.lecturer, c.bio.id)
+    setClock(at(40)) // ended, short answers not released
+    await expect(getStudentPaper(c.lecturer, t.test.id, c.alice.user.id)).rejects.toMatchObject({
+      code: 'CONFLICT',
+      details: { reason: 'not_released' },
+    })
+    await release(t.test.id)
+    await expect(getStudentPaper(c.colleague, t.test.id, c.alice.user.id)).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    await expect(getStudentPaper(c.alice, t.test.id, c.alice.user.id)).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    const outsider = await makeUser(db, { role: 'student', name: 'Eve' })
+    await expect(getStudentPaper(c.lecturer, t.test.id, outsider.id)).rejects.toMatchObject({ code: 'NOT_FOUND' })
   })
 
   it('gives a practice paper with every question, the right option and the guide', async () => {
