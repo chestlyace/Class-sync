@@ -1725,6 +1725,12 @@
         "letBackIn": "Laisser revenir",
         "letBackInLabel": "Laisser revenir {name}",
         "lettingIn": "Réouverture…",
+        "reopenHandIn": "Rouvrir",
+        "reopenHandInLabel": "Rouvrir la copie de {name}",
+        "reopenHandInTitle": "Rouvrir la copie de {name} ?",
+        "reopenHandInBody": "À utiliser seulement si l'étudiant a rendu sa copie par erreur. Ses réponses sont gardées et l'heure de fin ne change pas.",
+        "reopenHandInNote": "Demandez à l'étudiant de recharger la page du test pour continuer, puis de rendre à nouveau.",
+        "reopenHandInConfirm": "Rouvrir",
         "log": {
           "title": "{name} : journal",
           "description": "Sorties, arrêts et réouvertures, du plus ancien au plus récent. Heures dans le fuseau horaire de l'école.",
@@ -1783,6 +1789,7 @@
         "started": "Le test a commencé : il ne peut plus être modifié ni supprimé.",
         "notStarted": "Le test n'a pas encore commencé.",
         "notEnded": "Cet étudiant n'a pas été arrêté pour sortie.",
+        "notHandedIn": "Cet étudiant n'a pas rendu sa copie.",
         "testOver": "Le test est terminé : personne ne peut plus revenir.",
         "isCatchUp": "Un rattrapage compte comme le test qu'il rattrape : changez-le sur ce test."
       },
