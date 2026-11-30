@@ -300,7 +300,7 @@ describe('CA service', () => {
     expect(rowOf(rows, alice)).toMatchObject({ name: 'Alice', matricule: 'UB1' })
 
     const mine = await getMyCa(alice, algo.id)
-    expect(mine).toEqual({ settings: DEFAULT_SETTINGS, result: rows[0].result, missingWork: 0 })
+    expect(mine).toEqual({ settings: DEFAULT_SETTINGS, result: rows[0].result, missingWork: 0, tests: [] })
   })
 
   it("a late joiner's sessions from before they joined (not_enrolled) don't count", async () => {
@@ -749,7 +749,7 @@ describe('CA service', () => {
 
     const { rows } = await getCourseCa(lecturer, algo.id)
     const mine = await getMyCa(alice, algo.id)
-    expect(Object.keys(mine).sort()).toEqual(['missingWork', 'result', 'settings'])
+    expect(Object.keys(mine).sort()).toEqual(['missingWork', 'result', 'settings', 'tests'])
     expect(mine.result).toEqual(rowOf(rows, alice).result)
     expect(mine.result).not.toEqual(rowOf(rows, bob).result)
     expect((await getMyCa(bob, algo.id)).result).toEqual(rowOf(rows, bob).result)
@@ -846,6 +846,36 @@ describe('CA service', () => {
       { key: 'tests', id: `tests:${ca2}`, name: 'CA 2', points: 6, ratio: 1, score: 6, status: 'scored' },
     ])
     expect((await getMyCa(alice, algo.id)).result).toEqual(rowOf(rows, alice).result)
+  })
+
+  it("getMyCa lists the tests in each CA with the student's mark and whether best N keeps it", async () => {
+    const { lecturer, algo, alice } = await setup()
+    const saved = await updateCaSettings(lecturer, algo.id, {
+      ...DEFAULT_SETTINGS,
+      assignmentPoints: 10,
+      groups: [
+        { id: null, name: 'CA 1', points: 4, bestOf: 1 },
+        { id: null, name: 'CA 2', points: 6, bestOf: null },
+      ],
+    })
+    const [ca1, ca2] = saved.groups.map((g) => g.id!)
+    const missed = await givenTest(lecturer, algo.id, { mcqOnly: true, title: 'Quiz 1', caGroupId: ca1 })
+    const best = await givenTest(lecturer, algo.id, { mcqOnly: true, title: 'Quiz 2', caGroupId: ca1 })
+    const other = await givenTest(lecturer, algo.id, { mcqOnly: true, title: 'Quiz 3', caGroupId: ca2 })
+    await sit(missed, alice, { mcq: 'wrong' })
+    await sit(best, alice, { mcq: 'right' })
+    await sit(other, alice, { mcq: 'wrong' })
+    for (const t of [missed, best, other]) await finish(lecturer, t)
+
+    const mine = await getMyCa(alice, algo.id)
+    const line = (title: string) => mine.tests.find((t) => t.title === title)
+    expect(mine.tests).toHaveLength(3)
+    // CA 1 keeps its best test only; CA 2 has no best N, so every test counts, a 0 included.
+    expect(line('Quiz 1')).toMatchObject({ groupId: ca1, score: 0, counted: false, catchUp: false })
+    expect(line('Quiz 2')).toMatchObject({ groupId: ca1, counted: true })
+    expect(line('Quiz 2')!.score).toBe(line('Quiz 2')!.outOf)
+    expect(line('Quiz 3')).toMatchObject({ groupId: ca2, score: 0, counted: true })
+    expect(mine.result.components.find((c) => c.id === `tests:${ca1}`)).toMatchObject({ ratio: 1, score: 4 })
   })
 
   it("a named CA with no counting test hasn't started; removing it moves its tests to the first", async () => {

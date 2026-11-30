@@ -3,6 +3,7 @@
 import {
   ArrowDown,
   ArrowUp,
+  Download,
   Ellipsis,
   Eye,
   EyeOff,
@@ -43,6 +44,7 @@ import { Field, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import type { ActionResult } from '@/lib/action-result'
+import { displayKind } from '@/lib/file-display'
 import { formatFileSize } from '@/lib/file-size'
 import { formString } from '@/lib/form-data'
 import { submitWith } from '@/lib/form-submit'
@@ -505,8 +507,25 @@ function ItemRow({
           {text}
         </Link>
       ) : (
-        <a href={`${base}/open`} target="_blank" rel="noopener" className={linkClass}>
+        <a
+          href={`${base}/open`}
+          // PDFs and JPEG/PNG/WebP open in a new tab; Word, PowerPoint and HEIC download in place.
+          {...(item.kind === 'link' || (item.file && displayKind(item.file.mimeType) !== 'download')
+            ? { target: '_blank', rel: 'noopener' }
+            : {})}
+          className={linkClass}
+        >
           {text}
+        </a>
+      )}
+      {item.kind === 'file' && (
+        <a
+          href={`${base}/open?download=1`}
+          aria-label={t('download', { title: item.title })}
+          title={t('downloadShort')}
+          className={cn(buttonVariants({ variant: 'ghost', size: 'icon-lg' }), 'shrink-0')}
+        >
+          <Download aria-hidden="true" />
         </a>
       )}
       <Pill tone={item.kind === 'note' ? 'note' : 'neutral'}>{t(`kind.${item.kind}`)}</Pill>

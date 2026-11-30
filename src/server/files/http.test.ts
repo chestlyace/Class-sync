@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AppError } from '@/server/core/errors'
-import { contentDisposition, errorResponse, fileResponse } from './http'
+import { contentDisposition, errorResponse, fileResponse, wantsDownload } from './http'
 
 describe('contentDisposition', () => {
   it('gives an ASCII fallback and an RFC 5987 UTF-8 name', () => {
@@ -44,9 +44,36 @@ describe('fileResponse', () => {
     }
   })
 
+  it('honours inline only for PDFs and JPEG/PNG/WebP; HTML, SVG, Word and HEIC are always attachments', () => {
+    for (const mimeType of ['application/pdf', 'image/jpeg', 'image/png', 'image/webp']) {
+      const res = fileResponse({ info: { ...pdf, mimeType }, stream: new ReadableStream(), inline: true, confirmed: true })
+      expect(res.headers.get('content-disposition'), mimeType).toMatch(/^inline;/)
+    }
+    for (const mimeType of ['text/html', 'image/svg+xml', 'application/msword', 'image/heic']) {
+      const res = fileResponse({ info: { ...pdf, mimeType }, stream: new ReadableStream(), inline: true, confirmed: true })
+      expect(res.headers.get('content-disposition'), mimeType).toMatch(/^attachment;/)
+      expect(res.headers.get('x-content-type-options')).toBe('nosniff')
+    }
+  })
+
+  it('a PDF asked for as a download is an attachment', () => {
+    const res = fileResponse({ info: pdf, stream: new ReadableStream(), inline: false, confirmed: true })
+    expect(res.headers.get('content-disposition')).toMatch(/^attachment;/)
+  })
+
   it('omits Content-Length for an unconfirmed file', () => {
     const res = fileResponse({ info: pdf, stream: new ReadableStream(), inline: true, confirmed: false })
     expect(res.headers.get('content-length')).toBeNull()
+  })
+})
+
+describe('wantsDownload', () => {
+  it('is true only for ?download=1', () => {
+    const at = (q: string) => wantsDownload(new Request(`http://x.test/api/files/f${q}`))
+    expect(at('?download=1')).toBe(true)
+    expect(at('')).toBe(false)
+    expect(at('?download=0')).toBe(false)
+    expect(at('?download=true')).toBe(false)
   })
 })
 

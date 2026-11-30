@@ -261,6 +261,7 @@ test('a test run with offline answers, leaving and letting back in, end to end',
       await alice.getByRole('button', { name: 'Hand in', exact: true }).click()
       const dialog = alice.getByRole('dialog')
       await expect(dialog).toContainText('You have answered every question.')
+      await dialog.getByRole('checkbox', { name: "I've finished and want to hand in my answers." }).check()
       await dialog.getByRole('button', { name: 'Hand in', exact: true }).click()
       await expect(alice.getByText('6 / 6', { exact: true })).toBeVisible()
       await expect(alice.getByText('3 of 3 right', { exact: true })).toBeVisible()
