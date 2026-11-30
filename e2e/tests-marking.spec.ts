@@ -60,6 +60,7 @@ async function handIn(page: Page, dialogText: string) {
   await page.getByRole('button', { name: 'Hand in', exact: true }).click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toContainText(dialogText)
+  await dialog.getByRole('checkbox', { name: "I've finished and want to hand in my answers." }).check()
   await dialog.getByRole('button', { name: 'Hand in', exact: true }).click()
   await expect(page.getByText('Handed in. Your result comes when your lecturer releases it.', { exact: true })).toBeVisible()
 }

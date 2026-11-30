@@ -1868,6 +1868,7 @@
         "handInAll": "Vous avez répondu à toutes les questions.",
         "handInUnanswered": "{count, plural, one {# question est encore sans réponse.} other {# questions sont encore sans réponse.}}",
         "handInFinal": "Vous ne pourrez plus modifier vos réponses après les avoir remises.",
+        "handInSure": "J'ai terminé et je veux remettre mes réponses.",
         "handingIn": "Remise en cours…",
         "handInOffline": "Pas de connexion. Vos réponses sont enregistrées sur cet appareil ; remettez-les à nouveau quand la connexion revient.",
         "handInFailed": "Impossible de remettre vos réponses. Elles sont enregistrées sur cet appareil ; veuillez réessayer."

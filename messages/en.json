@@ -1868,6 +1868,7 @@
         "handInAll": "You have answered every question.",
         "handInUnanswered": "{count, plural, one {# question is} other {# questions are}} still unanswered.",
         "handInFinal": "You can't change your answers after handing in.",
+        "handInSure": "I've finished and want to hand in my answers.",
         "handingIn": "Handing in…",
         "handInOffline": "No connection. Your answers are saved on this device; hand in again once you are back online.",
         "handInFailed": "We couldn't hand in your answers. They are saved on this device; please try again."
