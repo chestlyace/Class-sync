@@ -34,8 +34,8 @@ afterEach(() => {
   current = null
 })
 
-const open = (courseId: string, resourceId: string) =>
-  GET(new Request(`${APP}/courses/${courseId}/notes/${resourceId}/open`), {
+const open = (courseId: string, resourceId: string, query = '') =>
+  GET(new Request(`${APP}/courses/${courseId}/notes/${resourceId}/open${query}`), {
     params: Promise.resolve({ courseId, resourceId }),
   })
 
@@ -55,7 +55,27 @@ describe('GET /courses/[courseId]/notes/[resourceId]/open', () => {
     current = fx.alice
     const res = await open(fx.courseA, f.id)
     expect(res.status).toBe(302)
-    expect(new URL(res.headers.get('location')!, APP).pathname).toBe(`/api/files/${fileId}`)
+    const location = new URL(res.headers.get('location')!, APP)
+    expect(location.pathname).toBe(`/api/files/${fileId}`)
+    expect(location.search).toBe('')
+  })
+
+  it('passes ?download=1 on to the file route (links ignore it)', async () => {
+    const fileId = await insertResourceFile(db, fx.lecturer)
+    const f = await createFileItem(fx.lecturer, { courseId: fx.courseA, topicId: fx.topicA, title: 'Slides', fileId })
+    const l = await createLink(fx.lecturer, { courseId: fx.courseA, topicId: fx.topicA, title: 'Site', url: 'https://www.example.org/a' })
+    current = fx.alice
+    const res = await open(fx.courseA, f.id, '?download=1')
+    expect(res.status).toBe(302)
+    const location = new URL(res.headers.get('location')!, APP)
+    expect(location.pathname).toBe(`/api/files/${fileId}`)
+    expect(location.searchParams.get('download')).toBe('1')
+    expect((await open(fx.courseA, l.id, '?download=1')).headers.get('location')).toBe('https://www.example.org/a')
+  })
+
+  it('a forbidden download is still 403', async () => {
+    current = fx.alice
+    expect((await open(fx.courseA, crypto.randomUUID(), '?download=1')).status).toBe(403)
   })
 
   it('answers 403 for a note, a hidden topic and an unknown item, saying nothing more', async () => {

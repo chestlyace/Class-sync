@@ -1,4 +1,4 @@
-import { ArrowLeft, ExternalLink, File, FileText, Search, SquareCheck, X } from 'lucide-react'
+import { ArrowLeft, Download, ExternalLink, File, FileText, Search, SquareCheck, X } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import Form from 'next/form'
 import Link from 'next/link'
@@ -7,7 +7,9 @@ import { SearchSubmit } from '@/components/search-submit'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import { DEFAULT_LOCALE, isLocale } from '@/i18n/locale'
+import { displayKind } from '@/lib/file-display'
 import { formatFileSize } from '@/lib/file-size'
+import { cn } from '@/lib/utils'
 import type { FileInfo } from '@/server/files/service'
 import type { getCourseNotes, NoteItem } from '@/server/notes/read'
 
@@ -111,8 +113,10 @@ export async function StudentNotes({
                     </>
                   )
                   const base = `${courseHref}/notes/${encodeURIComponent(item.id)}`
+                  // PDFs and JPEG/PNG/WebP open in a new tab; Word, PowerPoint and HEIC download in place.
+                  const viewable = item.kind === 'link' || (item.file !== null && displayKind(item.file.mimeType) !== 'download')
                   return (
-                    <li key={item.id}>
+                    <li key={item.id} className={item.kind === 'file' ? 'flex items-center' : undefined}>
                       {item.kind === 'note' ? (
                         <Link href={base} className={ROW}>
                           {inner}
@@ -120,17 +124,26 @@ export async function StudentNotes({
                       ) : (
                         <a
                           href={`${base}/open`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={t(item.kind === 'file' ? 'openFile' : 'openLink', {
+                          {...(viewable ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                          aria-label={t(item.kind === 'link' ? 'openLink' : viewable ? 'openFile' : 'downloadFileRow', {
                             title: item.title,
                             isNew: String(item.isNew),
                             hasMeta: String(meta(item) !== ''),
                             meta: meta(item),
                           })}
-                          className={ROW}
+                          className={item.kind === 'file' ? cn(ROW, 'min-w-0 flex-1') : ROW}
                         >
                           {inner}
+                        </a>
+                      )}
+                      {item.kind === 'file' && (
+                        <a
+                          href={`${base}/open?download=1`}
+                          aria-label={t('download', { title: item.title })}
+                          title={t('downloadShort')}
+                          className={cn(buttonVariants({ variant: 'ghost', size: 'icon-lg' }), 'mr-2 shrink-0 sm:mr-3')}
+                        >
+                          <Download aria-hidden="true" />
                         </a>
                       )}
                     </li>

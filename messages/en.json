@@ -2090,6 +2090,8 @@
       "itemCount": "{count, plural, =0 {Empty} one {# item} other {# items}}",
       "hiddenPill": "Hidden from students",
       "hiddenNote": "Students can't see this topic yet.",
+      "download": "Download {title}",
+      "downloadShort": "Download",
       "show": "Show to students",
       "kind": {
         "note": "Note",
@@ -2244,6 +2246,9 @@
       "practiceMeta": "{count, plural, one {# question} other {# questions}} · doesn't count for marks",
       "openFile": "Open {title}{isNew, select, true {, new} other {}}{hasMeta, select, true {, {meta}} other {}}",
       "openLink": "Open {title}{isNew, select, true {, new} other {}}{hasMeta, select, true {, {meta}} other {}} (new tab)",
+      "downloadFileRow": "Download {title}{isNew, select, true {, new} other {}}{hasMeta, select, true {, {meta}} other {}}",
+      "download": "Download {title}",
+      "downloadShort": "Download",
       "updated": "{lecturer} · updated {date}",
       "allNotes": "All notes",
       "practise": "Practise this topic",

@@ -2090,6 +2090,8 @@
       "itemCount": "{count, plural, =0 {Vide} one {# élément} other {# éléments}}",
       "hiddenPill": "Masqué aux étudiants",
       "hiddenNote": "Les étudiants ne voient pas encore ce thème.",
+      "download": "Télécharger {title}",
+      "downloadShort": "Télécharger",
       "show": "Montrer aux étudiants",
       "kind": {
         "note": "Note",
@@ -2244,6 +2246,9 @@
       "practiceMeta": "{count, plural, one {# question} other {# questions}} · ne compte pas pour les notes",
       "openFile": "Ouvrir {title}{isNew, select, true {, nouveau} other {}}{hasMeta, select, true {, {meta}} other {}}",
       "openLink": "Ouvrir {title}{isNew, select, true {, nouveau} other {}}{hasMeta, select, true {, {meta}} other {}} (nouvel onglet)",
+      "downloadFileRow": "Télécharger {title}{isNew, select, true {, nouveau} other {}}{hasMeta, select, true {, {meta}} other {}}",
+      "download": "Télécharger {title}",
+      "downloadShort": "Télécharger",
       "updated": "{lecturer} · mis à jour le {date}",
       "allNotes": "Toutes les notes",
       "practise": "Réviser ce thème",
