@@ -231,8 +231,26 @@ export async function getLiveTest(ctx: Ctx, testId: string): Promise<LiveTest> {
  * exit still open is closed now, and the reopening is logged with who did it.
  */
 export async function letBackIn(ctx: Ctx, attemptId: string): Promise<void> {
+  await reopenAttempt(ctx, attemptId, 'left')
+}
+
+/**
+ * Undoes a hand-in made by mistake, while the test still runs: the attempt is open again with the
+ * same answers and deadline, as after letBackIn, and the reopening is logged with who did it. The
+ * student reloads the test page to carry on (their device dropped its copy at the hand-in; the
+ * server's copy comes back with the paper).
+ */
+export async function reopenHandIn(ctx: Ctx, attemptId: string): Promise<void> {
+  await reopenAttempt(ctx, attemptId, 'handed_in')
+}
+
+async function reopenAttempt(ctx: Ctx, attemptId: string, from: CloseReason): Promise<void> {
+  const notClosed = () =>
+    from === 'left'
+      ? conflict('not_ended', 'This student was not ended for leaving')
+      : conflict('not_handed_in', 'This student has not handed in')
   const { attempt, test } = await requireOwnedAttempt(ctx, attemptId)
-  if (attempt.closedReason !== 'left') conflict('not_ended', 'This student was not ended for leaving')
+  if (attempt.closedReason !== from) notClosed()
   const at = now()
   if (testPhase(test, at) !== 'running') conflict('test_over', 'The test is over')
 
@@ -246,10 +264,10 @@ export async function letBackIn(ctx: Ctx, attemptId: string): Promise<void> {
     const reopened = await tx
       .update(testAttempt)
       .set({ closedAt: null, closedReason: null, exitsSinceReopen: 0 })
-      .where(and(eq(testAttempt.id, attemptId), eq(testAttempt.closedReason, 'left')))
+      .where(and(eq(testAttempt.id, attemptId), eq(testAttempt.closedReason, from)))
       .returning({ id: testAttempt.id })
-    // Someone let them back in a moment ago.
-    if (reopened.length === 0) conflict('not_ended', 'This student was not ended for leaving')
+    // Someone reopened it a moment ago.
+    if (reopened.length === 0) notClosed()
     await tx
       .update(testExit)
       .set({ returnedAt: reopenedAt })

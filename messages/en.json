@@ -1725,6 +1725,12 @@
         "letBackIn": "Let back in",
         "letBackInLabel": "Let {name} back in",
         "lettingIn": "Letting in…",
+        "reopenHandIn": "Reopen",
+        "reopenHandInLabel": "Reopen {name}'s hand-in",
+        "reopenHandInTitle": "Reopen {name}'s hand-in?",
+        "reopenHandInBody": "Use this only if the student handed in by mistake. Their answers stay and the deadline is the same.",
+        "reopenHandInNote": "Ask the student to reload the test page to carry on, then hand in again.",
+        "reopenHandInConfirm": "Reopen",
         "log": {
           "title": "{name}: log",
           "description": "Exits, endings and reopenings, oldest first. Times are in the school's time zone.",
@@ -1783,6 +1789,7 @@
         "started": "The test has started: it can no longer be changed or deleted.",
         "notStarted": "The test hasn't started yet.",
         "notEnded": "This student wasn't ended for leaving.",
+        "notHandedIn": "This student hasn't handed in.",
         "testOver": "The test is over: nobody can be let back in.",
         "isCatchUp": "A catch-up counts like the test it catches up on: change it there."
       },
