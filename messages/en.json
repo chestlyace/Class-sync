@@ -1743,6 +1743,13 @@
         },
         "copyLinkShort": "Copy link"
       },
+      "preview": {
+        "title": "Preview",
+        "summary": "{count, plural, one {The question as students see it} other {The # questions as students see them}}",
+        "shuffled": "Read-only. Answers and marking guides are hidden. Each student gets the questions and options in their own order.",
+        "inOrder": "Read-only. Answers and marking guides are hidden. Students get the questions in this order.",
+        "questionN": "Question {n}"
+      },
       "results": {
         "title": "Results",
         "notEnded": "Results are ready once the test has ended.",
