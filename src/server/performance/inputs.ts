@@ -22,6 +22,21 @@ import { attendanceRatio, type CaInput } from './compute'
 import { DEFAULT_SETTINGS, type CaSettings } from './rules'
 
 /** Everything `computeCa` and the slipping flag need about one student. */
+/**
+ * One test that counts in the student's CA, in the same order as `input.tests`: the original
+ * test's title, the mark from its source (the catch-up they sat last, else the test itself).
+ */
+export type CaTestLine = {
+  testId: string
+  title: string
+  score: number
+  outOf: number
+  /** Its named CA; null when the course has none. */
+  groupId: string | null
+  /** The mark comes from a catch-up. */
+  catchUp: boolean
+}
+
 export type StudentCaInputs = {
   input: CaInput
   /** (present + 0.5 × partial) / counted sessions; null when no session counts yet. */
@@ -34,6 +49,8 @@ export type StudentCaInputs = {
    * joined the course don't count against them.
    */
   missingWork: number
+  /** The tests that count, with their marks, in the order of `input.tests`. */
+  tests: CaTestLine[]
 }
 
 /** A course's CA settings with its named CAs (in order), or the defaults when the lecturer hasn't saved any. */
@@ -72,6 +89,7 @@ export function groupOfTest(groups: CaSettings['groups'], caGroupId: string | nu
 
 type TestForCa = TestTiming & {
   id: string
+  title: string
   courseId: string
   weight: number
   countsInCa: boolean
@@ -175,6 +193,7 @@ export async function loadCaInputs(
     db
       .select({
         id: courseTest.id,
+        title: courseTest.title,
         courseId: courseTest.courseId,
         weight: courseTest.weight,
         countsInCa: courseTest.countsInCa,
@@ -289,6 +308,7 @@ export async function loadCaInputs(
     for (const a of overdue) if (dueWhileEnrolled(a) && !handIns.has(`${a.id}:${studentId}`)) missingWork++
 
     const testInputs: CaInput['tests'] = []
+    const tests: CaTestLine[] = []
     for (const t of originals) {
       const ownCatchUps = catchUpsOf.get(t.id)!
       // The source of the mark: the catch-up they sat last, else the test itself.
@@ -319,6 +339,7 @@ export async function loadCaInputs(
       if (!score || score.pendingShort > 0 || score.outOf <= 0) continue
       const groupId = groupOf.get(t.id) ?? null
       testInputs.push(groupId === null ? { weight: t.weight, ratio: score.score / score.outOf } : { weight: t.weight, ratio: score.score / score.outOf, groupId })
+      tests.push({ testId: t.id, title: t.title, score: score.score, outOf: score.outOf, groupId, catchUp: source !== t })
     }
 
     students.set(studentId, {
@@ -333,6 +354,7 @@ export async function loadCaInputs(
       attendanceRatio: attendanceRatio(attendance),
       countedSessions,
       missingWork,
+      tests,
     })
   }
   return { settings, students }

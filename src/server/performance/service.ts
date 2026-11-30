@@ -3,8 +3,8 @@ import { AppError } from '@/server/core/errors'
 import { requireRole } from '@/server/core/guards'
 import { courseRosterQuery } from '@/server/courses/roster'
 import { getCourse, requireCourseOwner } from '@/server/courses/service'
-import { computeCa, isSlipping, rankRows } from './compute'
-import { loadCaInputs } from './inputs'
+import { computeCa, isSlipping, keptTests, rankRows } from './compute'
+import { loadCaInputs, type CaTestLine } from './inputs'
 import type { CaSettings } from './rules'
 
 export { getCaSettings } from './inputs'
@@ -48,11 +48,17 @@ export async function getCourseCa(ctx: Ctx, courseId: string): Promise<{ setting
   return { settings, rows: rankRows(unranked).map(({ row, rank }) => ({ ...row, rank })) }
 }
 
-/** A rostered student's own CA for the course (no rank, no slipping flag: those are the lecturer's). */
+/** A test in my CA: its mark, and whether best N keeps it (always, without best N). */
+export type MyCaTest = CaTestLine & { counted: boolean }
+
+/**
+ * A rostered student's own CA for the course (no rank, no slipping flag: those are the lecturer's),
+ * with the tests that count in it: each one's mark and whether its CA's best N keeps it.
+ */
 export async function getMyCa(
   ctx: Ctx,
   courseId: string,
-): Promise<{ settings: CaSettings; result: ReturnType<typeof computeCa>; missingWork: number }> {
+): Promise<{ settings: CaSettings; result: ReturnType<typeof computeCa>; missingWork: number; tests: MyCaTest[] }> {
   requireRole(ctx, 'student')
   await getCourse(ctx, courseId) // FORBIDDEN unless I am on the roster now
   // The whole roster: whether a part has started is decided for the class, not for me alone.
@@ -63,6 +69,29 @@ export async function getMyCa(
   }
 
   const { settings, students } = await loadCaInputs(ctx.db, courseId, roster)
-  const { input, missingWork } = students.get(ctx.user.id)!
-  return { settings, result: computeCa(settings, input), missingWork }
+  const { input, missingWork, tests } = students.get(ctx.user.id)!
+  return { settings, result: computeCa(settings, input), missingWork, tests: markKept(settings, input.tests, tests) }
+}
+
+/** Marks which tests best N keeps: per named CA with its own best N, else over all tests. */
+function markKept(settings: CaSettings, inputs: { ratio: number; groupId?: string | null }[], tests: CaTestLine[]): MyCaTest[] {
+  const counted = new Array<boolean>(tests.length).fill(false)
+  const groups = settings.groups.filter((g) => g.id !== null)
+  const sets =
+    groups.length === 0
+      ? [{ bestOf: settings.testsBestOf, indexes: inputs.map((_, i) => i) }]
+      : groups.map((g) => ({
+          bestOf: g.bestOf,
+          indexes: inputs.flatMap((t, i) => (t.groupId === g.id ? [i] : [])),
+        }))
+  for (const { bestOf, indexes } of sets) {
+    const kept = keptTests(
+      indexes.map((i) => inputs[i]),
+      bestOf,
+    )
+    indexes.forEach((i, k) => {
+      if (kept.has(k)) counted[i] = true
+    })
+  }
+  return tests.map((t, i) => ({ ...t, counted: counted[i] }))
 }

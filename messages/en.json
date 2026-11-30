@@ -1562,6 +1562,10 @@
       "notAssessed": "No part applies to you yet, so you haven't been assessed.",
       "score": "{score} / {points}",
       "componentsLabel": "CA by part",
+      "testsIn": "Tests in {name}",
+      "testScore": "{score} / {outOf}",
+      "notCounted": "Not counted",
+      "catchUp": "catch-up",
       "name": {
         "attendance": "Attendance",
         "assignments": "Assignments",
