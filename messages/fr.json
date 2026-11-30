@@ -4555,6 +4555,18 @@
     }
   },
   "notifications": {
+    "title": "Notifications",
+    "description": "Devoirs, notes, changements de cours et nouveaux supports, du plus récent au plus ancien.",
+    "bell": "Notifications",
+    "bellUnread": "Notifications, {count} non lues",
+    "unread": "Non lu :",
+    "markAllRead": "Tout marquer comme lu",
+    "seeAll": "Tout voir",
+    "empty": "Rien de nouveau. Les devoirs, les notes et les changements de cours s'afficheront ici.",
+    "noOlder": "Aucune notification plus ancienne.",
+    "pages": "Plus de notifications",
+    "newest": "Plus récentes",
+    "showOlder": "Plus anciennes",
     "grouped": {
       "notesAdded": "De nouvelles notes ont été ajoutées.",
       "topicReleased": "De nouveaux sujets de révision ont été publiés."
