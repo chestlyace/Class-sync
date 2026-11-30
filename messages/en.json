@@ -4553,5 +4553,11 @@
       "toDark": "Switch to dark mode",
       "toLight": "Switch to light mode"
     }
+  },
+  "notifications": {
+    "grouped": {
+      "notesAdded": "New notes were added.",
+      "topicReleased": "New revision topics were released."
+    }
   }
 }

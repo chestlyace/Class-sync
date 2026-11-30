@@ -4553,5 +4553,11 @@
       "toDark": "Passer en mode sombre",
       "toLight": "Passer en mode clair"
     }
+  },
+  "notifications": {
+    "grouped": {
+      "notesAdded": "De nouvelles notes ont été ajoutées.",
+      "topicReleased": "De nouveaux sujets de révision ont été publiés."
+    }
   }
 }

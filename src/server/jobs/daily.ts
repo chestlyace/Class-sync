@@ -2,6 +2,7 @@ import { runDueReminders } from '@/server/assignments/reminders'
 import { now } from '@/server/core/clock'
 import { pruneRateLimits } from '@/server/lib/rate-limit'
 import { pruneUnusedOauthClients } from '@/server/mcp/prune'
+import { pruneNotifications } from '@/server/notifications/service'
 import { pruneOpsEvents, recordOpsEventDefault } from '@/server/ops/events'
 import { enqueueTodayDefault } from '@/server/schedule/default-db'
 
@@ -15,6 +16,7 @@ export type RemindersRun =
       oauthClientsPruned: number | null
       rateLimitsPruned: number | null
       opsEventsPruned: number | null
+      notificationsPruned: number | null
     }
   | { ok: false }
 
@@ -32,6 +34,10 @@ export async function runRemindersDaily(): Promise<RemindersRun> {
     console.error('[cron/reminders] pruning ops events failed', error)
     return null
   })
+  const notificationsPruned = await pruneNotifications().catch((error: unknown) => {
+    console.error('[cron/reminders] pruning old inbox items failed', error)
+    return null
+  })
   try {
     const result = await runDueReminders()
     await recordOpsEventDefault({
@@ -39,7 +45,7 @@ export async function runRemindersDaily(): Promise<RemindersRun> {
       ok: true,
       detail: { assignments: result.assignments, reminded: result.reminded },
     })
-    return { ok: true, ...result, oauthClientsPruned, rateLimitsPruned, opsEventsPruned }
+    return { ok: true, ...result, oauthClientsPruned, rateLimitsPruned, opsEventsPruned, notificationsPruned }
   } catch (error) {
     console.error('[cron/reminders] run failed', error)
     await recordOpsEventDefault({ kind: 'cron_reminders', ok: false, detail: { error: 'run failed' } })
