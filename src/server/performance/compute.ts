@@ -80,6 +80,16 @@ function assignmentsRatio(list: CaInput['assignments']): number | null {
 }
 
 /**
+ * Which tests best N keeps, by index into `list` (all when `bestOf` is null): the `bestOf` highest
+ * ratios, equal ratios keeping the earlier test. The same choice as testsRatio.
+ */
+export function keptTests(list: { ratio: number }[], bestOf: number | null): Set<number> {
+  const indexes = list.map((_, i) => i)
+  if (bestOf === null) return new Set(indexes)
+  return new Set(indexes.sort((a, b) => list[b].ratio - list[a].ratio || a - b).slice(0, bestOf))
+}
+
+/**
  * Best N of M: keeps the `bestOf` highest ratios (all when null), then their weighted mean
  * Σ w·r / Σ w. Equal ratios keep the earlier test. Null when no test counts.
  */
