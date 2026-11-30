@@ -1754,6 +1754,15 @@
         "inOrder": "Lecture seule. Les réponses et les guides de correction sont masqués. Les étudiants reçoivent les questions dans cet ordre.",
         "questionN": "Question {n}"
       },
+      "paper": {
+        "metaTitle": "Réponses de l'étudiant",
+        "open": "Voir les réponses de {name}",
+        "back": "Tous les résultats",
+        "total": "Note",
+        "notJoined": "{name} n'a pas passé ce test : aucune réponse à afficher.",
+        "answer": "Réponse de l'étudiant",
+        "guide": "Guide de correction"
+      },
       "results": {
         "title": "Résultats",
         "notEnded": "Les résultats sont prêts une fois le test terminé.",
