@@ -1,3 +1,4 @@
+import { displayKind } from '@/lib/file-display'
 import { AppError } from '@/server/core/errors'
 import type { FileInfo } from './service'
 
@@ -16,6 +17,11 @@ function rfc5987(name: string): string {
   return encodeURIComponent(name.toWellFormed()).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)
 }
 
+/** `?download=1` on the file (or note `/open`) route asks for an attachment instead of opening the file. */
+export function wantsDownload(request: Request): boolean {
+  return new URL(request.url).searchParams.get('download') === '1'
+}
+
 export function contentDisposition(name: string, inline: boolean): string {
   return `${inline ? 'inline' : 'attachment'}; filename="${asciiFallback(name)}"; filename*=UTF-8''${rfc5987(name)}`
 }
@@ -25,6 +31,8 @@ export function contentDisposition(name: string, inline: boolean): string {
  * (never sniffed). Images and Word files get `CSP: sandbox` so a crafted file can't run script in
  * our origin; PDFs don't, because the sandbox stops browsers' built-in PDF viewers (PDF scripts run
  * inside the viewer, not in our origin). Content-Length only once the size has been confirmed.
+ * `inline` is only honoured for PDFs and JPEG/PNG/WebP: anything else (HTML, SVG, ...) is always an
+ * attachment, whatever the caller asked.
  */
 export function fileResponse(file: {
   info: FileInfo
@@ -32,9 +40,10 @@ export function fileResponse(file: {
   inline: boolean
   confirmed: boolean
 }): Response {
+  const inline = file.inline && displayKind(file.info.mimeType) !== 'download'
   const headers: Record<string, string> = {
     'Content-Type': file.info.mimeType,
-    'Content-Disposition': contentDisposition(file.info.name, file.inline),
+    'Content-Disposition': contentDisposition(file.info.name, inline),
     'Cache-Control': 'private, no-store',
     'X-Content-Type-Options': 'nosniff',
     'Cross-Origin-Resource-Policy': 'same-origin',

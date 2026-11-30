@@ -20,6 +20,7 @@ import {
   submission,
   submissionFile,
 } from '@/server/db/schema'
+import { displayKind } from '@/lib/file-display'
 import { getStorage, type UploadTarget } from './storage'
 
 export type FileInfo = { id: string; name: string; mimeType: string; sizeBytes: number }
@@ -354,22 +355,32 @@ async function mayRead(
   )
 }
 
-/** PDFs and images open in the browser; Word files download. */
-function isInline(mimeType: string): boolean {
-  return mimeType === 'application/pdf' || mimeType.startsWith('image/')
+/**
+ * Whether the file route serves a file `inline` (opens in the browser tab) rather than as an
+ * attachment. Only an allow-list: PDFs and JPEG/PNG/WebP. Everything else downloads: Word and
+ * PowerPoint (no browser shows them), HEIC/HEIF (most browsers can't draw them) and, should one
+ * ever be stored, HTML/SVG or any other type that could run script in our origin.
+ */
+export function isInline(mimeType: string): boolean {
+  return displayKind(mimeType) !== 'download'
 }
 
-/** The only way file contents are read. "No such file" and "not yours" are both FORBIDDEN. */
+/**
+ * The only way file contents are read. "No such file" and "not yours" are both FORBIDDEN.
+ * `download` asks for an attachment even for a type that would otherwise open in the browser.
+ */
 export async function getFileForDownload(
   ctx: Ctx,
   fileId: string,
+  opts: { download?: boolean } = {},
 ): Promise<{ info: FileInfo; stream: ReadableStream<Uint8Array>; inline: boolean; confirmed: boolean }> {
   requireVerified(ctx)
   if (typeof fileId !== 'string' || fileId.length === 0 || fileId.length > 100) forbidden()
   const [row] = await ctx.db.select().from(file).where(eq(file.id, fileId))
   if (!row || !(await mayRead(ctx, row))) forbidden()
   const stream = await getStorage().read(row.storageKey)
-  return { info: toInfo(row), stream, inline: isInline(row.mimeType), confirmed: row.confirmedAt !== null }
+  const inline = !opts.download && isInline(row.mimeType)
+  return { info: toInfo(row), stream, inline, confirmed: row.confirmedAt !== null }
 }
 
 /**
