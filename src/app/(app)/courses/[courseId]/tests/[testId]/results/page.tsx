@@ -212,7 +212,18 @@ export default async function TestResultsPage({ params }: PageProps<'/courses/[c
                 {rows.map((row) => (
                   <TableRow key={row.studentId}>
                     <TableHead scope="row" className="px-4 font-medium">
-                      {row.name}
+                      {/* Answers show with names only once results are out, after the anonymous marking. */}
+                      {test.state === 'released' ? (
+                        <Link
+                          href={`${testHref}/results/${encodeURIComponent(row.studentId)}`}
+                          aria-label={t('paper.open', { name: row.name })}
+                          className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline"
+                        >
+                          {row.name}
+                        </Link>
+                      ) : (
+                        row.name
+                      )}
                     </TableHead>
                     <TableCell className="font-mono tracking-[0.04em]">{row.matricule ?? '—'}</TableCell>
                     <TableCell>
