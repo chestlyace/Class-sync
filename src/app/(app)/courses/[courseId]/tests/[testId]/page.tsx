@@ -18,6 +18,7 @@ import type { LiveTestView } from '../../../test-actions'
 import { ReviewSwitch } from '../../../review-switch'
 import { TestCaControl } from '../../../test-ca-control'
 import { TestLive } from '../../../test-live'
+import { TestPreview, type PreviewQuestion } from '../../../test-preview'
 import { CatchUpAudience, TestStatePill } from '../../../test-state'
 
 type LiveView = {
@@ -34,6 +35,8 @@ type LiveView = {
   catchUpOf: TestSummary['catchUpOf']
   /** An ended original's catch-ups, newest first; empty otherwise. */
   catchUps: TestSummary[]
+  /** The paper as students see it (no answer key), for the preview. */
+  preview: { questions: PreviewQuestion[]; shuffle: boolean }
 }
 
 const ENDED: TestState[] = ['ended', 'released']
@@ -47,7 +50,7 @@ export default async function TestLivePage({ params }: PageProps<'/courses/[cour
   const { courseId, testId } = await params
   const t = await getTranslations('tests.lecturer')
   const view = await loadPage<LiveView>(async (ctx) => {
-    const [live, { summary }] = await Promise.all([getLiveTest(ctx, testId), getTestForEdit(ctx, testId)]) // mine only
+    const [live, { summary, input }] = await Promise.all([getLiveTest(ctx, testId), getTestForEdit(ctx, testId)]) // mine only
     if (live.courseId !== courseId) throw new AppError('NOT_FOUND', 'Test not in this course')
     // Catch-ups are given once a test has ended, so only an ended original can have any.
     const original = summary.catchUpOf === null && ENDED.includes(summary.state)
@@ -67,10 +70,20 @@ export default async function TestLivePage({ params }: PageProps<'/courses/[cour
       caGroups: ca.groups.flatMap((g) => (g.id ? [{ id: g.id, name: g.name }] : [])),
       catchUpOf: summary.catchUpOf,
       catchUps: courseTests.filter((c) => c.catchUpOf?.id === summary.id),
+      // Only what a student sees: the correct option and the marking guide stay on the server.
+      preview: {
+        shuffle: input.shuffle,
+        questions: input.questions.map((q) => ({
+          kind: q.kind,
+          prompt: q.prompt,
+          mark: q.mark ?? input.defaultMark,
+          options: q.kind === 'mcq' ? q.options.map((o) => o.text) : [],
+        })),
+      },
     }
   })
   if (!view.ok) return <ErrorState code={view.code} />
-  const { course, live, state, hasShort, studentsCanReview, countsInCa, caGroupId, caGroups, catchUpOf, catchUps } = view.data
+  const { course, live, state, hasShort, studentsCanReview, countsInCa, caGroupId, caGroups, catchUpOf, catchUps, preview } = view.data
   const [tm, tReview, tCatchUp] = await Promise.all([
     getTranslations('tests.marking'),
     getTranslations('tests.review'),
@@ -131,6 +144,7 @@ export default async function TestLivePage({ params }: PageProps<'/courses/[cour
       {catchUpOf === null && <TestCaControl testId={live.testId} initial={{ countsInCa, caGroupId }} caGroups={caGroups} />}
       {/* A new phase (Start, End, deadline) remounts the live view with fresh state. */}
       <TestLive key={live.phase} initial={live} courseId={course.id} link={await absoluteLink(testLinkPath(live.code))} timeZone={config.timeZone} />
+      <TestPreview questions={preview.questions} shuffle={preview.shuffle} />
       {catchUps.length > 0 && (
         <section aria-labelledby="test-catch-ups" className="flex flex-col gap-4">
           <SectionHeading id="test-catch-ups">

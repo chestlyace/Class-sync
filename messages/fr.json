@@ -1737,6 +1737,13 @@
         },
         "copyLinkShort": "Copier le lien"
       },
+      "preview": {
+        "title": "Aperçu",
+        "summary": "{count, plural, one {La question telle que les étudiants la voient} other {Les # questions telles que les étudiants les voient}}",
+        "shuffled": "Lecture seule. Les réponses et les guides de correction sont masqués. Chaque étudiant reçoit les questions et les options dans son propre ordre.",
+        "inOrder": "Lecture seule. Les réponses et les guides de correction sont masqués. Les étudiants reçoivent les questions dans cet ordre.",
+        "questionN": "Question {n}"
+      },
       "results": {
         "title": "Résultats",
         "notEnded": "Les résultats sont prêts une fois le test terminé.",
