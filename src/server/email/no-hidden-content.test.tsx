@@ -14,6 +14,7 @@ import { ResetPasswordEmail } from './templates/reset-password'
 import { TestHandedInEmail } from './templates/test-handed-in'
 import { TestResultsReleasedEmail } from './templates/test-results-released'
 import { VerifyEmail } from './templates/verify-email'
+import { VerifyReminderEmail } from './templates/verify-reminder'
 
 /**
  * iCloud rejects our mail as `554 5.7.1 [HM08]` (content rejected). Hidden text and runs of
@@ -32,6 +33,7 @@ const names = { className: 'CS L3', schoolName: 'University of Buea' }
 const emails: Array<[string, (locale: Locale) => ReactElement]> = [
   ['verify', (l) => <VerifyEmail url={url} locale={l} />],
   ['resetPassword', (l) => <ResetPasswordEmail url={url} locale={l} />],
+  ['verifyReminder', (l) => <VerifyReminderEmail url={url} locale={l} whatsapp />],
   ['passwordChangedWhatsApp', (l) => <PasswordChangedWhatsAppEmail lastDigits="47" url={url} support="support@clasync.online" locale={l} />],
   ['assignmentPublished', (l) => <AssignmentPublishedEmail studentName="Ada" {...course} assignmentTitle="Lab" dueAt={at} timeZone={tz} url={url} locale={l} />],
   ['assignmentReminder', (l) => <AssignmentReminderEmail studentName="Ada" {...course} assignmentTitle="Lab" dueAt={at} timeZone={tz} url={url} locale={l} />],
