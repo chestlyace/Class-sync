@@ -25,6 +25,8 @@ export const user = pgTable(
     // Better Auth's phone-number plugin fields: an E.164 number, set only once a WhatsApp code proved it.
     phoneNumber: text('phone_number').unique(),
     phoneNumberVerified: boolean('phone_number_verified').notNull().default(false),
+    // When the one "you haven't confirmed your account yet" email went out (src/server/accounts/unverified.ts).
+    verifyReminderSentAt: timestamp('verify_reminder_sent_at', { withTimezone: true }),
   },
   (t) => [
     check('user_role_check', sql`${t.role} in ('lecturer', 'student')`),

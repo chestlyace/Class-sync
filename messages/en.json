@@ -382,6 +382,16 @@
       "fallback": "If the button doesn't work, copy and paste this link into your browser:",
       "ignore": "If you didn't create a Clasync account, you can safely ignore this email."
     },
+    "verifyReminder": {
+      "subject": "Finish setting up your Clasync account",
+      "greeting": "Hello,",
+      "body": "You started creating a Clasync account but haven't confirmed it yet, so you can't use it. Confirm your email address with the button below. The link works for 7 days.",
+      "cta": "Confirm my email",
+      "whatsapp": "No email arriving? Sign in at clasync.online with your email and password, then confirm with a WhatsApp code instead.",
+      "fallback": "If the button doesn't work, copy and paste this link into your browser:",
+      "removal": "An account that stays unconfirmed is removed about a month after sign-up. You can create a new one at any time.",
+      "ignore": "If you didn't create a Clasync account, you can safely ignore this email."
+    },
     "resetPassword": {
       "subject": "Reset your Clasync password",
       "greeting": "Hello,",
@@ -2871,7 +2881,7 @@
       "location": "At an attendance check-in only: your position at that moment, to confirm you are at the school. Clasync does not follow your location at any other time.",
       "signIns": "When you sign in: the IP address and browser of that session, to keep your account secure.",
       "whatsapp": "If you connect WhatsApp or verify with it: your WhatsApp number, to send you your class alerts and, if you choose, to verify your account, sign you in and help you recover it.",
-    "meet": "If you are a lecturer and create a classroom for a course: the address, code and ID of the Google Meet room, and the keys Google gives Clasync to create it, stored encrypted."
+      "meet": "If you are a lecturer and create a classroom for a course: the address, code and ID of the Google Meet room, and the keys Google gives Clasync to create it, stored encrypted."
     },
     "access": {
       "title": "Who can see it",
@@ -2893,7 +2903,7 @@
       "aiAssignments": "When a lecturer asks Clasync to suggest marks for an assignment, the student's answer and files are sent to Amazon Bedrock in the European Union to produce a suggestion. Clasync does not add the student's name, matricule or email; anything written in the work itself is sent as it is. The work is not used to train AI models. The lecturer decides every mark.",
       "google": "Google, only if you choose Continue with Google.",
       "whatsapp": "If you connect WhatsApp or verify with it, your alerts and codes are sent through Amazon Web Services (AWS) and Meta (WhatsApp), which see your number and the message.",
-    "meet": "Google Meet, only if you are a lecturer and create a classroom for a course. You let Clasync create Meet rooms in your Google account, and you stay the host. Clasync can only create rooms. It cannot see your calendar, your mail, your files or your other meetings. Clasync's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements."
+      "meet": "Google Meet, only if you are a lecturer and create a classroom for a course. You let Clasync create Meet rooms in your Google account, and you stay the host. Clasync can only create rooms. It cannot see your calendar, your mail, your files or your other meetings. Clasync's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements."
     },
     "assistants": {
       "title": "AI assistants connected by lecturers",
@@ -2910,8 +2920,9 @@
       "announcements": "You can stop announcement emails with the link at the bottom of each one, or with the switch in Settings. Emails about your account, such as verification and password reset, continue.",
       "delete": "To get a copy of your data or have your account deleted, write to <email>{address}</email>. Deleting an account deletes its data with it.",
       "keep": "Clasync keeps your data while your account exists.",
+      "unconfirmed": "An account whose email or WhatsApp number is never confirmed, and that is never signed in to, gets one reminder email and is deleted about a month after sign-up.",
       "whatsapp": "To stop WhatsApp alerts, send STOP on WhatsApp or tap Disconnect in Settings. You can also remove the number you use to sign in from Settings, once your email is verified.",
-    "meet": "You can take back the Meet permission at any time in your Google account's security settings. Clasync then stops creating rooms for you, and you can paste a Meet link for each class instead."
+      "meet": "You can take back the Meet permission at any time in your Google account's security settings. Clasync then stops creating rooms for you, and you can paste a Meet link for each class instead."
     },
     "changes": {
       "title": "Changes to this page",
