@@ -23,9 +23,17 @@ export type TestNotificationKind = 'testResultsReleased' | 'testHandedIn'
 export type ClassNotificationKind = 'classJoined' | 'lecturerJoinedClass'
 
 /** Every kind of email Clasync sends; health events and `emailSubject` name them the same way. */
-export type EmailKind = 'verify' | 'resetPassword' | 'passwordChangedWhatsApp' | NotificationKind | TestNotificationKind | ClassNotificationKind | 'colleagueJoinedClass'
+export type EmailKind =
+  | 'verify'
+  | 'verifyReminder'
+  | 'resetPassword'
+  | 'passwordChangedWhatsApp'
+  | NotificationKind
+  | TestNotificationKind
+  | ClassNotificationKind
+  | 'colleagueJoinedClass'
 
-export function emailSubject(kind: 'verify' | 'resetPassword' | 'passwordChangedWhatsApp', locale: Locale): string
+export function emailSubject(kind: 'verify' | 'verifyReminder' | 'resetPassword' | 'passwordChangedWhatsApp', locale: Locale): string
 export function emailSubject(
   kind: NotificationKind,
   locale: Locale,
@@ -53,6 +61,7 @@ export function emailSubject(
 ): string {
   const t = emailTranslator(locale)
   if (kind === 'verify') return t('verify.subject')
+  if (kind === 'verifyReminder') return t('verifyReminder.subject')
   if (kind === 'resetPassword') return t('resetPassword.subject')
   if (kind === 'passwordChangedWhatsApp') return t('passwordChangedWhatsApp.subject')
   const v = (name: string) => singleLine(vars?.[name] ?? '')
