@@ -39,6 +39,19 @@ async function ensureQueues(boss: PgBoss): Promise<void> {
   }
 }
 
+/**
+ * pg-boss emits a worker's failure as a plain copy of the error ({ ...error, message, stack, queue }),
+ * which Sentry showed as "[object Object]" (CLASYNC-1H). Rebuild a real Error with the same message and
+ * stack, so the report names what failed and groups by where.
+ */
+export function asError(error: unknown): Error {
+  if (error instanceof Error) return error
+  const { message, stack } = (typeof error === 'object' && error !== null ? error : {}) as { message?: unknown; stack?: unknown }
+  const rebuilt = new Error(typeof message === 'string' ? message : String(error))
+  if (typeof stack === 'string') rebuilt.stack = stack
+  return rebuilt
+}
+
 const globalForBoss = globalThis as typeof globalThis & { __clasyncBoss?: Promise<PgBoss> }
 
 async function create(): Promise<PgBoss> {
@@ -54,7 +67,7 @@ async function create(): Promise<PgBoss> {
     application_name: 'clasync-jobs',
   })
   // Without a listener an 'error' event would crash the process; logged errors also reach Sentry.
-  boss.on('error', (error) => console.error('[jobs] pg-boss error', error))
+  boss.on('error', (error) => console.error('[jobs] pg-boss error', asError(error)))
   await boss.start()
   await ensureQueues(boss)
   return boss
