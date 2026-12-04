@@ -1,7 +1,9 @@
 import * as Sentry from '@sentry/nextjs'
 import { deployEnv } from '@/lib/deploy-env'
 import {
+  isClientAbortLog,
   isExpectedAuthLog,
+  isExpiredOAuthStateLog,
   isNextRequestErrorLog,
   isNodeWarningLog,
   withoutResetToken,
@@ -42,7 +44,14 @@ function reportLoggedErrors() {
   const log = console.error
   console.error = (...args: unknown[]) => {
     log(...args)
-    if (isNextRequestErrorLog(args) || isNodeWarningLog(args) || isExpectedAuthLog(args)) return
+    if (
+      isNextRequestErrorLog(args) ||
+      isNodeWarningLog(args) ||
+      isExpectedAuthLog(args) ||
+      isExpiredOAuthStateLog(args) ||
+      isClientAbortLog(args)
+    )
+      return
     const error = args.find((arg) => arg instanceof Error)
     const context = { level: 'error' as const, tags: { logged: 'console' }, extra: { arguments: args } }
     if (error) Sentry.captureException(error, context)

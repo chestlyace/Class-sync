@@ -26,6 +26,39 @@ export function isNodeWarningLog(args: unknown[]): boolean {
   return args.length === 1 && typeof args[0] === 'string' && NODE_WARNING.test(args[0])
 }
 
+/**
+ * True for Node's error when a client hangs up before its request body has arrived ("aborted",
+ * ECONNRESET, from the HTTP server's abortIncoming). Phones on weak connections do this all the
+ * time and retry; nothing failed on the server. Was filling CLASYNC-14 from the /monitoring tunnel.
+ */
+export function isClientAbort(err: unknown): boolean {
+  return err instanceof Error && err.message === 'aborted' && (err as { code?: unknown }).code === 'ECONNRESET'
+}
+
+/** True for a console.error call that logs a client hang-up (isClientAbort); left out of Sentry. */
+export function isClientAbortLog(args: unknown[]): boolean {
+  return args.some(isClientAbort)
+}
+
+const BETTER_AUTH_STATE_LOG = /^\S+ ERROR \[Better Auth\]: Failed to parse state$/
+const NOT_PERSISTED = 'State mismatch: State not persisted correctly'
+
+/**
+ * True for Better Auth's log of a Google callback it refused because the sign-in state was gone: expired,
+ * already used, or its cookie missing (opened twice, back button, finished in another browser). The
+ * visitor comes back to the sign-in page, or the page that started it, with `error=state_mismatch`
+ * and a message (auth.google.expired). Was filling CLASYNC-B and CLASYNC-C. A state that doesn't
+ * match its cookie for any other reason is still reported.
+ */
+export function isExpiredOAuthStateLog(args: unknown[]): boolean {
+  if (args.length !== 2 || typeof args[0] !== 'string') return false
+  if (!BETTER_AUTH_STATE_LOG.test(args[0].replace(ANSI_COLOUR, ''))) return false
+  const error = args[1]
+  if (!(error instanceof Error)) return false
+  const code = (error as { code?: unknown }).code
+  return code === 'state_mismatch' || (code === 'state_security_mismatch' && error.message === NOT_PERSISTED)
+}
+
 // Better Auth's logger writes "<ISO time> ERROR [Better Auth]: <message>" (ANSI colours when the
 // terminal has them). Only outcomes the app already handles for the user belong here.
 const BETTER_AUTH_EXPECTED = /^\S+ ERROR \[Better Auth\]: (?:signup_disabled|account_not_linked)$/
