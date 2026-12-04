@@ -414,6 +414,11 @@ export function createAuth(database: Db, options: CreateAuthOptions = {}) {
       // front); x-forwarded-for alone is the fallback where the proxy did not run.
       ipAddress: { ipAddressHeaders: [CLIENT_IP_HEADER, 'x-forwarded-for'] },
     },
+    // Where a failed Google round trip goes when Better Auth can't recover the page's errorCallbackURL
+    // (the sign-in state expired, was used already, or its cookie is gone). Without it Better Auth's
+    // /api/auth/error sends production to the home page as `/?error=state_mismatch`, with no message
+    // (CLASYNC-B). The sign-in page explains the code, or sends a signed-in visitor on.
+    onAPIError: { errorURL: `${origin}/sign-in` },
     hooks: {
       // Phone-code requests are guarded here; only a verified lecturer can allow an assistant (denying stays open to everyone).
       before: createAuthMiddleware(async (ctx) => {
