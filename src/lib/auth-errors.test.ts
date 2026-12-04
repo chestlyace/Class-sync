@@ -62,6 +62,14 @@ describe('googleErrorKey', () => {
     expect(googleErrorKey('invalid_code')).toBe('auth.google.failed')
   })
 
+  it('explains an expired or reused Google sign-in in both languages (CLASYNC-B, CLASYNC-C)', () => {
+    for (const code of ['state_mismatch', 'state_not_found']) {
+      expect(googleErrorKey(code), code).toBe('auth.google.expired')
+    }
+    expect(typeof lookup('auth.google.expired')).toBe('string')
+    expect(typeof lookup('auth.google.expired', fr)).toBe('string')
+  })
+
   it('is null without an error', () => {
     expect(googleErrorKey(undefined)).toBeNull()
     expect(googleErrorKey('')).toBeNull()

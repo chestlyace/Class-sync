@@ -177,7 +177,9 @@ describe('the runner routes: open, sync and hand-in (fetch with a timeout, not S
     const res = await sync(attemptId, { deviceId: DEVICE, answers: [], exits: [] })
     expect(res.status).toBe(500)
     expect(await json(res)).toEqual({ ok: false, code: 'INTERNAL' })
-    expect(log).toHaveBeenCalledWith('[tests/sync] unexpected error', 'Error')
+    // Name and code only: the message never reaches the log.
+    expect(log).toHaveBeenCalledWith('[tests/sync] unexpected error', 'Error', 'no code')
+    expect(JSON.stringify(log.mock.calls)).not.toContain('db down')
   })
 
   it('each route only answers POST', async () => {

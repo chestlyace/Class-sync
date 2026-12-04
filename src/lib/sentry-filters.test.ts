@@ -1,7 +1,10 @@
 import type { Event } from '@sentry/nextjs'
 import { describe, expect, it } from 'vitest'
 import {
+  isClientAbort,
+  isClientAbortLog,
   isExpectedAuthLog,
+  isExpiredOAuthStateLog,
   isNextRequestErrorLog,
   isNodeWarningLog,
   withoutResetToken,
@@ -32,6 +35,65 @@ describe('isNodeWarningLog', () => {
     expect(isNodeWarningLog(['Warning: something we logged'])).toBe(false)
     expect(isNodeWarningLog([new Error('(node:8) ExperimentalWarning: x')])).toBe(false)
     expect(isNodeWarningLog([])).toBe(false)
+  })
+})
+
+describe('isClientAbortLog', () => {
+  const hangUp = () => Object.assign(new Error('aborted'), { code: 'ECONNRESET' })
+
+  it("spots Node's error for a client that hung up mid-request (CLASYNC-14)", () => {
+    expect(isClientAbort(hangUp())).toBe(true)
+    expect(isClientAbortLog([hangUp()])).toBe(true)
+    expect(isClientAbortLog(['[monitoring] tunnel failed', hangUp()])).toBe(true)
+  })
+
+  it('keeps every other failure', () => {
+    expect(isClientAbort(new Error('aborted'))).toBe(false)
+    expect(isClientAbort(Object.assign(new Error('read ECONNRESET'), { code: 'ECONNRESET' }))).toBe(false)
+    expect(isClientAbort(Object.assign(new Error('aborted'), { code: 'ETIMEDOUT' }))).toBe(false)
+    expect(isClientAbort({ message: 'aborted', code: 'ECONNRESET' })).toBe(false)
+    expect(isClientAbortLog(['aborted'])).toBe(false)
+    expect(isClientAbortLog(['[jobs] failed', new Error('boom')])).toBe(false)
+    expect(isClientAbortLog([])).toBe(false)
+  })
+})
+
+describe('isExpiredOAuthStateLog', () => {
+  const ESC = String.fromCharCode(27)
+  const LOG = '2026-11-30T07:16:45.120Z ERROR [Better Auth]: Failed to parse state'
+  const stateError = (message: string, code: string) => Object.assign(new Error(message), { name: 'BetterAuthError', code })
+
+  it("spots Better Auth's log of a Google callback whose sign-in state was gone (CLASYNC-B, CLASYNC-C)", () => {
+    expect(isExpiredOAuthStateLog([LOG, stateError('State mismatch: verification not found', 'state_mismatch')])).toBe(true)
+    expect(isExpiredOAuthStateLog([LOG, stateError('Invalid state: request expired', 'state_mismatch')])).toBe(true)
+    expect(
+      isExpiredOAuthStateLog([LOG, stateError('State mismatch: State not persisted correctly', 'state_security_mismatch')]),
+    ).toBe(true)
+    expect(
+      isExpiredOAuthStateLog([
+        `${ESC}[2m2026-11-30T07:16:45.120Z${ESC}[0m ${ESC}[31mERROR${ESC}[0m ${ESC}[1m[Better Auth]:${ESC}[0m Failed to parse state`,
+        stateError('State mismatch: verification not found', 'state_mismatch'),
+      ]),
+    ).toBe(true)
+  })
+
+  it('keeps a state that does not match its cookie, other state failures and other logs', () => {
+    expect(
+      isExpiredOAuthStateLog([
+        LOG,
+        stateError('State mismatch: OAuth state parameter does not match stored state', 'state_security_mismatch'),
+      ]),
+    ).toBe(false)
+    expect(isExpiredOAuthStateLog([LOG, stateError('Unable to create verification', 'state_generation_error')])).toBe(false)
+    expect(isExpiredOAuthStateLog([LOG, new Error('boom')])).toBe(false)
+    expect(isExpiredOAuthStateLog([LOG])).toBe(false)
+    expect(
+      isExpiredOAuthStateLog([
+        '2026-11-30T07:16:45.120Z ERROR [Better Auth]: unable_to_link_account',
+        stateError('State mismatch: verification not found', 'state_mismatch'),
+      ]),
+    ).toBe(false)
+    expect(isExpiredOAuthStateLog([])).toBe(false)
   })
 })
 
