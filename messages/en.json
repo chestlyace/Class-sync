@@ -158,7 +158,8 @@
       "notLinked": "An account with this email already exists, but its email address isn't confirmed yet, so Google can't sign in to it. Sign in with your password and we'll email you a confirmation link, or use Forgot password? to choose a new password, which confirms the address too. After that, Continue with Google works.",
       "linkedElsewhere": "This Google account already signs in to another Clasync account.",
       "cancelled": "Google sign-in was cancelled.",
-      "failed": "Signing in with Google didn't work. Try again."
+      "failed": "Signing in with Google didn't work. Try again.",
+      "expired": "The Google page expired or was opened twice, so it didn't go through. Try again, in this same browser."
     }
   },
   "nav": {
