@@ -1,6 +1,6 @@
 'use client'
 
-import { ChartColumn, DoorOpen, Pencil, Play, ScrollText, Square, Trash2 } from 'lucide-react'
+import { ChartColumn, DoorOpen, RotateCcw, Pencil, Play, ScrollText, Square, Trash2 } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -24,6 +24,7 @@ import {
   getAttemptLogAction,
   getLiveTestAction,
   letBackInAction,
+  reopenHandInAction,
   startTestAction,
   type LiveTestView,
   type LogEntryView,
@@ -363,6 +364,9 @@ function StudentTable({
                     {row.status === 'ended' && view.phase === 'running' && row.attemptId && (
                       <LetBackInButton attemptId={row.attemptId} name={row.name} onDone={onChanged} />
                     )}
+                    {row.status === 'handed_in' && view.phase === 'running' && row.attemptId && (
+                      <ReopenHandInButton attemptId={row.attemptId} name={row.name} onDone={onChanged} />
+                    )}
                   </TableCell>
                 </TableRow>
               ))}
@@ -401,6 +405,46 @@ function LetBackInButton({ attemptId, name, onDone }: { attemptId: string; name:
       </Button>
       <TestError state={state} />
     </div>
+  )
+}
+
+/**
+ * Undoes a hand-in the student made by mistake (only while the test runs). Asks first, and says the
+ * student has to reload the test page to carry on.
+ */
+function ReopenHandInButton({ attemptId, name, onDone }: { attemptId: string; name: string; onDone: () => Promise<void> }) {
+  const t = useTranslations('tests.lecturer.live')
+  const [open, setOpen] = useState(false)
+
+  return (
+    <>
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        className="h-11 sm:h-8"
+        onClick={() => setOpen(true)}
+        aria-label={t('reopenHandInLabel', { name })}
+      >
+        <RotateCcw aria-hidden="true" data-icon="inline-start" />
+        {t('reopenHandIn')}
+      </Button>
+      <ConfirmAction
+        open={open}
+        onOpenChange={setOpen}
+        action={async () => {
+          const result = await reopenHandInAction(attemptId)
+          if (result.ok) await onDone()
+          return result
+        }}
+        fields={{}}
+        title={t('reopenHandInTitle', { name })}
+        body={t('reopenHandInBody')}
+        note={t('reopenHandInNote')}
+        confirmLabel={t('reopenHandInConfirm')}
+        renderError={renderError}
+      />
+    </>
   )
 }
 

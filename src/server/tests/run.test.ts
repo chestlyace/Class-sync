@@ -36,6 +36,7 @@ import {
   getLiveTest,
   getTestResults,
   letBackIn,
+  reopenHandIn,
   startTest,
 } from './run'
 import { sendPush } from '@/server/push/send'
@@ -602,6 +603,60 @@ describe('running a test (lecturer)', () => {
     })
   })
 
+  it('reopenHandIn undoes a hand-in made by mistake: same answers and deadline, logged with who did it', async () => {
+    const { lecturer, algo, carol } = await setup()
+    const q = await insertTest(lecturer, algo.id)
+    setClock(T0)
+    await startTest(lecturer, q.test.id)
+    const a = await join(q.test.id, carol, at(1))
+    await answer(a.id, q.q1.id, { optionId: q.o2.id }, at(2))
+    await close(a.id, 'handed_in', at(3))
+
+    setClock(at(5))
+    await reopenHandIn(lecturer, a.id)
+
+    const [stored] = await db.select().from(testAttempt).where(eq(testAttempt.id, a.id))
+    expect(stored).toMatchObject({ closedAt: null, closedReason: null, exitsSinceReopen: 0 })
+    const logs = await db.select().from(testLog).where(eq(testLog.attemptId, a.id))
+    expect(logs.map((l) => [l.kind, l.at, l.byUserId])).toEqual(
+      expect.arrayContaining([['reopened', at(5), lecturer.user.id]]),
+    )
+    const answers = await db.select().from(testAnswer).where(eq(testAnswer.attemptId, a.id))
+    expect(answers).toHaveLength(1)
+    const live = await getLiveTest(lecturer, q.test.id)
+    expect(live.endsAt).toEqual(at(30))
+    expect(live.rows.find((r) => r.attemptId === a.id)).toMatchObject({ status: 'working', answered: 1 })
+  })
+
+  it('reopenHandIn on an attempt not handed in is CONFLICT not_handed_in; once the test is over, test_over', async () => {
+    const { lecturer, algo, alice, bob, carol } = await setup()
+    const q = await insertTest(lecturer, algo.id)
+    setClock(T0)
+    await startTest(lecturer, q.test.id)
+    const working = await join(q.test.id, alice, at(1))
+    const left = await join(q.test.id, carol, at(1))
+    await close(left.id, 'left', at(4), 3)
+    const handedIn = await join(q.test.id, bob, at(1))
+    await close(handedIn.id, 'handed_in', at(3))
+
+    setClock(at(5))
+    for (const attempt of [working, left]) {
+      await expect(reopenHandIn(lecturer, attempt.id)).rejects.toMatchObject({
+        code: 'CONFLICT',
+        details: { reason: 'not_handed_in' },
+      })
+    }
+
+    setClock(at(8))
+    await endTestForEveryone(lecturer, q.test.id)
+    await expect(reopenHandIn(lecturer, handedIn.id)).rejects.toMatchObject({
+      code: 'CONFLICT',
+      details: { reason: 'test_over' },
+    })
+    const [stored] = await db.select().from(testAttempt).where(eq(testAttempt.id, handedIn.id))
+    expect(stored.closedReason).toBe('handed_in')
+  })
+
   it('letBackIn re-checks inside its transaction that the test is still running', async () => {
     const { lecturer, algo, carol } = await setup()
     const q = await insertTest(lecturer, algo.id)
@@ -808,6 +863,7 @@ describe('running a test (lecturer)', () => {
       await expect(endTestForEveryone(who, q.test.id)).rejects.toMatchObject({ code: 'FORBIDDEN' })
       await expect(getLiveTest(who, q.test.id)).rejects.toMatchObject({ code: 'FORBIDDEN' })
       await expect(letBackIn(who, left.id)).rejects.toMatchObject({ code: 'FORBIDDEN' })
+      await expect(reopenHandIn(who, left.id)).rejects.toMatchObject({ code: 'FORBIDDEN' })
       await expect(getAttemptLog(who, left.id)).rejects.toMatchObject({ code: 'FORBIDDEN' })
       await expect(getTestResults(who, q.test.id)).rejects.toMatchObject({ code: 'FORBIDDEN' })
     }
@@ -817,6 +873,7 @@ describe('running a test (lecturer)', () => {
     await expect(getLiveTest(lecturer, 'no-such-test')).rejects.toMatchObject({ code: 'FORBIDDEN' })
     await expect(getTestResults(lecturer, 'no-such-test')).rejects.toMatchObject({ code: 'FORBIDDEN' })
     await expect(letBackIn(lecturer, 'no-such-attempt')).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    await expect(reopenHandIn(lecturer, 'no-such-attempt')).rejects.toMatchObject({ code: 'FORBIDDEN' })
     await expect(getAttemptLog(lecturer, 'no-such-attempt')).rejects.toMatchObject({ code: 'FORBIDDEN' })
 
     // Nothing changed.

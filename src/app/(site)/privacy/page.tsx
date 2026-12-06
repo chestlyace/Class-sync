@@ -19,7 +19,7 @@ const sections = [
   { key: 'services', intro: true, items: ['hosting', 'database', 'email', 'announcements', 'errors', 'push', 'whatsapp', 'ai', 'aiAssignments', 'google', 'meet'] },
   { key: 'assistants', items: ['body'] },
   { key: 'cookies', items: ['body'] },
-  { key: 'rights', items: ['edit', 'google', 'whatsapp', 'meet', 'announcements', 'delete', 'keep'] },
+  { key: 'rights', items: ['edit', 'google', 'whatsapp', 'meet', 'announcements', 'delete', 'keep', 'unconfirmed'] },
   { key: 'changes', items: ['body'] },
 ] as const
 

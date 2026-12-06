@@ -158,7 +158,8 @@
       "notLinked": "An account with this email already exists, but its email address isn't confirmed yet, so Google can't sign in to it. Sign in with your password and we'll email you a confirmation link, or use Forgot password? to choose a new password, which confirms the address too. After that, Continue with Google works.",
       "linkedElsewhere": "This Google account already signs in to another Clasync account.",
       "cancelled": "Google sign-in was cancelled.",
-      "failed": "Signing in with Google didn't work. Try again."
+      "failed": "Signing in with Google didn't work. Try again.",
+      "expired": "The Google page expired or was opened twice, so it didn't go through. Try again, in this same browser."
     }
   },
   "nav": {
@@ -380,6 +381,16 @@
       "body": "Thanks for joining Clasync. Please confirm your email address to activate your account.",
       "cta": "Verify my email",
       "fallback": "If the button doesn't work, copy and paste this link into your browser:",
+      "ignore": "If you didn't create a Clasync account, you can safely ignore this email."
+    },
+    "verifyReminder": {
+      "subject": "Finish setting up your Clasync account",
+      "greeting": "Hello,",
+      "body": "You started creating a Clasync account but haven't confirmed it yet, so you can't use it. Confirm your email address with the button below. The link works for 7 days.",
+      "cta": "Confirm my email",
+      "whatsapp": "No email arriving? Sign in at clasync.online with your email and password, then confirm with a WhatsApp code instead.",
+      "fallback": "If the button doesn't work, copy and paste this link into your browser:",
+      "removal": "An account that stays unconfirmed is removed about a month after sign-up. You can create a new one at any time.",
       "ignore": "If you didn't create a Clasync account, you can safely ignore this email."
     },
     "resetPassword": {
@@ -1562,6 +1573,10 @@
       "notAssessed": "No part applies to you yet, so you haven't been assessed.",
       "score": "{score} / {points}",
       "componentsLabel": "CA by part",
+      "testsIn": "Tests in {name}",
+      "testScore": "{score} / {outOf}",
+      "notCounted": "Not counted",
+      "catchUp": "catch-up",
       "name": {
         "attendance": "Attendance",
         "assignments": "Assignments",
@@ -1725,6 +1740,12 @@
         "letBackIn": "Let back in",
         "letBackInLabel": "Let {name} back in",
         "lettingIn": "Letting in…",
+        "reopenHandIn": "Reopen",
+        "reopenHandInLabel": "Reopen {name}'s hand-in",
+        "reopenHandInTitle": "Reopen {name}'s hand-in?",
+        "reopenHandInBody": "Use this only if the student handed in by mistake. Their answers stay and the deadline is the same.",
+        "reopenHandInNote": "Ask the student to reload the test page to carry on, then hand in again.",
+        "reopenHandInConfirm": "Reopen",
         "log": {
           "title": "{name}: log",
           "description": "Exits, endings and reopenings, oldest first. Times are in the school's time zone.",
@@ -1736,6 +1757,22 @@
           "handed_in": "Handed in"
         },
         "copyLinkShort": "Copy link"
+      },
+      "preview": {
+        "title": "Preview",
+        "summary": "{count, plural, one {The question as students see it} other {The # questions as students see them}}",
+        "shuffled": "Read-only. Answers and marking guides are hidden. Each student gets the questions and options in their own order.",
+        "inOrder": "Read-only. Answers and marking guides are hidden. Students get the questions in this order.",
+        "questionN": "Question {n}"
+      },
+      "paper": {
+        "metaTitle": "Student's answers",
+        "open": "See {name}'s answers",
+        "back": "All results",
+        "total": "Score",
+        "notJoined": "{name} didn't take this test, so there are no answers to show.",
+        "answer": "Student's answer",
+        "guide": "Marking guide"
       },
       "results": {
         "title": "Results",
@@ -1783,6 +1820,7 @@
         "started": "The test has started: it can no longer be changed or deleted.",
         "notStarted": "The test hasn't started yet.",
         "notEnded": "This student wasn't ended for leaving.",
+        "notHandedIn": "This student hasn't handed in.",
         "testOver": "The test is over: nobody can be let back in.",
         "isCatchUp": "A catch-up counts like the test it catches up on: change it there."
       },
@@ -1850,6 +1888,7 @@
         "handInAll": "You have answered every question.",
         "handInUnanswered": "{count, plural, one {# question is} other {# questions are}} still unanswered.",
         "handInFinal": "You can't change your answers after handing in.",
+        "handInSure": "I've finished and want to hand in my answers.",
         "handingIn": "Handing in…",
         "handInOffline": "No connection. Your answers are saved on this device; hand in again once you are back online.",
         "handInFailed": "We couldn't hand in your answers. They are saved on this device; please try again."
@@ -2071,6 +2110,8 @@
       "itemCount": "{count, plural, =0 {Empty} one {# item} other {# items}}",
       "hiddenPill": "Hidden from students",
       "hiddenNote": "Students can't see this topic yet.",
+      "download": "Download {title}",
+      "downloadShort": "Download",
       "show": "Show to students",
       "kind": {
         "note": "Note",
@@ -2225,6 +2266,9 @@
       "practiceMeta": "{count, plural, one {# question} other {# questions}} · doesn't count for marks",
       "openFile": "Open {title}{isNew, select, true {, new} other {}}{hasMeta, select, true {, {meta}} other {}}",
       "openLink": "Open {title}{isNew, select, true {, new} other {}}{hasMeta, select, true {, {meta}} other {}} (new tab)",
+      "downloadFileRow": "Download {title}{isNew, select, true {, new} other {}}{hasMeta, select, true {, {meta}} other {}}",
+      "download": "Download {title}",
+      "downloadShort": "Download",
       "updated": "{lecturer} · updated {date}",
       "allNotes": "All notes",
       "practise": "Practise this topic",
@@ -2838,7 +2882,7 @@
       "location": "At an attendance check-in only: your position at that moment, to confirm you are at the school. Clasync does not follow your location at any other time.",
       "signIns": "When you sign in: the IP address and browser of that session, to keep your account secure.",
       "whatsapp": "If you connect WhatsApp or verify with it: your WhatsApp number, to send you your class alerts and, if you choose, to verify your account, sign you in and help you recover it.",
-    "meet": "If you are a lecturer and create a classroom for a course: the address, code and ID of the Google Meet room, and the keys Google gives Clasync to create it, stored encrypted."
+      "meet": "If you are a lecturer and create a classroom for a course: the address, code and ID of the Google Meet room, and the keys Google gives Clasync to create it, stored encrypted."
     },
     "access": {
       "title": "Who can see it",
@@ -2860,7 +2904,7 @@
       "aiAssignments": "When a lecturer asks Clasync to suggest marks for an assignment, the student's answer and files are sent to Amazon Bedrock in the European Union to produce a suggestion. Clasync does not add the student's name, matricule or email; anything written in the work itself is sent as it is. The work is not used to train AI models. The lecturer decides every mark.",
       "google": "Google, only if you choose Continue with Google.",
       "whatsapp": "If you connect WhatsApp or verify with it, your alerts and codes are sent through Amazon Web Services (AWS) and Meta (WhatsApp), which see your number and the message.",
-    "meet": "Google Meet, only if you are a lecturer and create a classroom for a course. You let Clasync create Meet rooms in your Google account, and you stay the host. Clasync can only create rooms. It cannot see your calendar, your mail, your files or your other meetings. Clasync's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements."
+      "meet": "Google Meet, only if you are a lecturer and create a classroom for a course. You let Clasync create Meet rooms in your Google account, and you stay the host. Clasync can only create rooms. It cannot see your calendar, your mail, your files or your other meetings. Clasync's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements."
     },
     "assistants": {
       "title": "AI assistants connected by lecturers",
@@ -2877,8 +2921,9 @@
       "announcements": "You can stop announcement emails with the link at the bottom of each one, or with the switch in Settings. Emails about your account, such as verification and password reset, continue.",
       "delete": "To get a copy of your data or have your account deleted, write to <email>{address}</email>. Deleting an account deletes its data with it.",
       "keep": "Clasync keeps your data while your account exists.",
+      "unconfirmed": "An account whose email or WhatsApp number is never confirmed, and that is never signed in to, gets one reminder email and is deleted about a month after sign-up.",
       "whatsapp": "To stop WhatsApp alerts, send STOP on WhatsApp or tap Disconnect in Settings. You can also remove the number you use to sign in from Settings, once your email is verified.",
-    "meet": "You can take back the Meet permission at any time in your Google account's security settings. Clasync then stops creating rooms for you, and you can paste a Meet link for each class instead."
+      "meet": "You can take back the Meet permission at any time in your Google account's security settings. Clasync then stops creating rooms for you, and you can paste a Meet link for each class instead."
     },
     "changes": {
       "title": "Changes to this page",

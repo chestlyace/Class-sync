@@ -4,7 +4,7 @@ import { ErrorCodeMessage } from "@/components/action-error";
 import { SectionHeading } from "@/components/page-header";
 import { DEFAULT_LOCALE, isLocale } from "@/i18n/locale";
 import { formatDecimal } from "@/lib/number-format";
-import { getMyCa } from "@/server/performance/service";
+import { getMyCa, type MyCaTest } from "@/server/performance/service";
 import { loadPage } from "../../load-page";
 
 /**
@@ -110,6 +110,16 @@ export async function MyCa({ courseId }: { courseId: string }) {
                         })
                       : t(`how.${c.key}`)}
                 </p>
+                {c.key === "tests" && (
+                  <CaTests
+                    tests={result.data.tests.filter((test) =>
+                      c.id === "tests" ? true : `tests:${test.groupId}` === c.id,
+                    )}
+                    label={t("testsIn", { name: c.name ?? t("name.tests") })}
+                    num={num}
+                    t={t}
+                  />
+                )}
               </li>
             ))}
           </ul>
@@ -128,5 +138,54 @@ export async function MyCa({ courseId }: { courseId: string }) {
         </>
       )}
     </section>
+  );
+}
+
+/**
+ * The tests that count in one part of the CA: each one's mark, and "not counted" for a test its
+ * best N leaves out. Nothing when no test counts there yet.
+ */
+function CaTests({
+  tests,
+  label,
+  num,
+  t,
+}: {
+  tests: MyCaTest[];
+  label: string;
+  num: (value: number) => string;
+  t: Awaited<ReturnType<typeof getTranslations<"performance.student">>>;
+}) {
+  if (tests.length === 0) return null;
+  return (
+    <ul aria-label={label} className="mt-1 flex flex-col gap-1.5 border-l-2 pl-3">
+      {tests.map((test) => (
+        <li
+          key={test.testId}
+          className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 text-sm"
+        >
+          <span className="min-w-0 break-words">
+            {test.title}
+            {test.catchUp && (
+              <span className="text-muted-foreground"> · {t("catchUp")}</span>
+            )}
+          </span>
+          <span className="flex items-baseline gap-2">
+            {!test.counted && (
+              <span className="text-xs text-muted-foreground">{t("notCounted")}</span>
+            )}
+            <span
+              className={
+                test.counted
+                  ? "font-mono tracking-[0.04em]"
+                  : "font-mono tracking-[0.04em] text-muted-foreground line-through"
+              }
+            >
+              {t("testScore", { score: num(test.score), outOf: num(test.outOf) })}
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -43,9 +43,19 @@ export function sameOrigin(request: Request): boolean {
   return originHost !== '' && originHost === host
 }
 
-/** The JSON body; blank → undefined; not JSON or too large → VALIDATION { fields: ['body'] }. */
+/**
+ * The JSON body; blank → undefined; not JSON, too large or cut off → VALIDATION { fields: ['body'] }.
+ * Cut off: the client hung up mid-upload (the runner gives up after 15 s on a weak connection and
+ * retries), so Node fails the read with "Error: aborted". Nothing ran and nobody waits for the
+ * answer, so it is not logged as an unexpected error (CLASYNC-1D).
+ */
 export async function readJson(request: Request): Promise<unknown> {
-  const text = await request.text()
+  let text: string
+  try {
+    text = await request.text()
+  } catch {
+    invalid('body')
+  }
   if (text.length > MAX_BODY_CHARS) invalid('body')
   if (text.trim() === '') return undefined
   try {
@@ -65,7 +75,13 @@ export async function handleJson<T>(request: Request, tag: string, fn: () => Pro
   try {
     return respond(await toActionResult(fn))
   } catch (err) {
-    console.error(`[${tag}] unexpected error`, err instanceof Error ? err.name : 'UnknownError')
+    // Name and code only (a Postgres SQLSTATE, a Node code): the message may quote a student's answers.
+    console.error(`[${tag}] unexpected error`, err instanceof Error ? err.name : 'UnknownError', errorCode(err) ?? 'no code')
     return Response.json({ ok: false, code: 'INTERNAL' }, { status: 500, headers: NO_STORE })
   }
+}
+
+function errorCode(err: unknown): string | undefined {
+  const code = typeof err === 'object' && err !== null ? (err as { code?: unknown }).code : undefined
+  return typeof code === 'string' && /^[A-Z0-9_]{1,40}$/i.test(code) ? code : undefined
 }

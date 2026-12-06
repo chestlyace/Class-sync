@@ -41,6 +41,9 @@ const GOOGLE_ERROR_KEYS: Record<string, string> = {
   account_already_linked_to_different_user: 'auth.google.linkedElsewhere',
   ACCOUNT_SUSPENDED: 'auth.errors.accountSuspended',
   access_denied: 'auth.google.cancelled',
+  // The Google page was left open too long, opened twice, or finished in another browser.
+  state_mismatch: 'auth.google.expired',
+  state_not_found: 'auth.google.expired',
 }
 
 /**

@@ -34,6 +34,7 @@ import {
   claimResourceFile,
   confirmUpload,
   getFileForDownload,
+  isInline,
   receiveLocalUpload,
   requestUpload,
 } from './service'
@@ -424,13 +425,17 @@ describe('files service', () => {
     expect((await getFileForDownload(lecturer, draftFile)).info.id).toBe(draftFile)
   })
 
-  it('download: Word files are attachments, images inline', async () => {
+  it('download: Word, PowerPoint and HEIC files are attachments; PDFs and JPEG/PNG/WebP inline unless a download is asked for', async () => {
     const { lecturer, published } = await setup()
     const docx = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
     const cases = [
       { name: 'a.docx', mimeType: docx, inline: false },
       { name: 'a.doc', mimeType: 'application/msword', inline: false },
+      { name: 'a.heic', mimeType: 'image/heic', inline: false },
       { name: 'a.jpg', mimeType: 'image/jpeg', inline: true },
+      { name: 'a.png', mimeType: 'image/png', inline: true },
+      { name: 'a.webp', mimeType: 'image/webp', inline: true },
+      { name: 'a.pdf', mimeType: PDF, inline: true },
     ]
     for (const c of cases) {
       const { fileId, target } = await requestUpload(lecturer, { purpose: 'assignment', assignmentId: published, name: c.name, mimeType: c.mimeType, size: 1 })
@@ -439,7 +444,17 @@ describe('files service', () => {
       const got = await getFileForDownload(lecturer, fileId)
       expect(got.inline, c.name).toBe(c.inline)
       await got.stream.cancel()
+      const asked = await getFileForDownload(lecturer, fileId, { download: true })
+      expect(asked.inline, `${c.name} (download)`).toBe(false)
+      await asked.stream.cancel()
     }
+  })
+
+  it('isInline is an allow-list: script-capable types never open in the browser', () => {
+    for (const mimeType of ['text/html', 'image/svg+xml', 'application/xhtml+xml', 'text/xml', 'application/octet-stream', '']) {
+      expect(isInline(mimeType), mimeType).toBe(false)
+    }
+    expect(isInline(' Application/PDF ')).toBe(true)
   })
 
   it('assertConfirmedFilesOwnedBy rejects an 11th file, a foreign file, an unconfirmed file and a wrong purpose', async () => {

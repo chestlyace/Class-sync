@@ -23,6 +23,7 @@ import {
   getAttemptLog,
   getLiveTest,
   letBackIn,
+  reopenHandIn,
   startTest,
   type LiveTest,
   type LogEntry,
@@ -120,6 +121,14 @@ export async function endTestAction(testId: string): Promise<ActionResult<null>>
 export async function letBackInAction(attemptId: string): Promise<ActionResult<null>> {
   return toActionResult(async () => {
     await letBackIn(await getCtx(), requireId(attemptId, 'attemptId'))
+    return null
+  })
+}
+
+/** Undoes a student's mistaken hand-in while the test runs. */
+export async function reopenHandInAction(attemptId: string): Promise<ActionResult<null>> {
+  return toActionResult(async () => {
+    await reopenHandIn(await getCtx(), requireId(attemptId, 'attemptId'))
     return null
   })
 }

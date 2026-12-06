@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { type CaInput, computeCa, isSlipping, rankRows } from './compute'
+import { type CaInput, computeCa, isSlipping, keptTests, rankRows } from './compute'
 import { type CaSettings, DEFAULT_SETTINGS } from './rules'
 
 const EMPTY: CaInput = {
@@ -357,5 +357,16 @@ describe('isSlipping', () => {
     expect(isSlipping(result(10, 10), 0.74, 3)).toBe(true)
     expect(isSlipping(result(10, 10), 0.75, 3)).toBe(false)
     expect(isSlipping(result(10, 10), null, 5)).toBe(false)
+  })
+})
+
+describe('keptTests', () => {
+  it('keeps the best N by ratio, equal ratios keeping the earlier test; all without best N', () => {
+    const list = [{ ratio: 0.5 }, { ratio: 0.9 }, { ratio: 0.5 }, { ratio: 0.2 }]
+    expect([...keptTests(list, 2)].sort()).toEqual([0, 1])
+    expect([...keptTests(list, 1)]).toEqual([1])
+    expect([...keptTests(list, null)].sort()).toEqual([0, 1, 2, 3])
+    expect([...keptTests(list, 10)].sort()).toEqual([0, 1, 2, 3])
+    expect(keptTests([], 2).size).toBe(0)
   })
 })

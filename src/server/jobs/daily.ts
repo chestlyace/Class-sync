@@ -1,3 +1,4 @@
+import { runUnverifiedHousekeeping, type UnverifiedRun } from '@/server/accounts/unverified'
 import { runDueReminders } from '@/server/assignments/reminders'
 import { now } from '@/server/core/clock'
 import { pruneRateLimits } from '@/server/lib/rate-limit'
@@ -17,6 +18,7 @@ export type RemindersRun =
       rateLimitsPruned: number | null
       opsEventsPruned: number | null
       notificationsPruned: number | null
+      unverified: UnverifiedRun | null
     }
   | { ok: false }
 
@@ -38,6 +40,11 @@ export async function runRemindersDaily(): Promise<RemindersRun> {
     console.error('[cron/reminders] pruning old inbox items failed', error)
     return null
   })
+  // One "confirm your account" reminder, then deletion of accounts never used a month after sign-up.
+  const unverified = await runUnverifiedHousekeeping(now()).catch((error: unknown) => {
+    console.error('[cron/reminders] unverified accounts run failed', error)
+    return null
+  })
   try {
     const result = await runDueReminders()
     await recordOpsEventDefault({
@@ -45,7 +52,15 @@ export async function runRemindersDaily(): Promise<RemindersRun> {
       ok: true,
       detail: { assignments: result.assignments, reminded: result.reminded },
     })
-    return { ok: true, ...result, oauthClientsPruned, rateLimitsPruned, opsEventsPruned, notificationsPruned }
+    return {
+      ok: true,
+      ...result,
+      oauthClientsPruned,
+      rateLimitsPruned,
+      opsEventsPruned,
+      notificationsPruned,
+      unverified,
+    }
   } catch (error) {
     console.error('[cron/reminders] run failed', error)
     await recordOpsEventDefault({ kind: 'cron_reminders', ok: false, detail: { error: 'run failed' } })

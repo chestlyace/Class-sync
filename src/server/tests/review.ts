@@ -3,7 +3,7 @@ import { now } from '@/server/core/clock'
 import type { Ctx } from '@/server/core/context'
 import { AppError } from '@/server/core/errors'
 import { requireRole } from '@/server/core/guards'
-import { isOnCourseRoster } from '@/server/courses/roster'
+import { courseRosterQuery, isOnCourseRoster } from '@/server/courses/roster'
 import type { Db } from '@/server/db'
 import { course, testAnswer, testAttempt, testPracticeOutcome } from '@/server/db/schema'
 import type { PracticeQuestionView } from '@/server/revision/authoring'
@@ -11,7 +11,7 @@ import { familyHolds } from '@/server/revision/hold'
 import { mayTakeCatchUp } from './catch-up'
 import { scoreAttempt, type ScoringAnswer } from './paper'
 import { testState } from './phase'
-import { loadStoredQuestions, loadTestRow, type StoredQuestion, type TestRow } from './queries'
+import { loadStoredQuestions, loadTestRow, requireOwnedTest, type StoredQuestion, type TestRow } from './queries'
 import { questionMark } from './rules'
 
 /**
@@ -111,10 +111,36 @@ export async function getReviewAccess(ctx: Ctx, testId: string): Promise<ReviewA
 export async function getTestReview(ctx: Ctx, testId: string): Promise<TestReview> {
   const { test, questions, access } = await loadForStudent(ctx, testId)
   requireOpen(access)
+  return buildReview(ctx.db, test, questions, ctx.user.id)
+}
 
+export type StudentPaper = TestReview & { courseId: string; studentId: string; name: string; matricule: string | null }
+
+/**
+ * One student's paper for the test's lecturer: the same view as the student's review, with their
+ * name. Only once results are out (CONFLICT not_released before), so the names stay hidden while
+ * short answers are being marked. A student not on the roster now is NOT_FOUND.
+ */
+export async function getStudentPaper(ctx: Ctx, testId: string, studentId: string): Promise<StudentPaper> {
+  const { test } = await requireOwnedTest(ctx, testId)
+  const [questions, [student]] = await Promise.all([
+    loadStoredQuestions(ctx.db, test.id),
+    courseRosterQuery(ctx.db, { courseId: test.courseId, studentId }),
+  ])
+  if (!student) throw new AppError('NOT_FOUND', 'This student is not on the course')
+  const hasShort = questions.some((q) => q.kind === 'short')
+  if (testState({ ...test, hasShort }, now()) !== 'released') {
+    throw new AppError('CONFLICT', 'Results are not out yet', { reason: 'not_released' })
+  }
+  const review = await buildReview(ctx.db, test, questions, studentId)
+  return { ...review, courseId: test.courseId, studentId, name: student.name, matricule: student.matricule }
+}
+
+/** A student's answers to a test, with the answer key, their marks and the comments. No access check. */
+async function buildReview(db: Db, test: TestRow, questions: StoredQuestion[], studentId: string): Promise<TestReview> {
   const [[found], answers, attempts] = await Promise.all([
-    ctx.db.select({ title: course.title }).from(course).where(eq(course.id, test.courseId)),
-    ctx.db
+    db.select({ title: course.title }).from(course).where(eq(course.id, test.courseId)),
+    db
       .select({
         questionId: testAnswer.questionId,
         optionId: testAnswer.optionId,
@@ -124,11 +150,11 @@ export async function getTestReview(ctx: Ctx, testId: string): Promise<TestRevie
       })
       .from(testAnswer)
       .innerJoin(testAttempt, eq(testAttempt.id, testAnswer.attemptId))
-      .where(and(eq(testAttempt.testId, test.id), eq(testAttempt.studentId, ctx.user.id))),
-    ctx.db
+      .where(and(eq(testAttempt.testId, test.id), eq(testAttempt.studentId, studentId))),
+    db
       .select({ id: testAttempt.id })
       .from(testAttempt)
-      .where(and(eq(testAttempt.testId, test.id), eq(testAttempt.studentId, ctx.user.id))),
+      .where(and(eq(testAttempt.testId, test.id), eq(testAttempt.studentId, studentId))),
   ])
 
   const scoring = questions.map((q) => ({

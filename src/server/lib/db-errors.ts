@@ -1,6 +1,18 @@
 const UNIQUE_VIOLATION = '23505'
+// 23503 for a plain (NO ACTION) foreign key, 23001 for one declared ON DELETE RESTRICT.
+const REFERENCE_VIOLATIONS = new Set(['23503', '23001'])
 
 type PgErrorLike = { code?: unknown; constraint?: unknown; cause?: unknown }
+
+/** True when `err` is a Postgres foreign key violation (SQLSTATE 23503 or 23001), e.g. deleting a row something still points at. */
+export function isForeignKeyViolation(err: unknown): boolean {
+  let current: unknown = err
+  for (let depth = 0; depth < 5 && typeof current === 'object' && current !== null; depth++) {
+    if (REFERENCE_VIOLATIONS.has(String((current as PgErrorLike).code))) return true
+    current = (current as PgErrorLike).cause
+  }
+  return false
+}
 
 /**
  * True when `err` is a Postgres unique violation (SQLSTATE 23505). Drizzle wraps driver
