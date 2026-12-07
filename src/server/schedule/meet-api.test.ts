@@ -25,11 +25,14 @@ function fake(...responses: Response[]) {
 
 describe('createMeetSpace', () => {
   let logged: ReturnType<typeof vi.spyOn>
+  let warned: ReturnType<typeof vi.spyOn>
   beforeEach(() => {
     logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+    warned = vi.spyOn(console, 'warn').mockImplementation(() => {})
   })
   afterEach(() => {
     logged.mockRestore()
+    warned.mockRestore()
   })
 
   it('creates a restricted space', async () => {
@@ -94,19 +97,58 @@ describe('createMeetSpace', () => {
     expect(calls).toHaveLength(2)
   })
 
-  it('logs every refusal with Google\'s reason and never the token', async () => {
+  it('only warns when a personal account can\'t create a RESTRICTED space and the plain retry works (CLASYNC-19)', async () => {
+    const refused = {
+      error: {
+        status: 'PERMISSION_DENIED',
+        message: 'updateAccessType is not available to the user.',
+        details: [{ reason: 'PERMISSION_DENIED' }],
+      },
+    }
+    const { fetchImpl, calls } = fake(json(403, refused), json(200, space))
+    const result = await createMeetSpace('tok', fetchImpl)
+    expect(result.knockingConfirmed).toBe(false)
+    expect(calls).toHaveLength(2)
+    expect(logged).not.toHaveBeenCalled()
+    expect(warned).toHaveBeenCalledOnce()
+    expect(warned).toHaveBeenCalledWith('[meet] Google Meet refused spaces.create', {
+      step: 'restricted',
+      httpStatus: 403,
+      status: 'PERMISSION_DENIED',
+      reasons: ['PERMISSION_DENIED'],
+      message: 'updateAccessType is not available to the user.',
+    })
+  })
+
+  it('logs a refusal that is not retried as an error', async () => {
+    const { fetchImpl } = fake(json(500, { error: { status: 'INTERNAL' } }))
+    await createMeetSpace('tok', fetchImpl).catch(() => {})
+    expect(warned).not.toHaveBeenCalled()
+    expect(logged).toHaveBeenCalledOnce()
+    expect(logged.mock.calls[0][1]).toMatchObject({ step: 'restricted', httpStatus: 500 })
+  })
+
+  it('logs every refusal with Google\'s reason and never the token, as an error once the retry fails too', async () => {
     const denied = { error: { status: 'PERMISSION_DENIED', message: 'The caller does not have permission' } }
     const { fetchImpl } = fake(json(403, denied), json(403, denied))
     await createMeetSpace('secret-token', fetchImpl).catch(() => {})
-    expect(logged).toHaveBeenCalledTimes(2)
-    expect(logged).toHaveBeenCalledWith('[meet] Google Meet refused spaces.create', {
+    expect(warned).toHaveBeenCalledOnce()
+    expect(warned).toHaveBeenCalledWith('[meet] Google Meet refused spaces.create', {
       step: 'restricted',
       httpStatus: 403,
       status: 'PERMISSION_DENIED',
       reasons: [],
       message: 'The caller does not have permission',
     })
-    expect(JSON.stringify(logged.mock.calls)).not.toContain('secret-token')
+    expect(logged).toHaveBeenCalledOnce()
+    expect(logged).toHaveBeenCalledWith('[meet] Google Meet refused spaces.create', {
+      step: 'plain',
+      httpStatus: 403,
+      status: 'PERMISSION_DENIED',
+      reasons: [],
+      message: 'The caller does not have permission',
+    })
+    expect(JSON.stringify([...logged.mock.calls, ...warned.mock.calls])).not.toContain('secret-token')
   })
 
   it('throws a plain Error, not MeetPermissionError, when the Meet API is not enabled', async () => {

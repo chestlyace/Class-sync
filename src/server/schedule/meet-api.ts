@@ -55,9 +55,15 @@ async function post(accessToken: string, body: object, fetchImpl: typeof fetch):
   })
 }
 
-/** Google's own reason, so every refusal reaches Sentry with enough to act on. Never the token. */
-function logRefusal(step: 'restricted' | 'plain', res: Response, err: GoogleError): void {
-  console.error('[meet] Google Meet refused spaces.create', {
+/**
+ * Logs Google's own reason, never the token. A refusal that ends in a failure is a `console.error`, so it reaches
+ * Sentry with enough to act on. A RESTRICTED refusal that we retry without the setting is expected (personal Google
+ * accounts can't change a meeting's access type: "updateAccessType is not available to the user", CLASYNC-19), so it
+ * is only a `console.warn`, which stays out of Sentry. If the retry fails too, that refusal is logged as an error.
+ */
+function logRefusal(step: 'restricted' | 'plain', res: Response, err: GoogleError, retrying = false): void {
+  const log = retrying ? console.warn : console.error
+  log('[meet] Google Meet refused spaces.create', {
     step,
     httpStatus: res.status,
     status: err.status,
@@ -93,8 +99,9 @@ export async function createMeetSpace(accessToken: string, fetchImpl: typeof fet
   let err: GoogleError | null = res.ok ? null : await readError(res)
 
   if (err) {
-    logRefusal('restricted', res, err)
-    if (worthRetryingWithoutConfig(res, err)) {
+    const retrying = worthRetryingWithoutConfig(res, err)
+    logRefusal('restricted', res, err, retrying)
+    if (retrying) {
       knockingConfirmed = false
       res = await post(accessToken, {}, fetchImpl)
       err = res.ok ? null : await readError(res)
