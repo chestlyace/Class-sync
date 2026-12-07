@@ -357,6 +357,7 @@ function colleagueJoinedPush(ctx: Ctx, classId: string, data: LecturerJoinData):
       colleagueName: ctx.user.name,
       url: '/classes/' + encodeURIComponent(classId),
       tag: `colleague-${classId}-${ctx.user.id}`,
+      classId,
     }),
   }))
 }

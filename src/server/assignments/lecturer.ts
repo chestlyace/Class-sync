@@ -457,6 +457,7 @@ export async function publishAssignment(ctx: Ctx, assignmentId: string): Promise
             dueAt: updated.dueAt,
             url: '/assignments/' + encodeURIComponent(updated.id),
             tag: `assignment-${updated.id}`,
+            courseId: course.id,
           }),
         })),
       )
@@ -773,6 +774,7 @@ export async function releaseGrades(ctx: Ctx, assignmentId: string): Promise<{ r
             assignmentTitle: row.title,
             url: '/assignments/' + encodeURIComponent(row.id),
             tag: `grades-${row.id}`,
+            courseId: course.id,
           }),
         })),
       )

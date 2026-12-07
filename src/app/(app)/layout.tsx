@@ -9,6 +9,8 @@ import { getCtx, getSessionUser } from '@/server/auth/session'
 import { isAdmin } from '@/server/core/admin'
 import { isVerificationPending } from '@/server/core/guards'
 import { listSeenGuides } from '@/server/guides/service'
+import { listNotifications, unreadCount } from '@/server/notifications/service'
+import { NAV_INBOX_ITEMS, toEntries } from './notifications/entries'
 
 /** Signed-in area: pill nav, phone bottom nav, the verification banner when needed, and the in-app guides. */
 export default async function AppLayout({ children }: LayoutProps<'/'>) {
@@ -23,11 +25,17 @@ export default async function AppLayout({ children }: LayoutProps<'/'>) {
     redirect(next && next !== '/dashboard' ? `/sign-in?next=${encodeURIComponent(next)}` : '/sign-in')
   }
   const pending = isVerificationPending(user)
+  const ctx = await getCtx()
   // Which guides this account has finished or closed: those never start by themselves again.
-  const seenGuides = await listSeenGuides(await getCtx())
+  // The inbox count and latest items feed the bell in the nav (indexed reads, done together).
+  const [seenGuides, unread, latest] = await Promise.all([
+    listSeenGuides(ctx),
+    unreadCount(ctx),
+    listNotifications(ctx, { limit: NAV_INBOX_ITEMS }),
+  ])
   return (
     <>
-      <SiteNav user={user} />
+      <SiteNav user={user} inbox={{ unread, entries: toEntries(latest.items, user.locale) }} />
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 px-4 pt-8 pb-32 sm:pt-12 md:pb-20">
         {pending && <VerifyBanner email={user.email} whatsapp={await whatsAppCodesOpen()} />}
         {children}

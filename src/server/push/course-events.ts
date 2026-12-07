@@ -37,7 +37,7 @@ async function toRoster(
   return safePushItems(kind, () =>
     roster.map((r) => ({
       userId: r.studentId,
-      payload: pushPayload(kind, locales.get(r.studentId) ?? 'en', vars(row.title)),
+      payload: pushPayload(kind, locales.get(r.studentId) ?? 'en', { ...vars(row.title), courseId }),
     })),
   )
 }
@@ -56,7 +56,10 @@ async function toLecturer(
   if (!row) return []
   const locales = await localesOf(db, [row.lecturerId])
   return safePushItems(kind, () => [
-    { userId: row.lecturerId, payload: pushPayload(kind, locales.get(row.lecturerId) ?? 'en', vars(row.title)) },
+    {
+      userId: row.lecturerId,
+      payload: pushPayload(kind, locales.get(row.lecturerId) ?? 'en', { ...vars(row.title), courseId }),
+    },
   ])
 }
 
