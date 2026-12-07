@@ -1677,7 +1677,9 @@
         "countsInCaHint": "Its results count in the course's CA once released.",
         "practiceHint": "A practice test: students take it as usual, but it never counts in the CA.",
         "caGroup": "Counts in",
-        "weightHintGroup": "How much this test counts among the tests of its CA."
+        "weightHintGroup": "How much this test counts among the tests of its CA.",
+        "generatedAdded": "{count, plural, one {# question was added by the AI} other {# questions were added by the AI}}. Check each one before you save.",
+        "generatedSkipped": "Not read: {names}."
       },
       "copy": {
         "title": "Copy to another course",
@@ -1824,7 +1826,46 @@
         "testOver": "The test is over: nobody can be let back in.",
         "isCatchUp": "A catch-up counts like the test it catches up on: change it there."
       },
-      "practice": "Not in CA"
+      "practice": "Not in CA",
+      "generate": {
+        "open": "Generate with AI",
+        "title": "Generate questions with AI",
+        "description": "The AI drafts questions and adds them to this test. Nothing is saved until you review them and press Save.",
+        "source": "Where the questions come from",
+        "fromNotes": "From my notes",
+        "fromNotesHint": "New questions written from notes already in this course.",
+        "fromPaper": "From a question paper",
+        "fromPaperHint": "Upload your own questions (PDF, Word or a photo) and the AI puts them in the site's format.",
+        "pickNotes": "Notes to use (up to {max})",
+        "noNotes": "This course has no notes the AI can read yet. Add typed notes, PDF, Word files or images under Notes, or upload a question paper instead.",
+        "fileTag": "file",
+        "uploadLabel": "Question paper",
+        "chooseFiles": "Choose files",
+        "noFiles": "No file chosen",
+        "uploadHint": "Up to {max} files: PDF or Word (up to 4.5 MB each) or photos (JPEG, PNG, WebP). They are read once and not kept.",
+        "count": "Number of questions",
+        "countHint": "1 to {max}.",
+        "mix": "Question type",
+        "mixBoth": "Multiple choice and short answer",
+        "mixMcq": "Multiple choice only",
+        "mixShort": "Short answer only",
+        "instructions": "Instructions for the AI (optional)",
+        "instructionsPlaceholderNotes": "For example: focus on chapter 2, make questions harder, 4 options per question",
+        "instructionsPlaceholderPaper": "For example: question 5 is worth 4 marks, skip section B",
+        "cancel": "Cancel",
+        "generate": "Generate",
+        "generating": "Generating…",
+        "working": "The AI is reading the material. This can take up to a minute.",
+        "errorOff": "AI is not available right now. You can still write questions by hand.",
+        "errorCap": "The monthly AI limit is reached. You can still write questions by hand.",
+        "errorRateLimited": "Too many AI requests in a short time. Wait a few minutes and try again.",
+        "errorUnreadable": "The AI could not read any of this material. Use PDF, Word, JPEG, PNG or WebP files within the size limits.",
+        "errorFailed": "The AI could not draft questions this time. Try again.",
+        "errorEmpty": "The AI found no question it could use. Try other material or clearer instructions.",
+        "errorNetwork": "Could not reach Clasync. Check your connection and try again.",
+        "errorTooManyFiles": "Choose at most {max} files.",
+        "errorFileTooLarge": "One of the files is too large (15 MB at most)."
+      }
     },
     "student": {
       "metaTitle": "Test",

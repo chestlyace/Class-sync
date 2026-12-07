@@ -1677,7 +1677,9 @@
         "countsInCaHint": "Ses résultats comptent dans le CC du cours une fois publiés.",
         "practiceHint": "Un test d'entraînement : les étudiants le passent normalement, mais il ne compte jamais dans le CC.",
         "caGroup": "Compte dans",
-        "weightHintGroup": "Son poids parmi les tests de son CC."
+        "weightHintGroup": "Son poids parmi les tests de son CC.",
+        "generatedAdded": "{count, plural, one {# question a été ajoutée par l'IA} other {# questions ont été ajoutées par l'IA}}. Vérifiez chacune avant d'enregistrer.",
+        "generatedSkipped": "Non lus : {names}."
       },
       "copy": {
         "title": "Copier dans un autre cours",
@@ -1824,7 +1826,46 @@
         "testOver": "Le test est terminé : personne ne peut plus revenir.",
         "isCatchUp": "Un rattrapage compte comme le test qu'il rattrape : changez-le sur ce test."
       },
-      "practice": "Hors CC"
+      "practice": "Hors CC",
+      "generate": {
+        "open": "Générer avec l'IA",
+        "title": "Générer des questions avec l'IA",
+        "description": "L'IA rédige des questions et les ajoute à ce test. Rien n'est enregistré tant que vous ne les avez pas relues et que vous n'avez pas cliqué sur Enregistrer.",
+        "source": "Origine des questions",
+        "fromNotes": "À partir de mes notes",
+        "fromNotesHint": "De nouvelles questions rédigées à partir des notes déjà dans ce cours.",
+        "fromPaper": "À partir d'un sujet",
+        "fromPaperHint": "Importez vos propres questions (PDF, Word ou photo) et l'IA les met au format du site.",
+        "pickNotes": "Notes à utiliser ({max} au plus)",
+        "noNotes": "Ce cours n'a pas encore de notes lisibles par l'IA. Ajoutez des notes saisies, des fichiers PDF, Word ou des images dans Notes, ou importez plutôt un sujet.",
+        "fileTag": "fichier",
+        "uploadLabel": "Sujet",
+        "chooseFiles": "Choisir des fichiers",
+        "noFiles": "Aucun fichier choisi",
+        "uploadHint": "Jusqu'à {max} fichiers : PDF ou Word (4,5 Mo au plus chacun) ou photos (JPEG, PNG, WebP). Ils sont lus une fois et ne sont pas conservés.",
+        "count": "Nombre de questions",
+        "countHint": "De 1 à {max}.",
+        "mix": "Type de questions",
+        "mixBoth": "QCM et réponses courtes",
+        "mixMcq": "QCM uniquement",
+        "mixShort": "Réponses courtes uniquement",
+        "instructions": "Consignes pour l'IA (facultatif)",
+        "instructionsPlaceholderNotes": "Par exemple : insister sur le chapitre 2, questions plus difficiles, 4 options par question",
+        "instructionsPlaceholderPaper": "Par exemple : la question 5 vaut 4 points, ignorer la partie B",
+        "cancel": "Annuler",
+        "generate": "Générer",
+        "generating": "Génération…",
+        "working": "L'IA lit le document. Cela peut prendre jusqu'à une minute.",
+        "errorOff": "L'IA n'est pas disponible pour le moment. Vous pouvez toujours rédiger les questions vous-même.",
+        "errorCap": "La limite mensuelle de l'IA est atteinte. Vous pouvez toujours rédiger les questions vous-même.",
+        "errorRateLimited": "Trop de demandes à l'IA en peu de temps. Patientez quelques minutes et réessayez.",
+        "errorUnreadable": "L'IA n'a pu lire aucun de ces documents. Utilisez des fichiers PDF, Word, JPEG, PNG ou WebP dans les limites de taille.",
+        "errorFailed": "L'IA n'a pas pu rédiger de questions cette fois. Réessayez.",
+        "errorEmpty": "L'IA n'a trouvé aucune question utilisable. Essayez un autre document ou des consignes plus claires.",
+        "errorNetwork": "Impossible de joindre Clasync. Vérifiez votre connexion et réessayez.",
+        "errorTooManyFiles": "Choisissez {max} fichiers au plus.",
+        "errorFileTooLarge": "Un des fichiers est trop volumineux (15 Mo au plus)."
+      }
     },
     "student": {
       "metaTitle": "Test",
