@@ -52,6 +52,56 @@ export function asError(error: unknown): Error {
   return rebuilt
 }
 
+// pg (and pg-pool) messages and Node socket codes for a connection the database closed or refused.
+const DROPPED_CONNECTION = /^Connection terminated(?: unexpectedly| due to connection timeout)|^terminating connection due to administrator command/
+const DROPPED_CONNECTION_CODES = new Set(['ECONNREFUSED', 'ECONNRESET', 'ETIMEDOUT', 'EPIPE', '57P01', '57P02', '57P03'])
+
+/**
+ * True for an error that only says the database connection went away: the server closed it or refused a
+ * new one, as during a Heroku Postgres restart or maintenance (CLASYNC-1J, with CLASYNC-1K in the same
+ * trace). pg-boss drops the dead client, reconnects on its next poll and retries the jobs, so one such
+ * error is not a failure.
+ */
+export function isDroppedConnection(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null) return false
+  const { message, code } = error as { message?: unknown; code?: unknown }
+  if (typeof code === 'string' && DROPPED_CONNECTION_CODES.has(code)) return true
+  return typeof message === 'string' && DROPPED_CONNECTION.test(message)
+}
+
+/** Dropped connections within this window count towards an outage. */
+export const OUTAGE_WINDOW_MS = 5 * 60_000
+/** This many dropped connections in the window (pg-boss polls every few seconds) means the database stays down. */
+export const OUTAGE_THRESHOLD = 20
+
+/**
+ * Builds pg-boss's 'error' listener. A dropped connection is logged as a warning, which stays out of
+ * Sentry; once they keep coming (OUTAGE_THRESHOLD within OUTAGE_WINDOW_MS) one error is logged, which
+ * reaches Sentry, and the count starts again. Any other error is logged as an error at once.
+ */
+export function bossErrorReporter(now: () => number = Date.now): (error: unknown) => void {
+  let drops: number[] = []
+  return (error) => {
+    const rebuilt = asError(error)
+    if (!isDroppedConnection(error)) {
+      console.error('[jobs] pg-boss error', rebuilt)
+      return
+    }
+    const at = now()
+    drops = drops.filter((time) => at - time < OUTAGE_WINDOW_MS)
+    drops.push(at)
+    if (drops.length < OUTAGE_THRESHOLD) {
+      console.warn('[jobs] pg-boss lost its database connection; it reconnects on its own', rebuilt.message)
+      return
+    }
+    drops = []
+    console.error(
+      `[jobs] pg-boss error: the database has stayed unreachable (${OUTAGE_THRESHOLD} dropped connections in ${OUTAGE_WINDOW_MS / 60_000} min)`,
+      rebuilt,
+    )
+  }
+}
+
 const globalForBoss = globalThis as typeof globalThis & { __clasyncBoss?: Promise<PgBoss> }
 
 async function create(): Promise<PgBoss> {
@@ -66,8 +116,9 @@ async function create(): Promise<PgBoss> {
     max: 3,
     application_name: 'clasync-jobs',
   })
-  // Without a listener an 'error' event would crash the process; logged errors also reach Sentry.
-  boss.on('error', (error) => console.error('[jobs] pg-boss error', asError(error)))
+  // Without a listener an 'error' event would crash the process; logged errors also reach Sentry, but a
+  // database restart's dropped connections only do when they don't stop (bossErrorReporter).
+  boss.on('error', bossErrorReporter())
   await boss.start()
   await ensureQueues(boss)
   return boss

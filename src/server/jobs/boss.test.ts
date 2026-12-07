@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { WHATSAPP_TOPIC } from '@/server/whatsapp/events'
-import { asError, jobIdFor, QUEUES } from './boss'
+import { asError, bossErrorReporter, isDroppedConnection, jobIdFor, OUTAGE_THRESHOLD, OUTAGE_WINDOW_MS, QUEUES } from './boss'
 
 describe('asError', () => {
   it("rebuilds pg-boss's plain copy of a worker error as a real Error with its message and stack (CLASYNC-1H)", () => {
@@ -38,5 +38,71 @@ describe('jobIdFor', () => {
 describe('QUEUES', () => {
   it('holds a retrying queue for WhatsApp events, kept no more than an hour past their time', () => {
     expect(QUEUES[WHATSAPP_TOPIC]).toMatchObject({ retryLimit: 5, retentionSeconds: 3600 })
+  })
+})
+
+describe('isDroppedConnection', () => {
+  it('recognises a connection the database closed or refused (CLASYNC-1J, CLASYNC-1K)', () => {
+    expect(isDroppedConnection(new Error('Connection terminated unexpectedly'))).toBe(true)
+    expect(isDroppedConnection({ message: 'Connection terminated due to connection timeout (Queue: whatsapp, Worker: w1)' })).toBe(true)
+    expect(isDroppedConnection(Object.assign(new Error('connect ECONNREFUSED 10.0.0.1:5432'), { code: 'ECONNREFUSED' }))).toBe(true)
+    expect(isDroppedConnection(Object.assign(new Error('terminating connection due to administrator command'), { code: '57P01' }))).toBe(true)
+  })
+
+  it('leaves any other error alone', () => {
+    expect(isDroppedConnection(new Error('relation "pgboss.job" does not exist'))).toBe(false)
+    expect(isDroppedConnection(Object.assign(new Error('duplicate key'), { code: '23505' }))).toBe(false)
+    expect(isDroppedConnection('Connection terminated unexpectedly')).toBe(false)
+    expect(isDroppedConnection(null)).toBe(false)
+  })
+})
+
+describe('bossErrorReporter', () => {
+  afterEach(() => vi.restoreAllMocks())
+
+  function spies() {
+    return {
+      error: vi.spyOn(console, 'error').mockImplementation(() => {}),
+      warn: vi.spyOn(console, 'warn').mockImplementation(() => {}),
+    }
+  }
+
+  it('only warns when the database drops a connection, so a restart stays out of Sentry', () => {
+    const { error, warn } = spies()
+    bossErrorReporter(() => 0)(new Error('Connection terminated unexpectedly'))
+    expect(error).not.toHaveBeenCalled()
+    expect(warn).toHaveBeenCalledOnce()
+  })
+
+  it('reports any other pg-boss error at once', () => {
+    const { error, warn } = spies()
+    bossErrorReporter(() => 0)({ message: 'relation "pgboss.job" does not exist', stack: 'Error: relation' })
+    expect(warn).not.toHaveBeenCalled()
+    expect(error).toHaveBeenCalledWith('[jobs] pg-boss error', expect.any(Error))
+  })
+
+  it('reports once when dropped connections keep coming, then counts afresh', () => {
+    const { error } = spies()
+    let time = 0
+    const report = bossErrorReporter(() => time)
+    const drop = () => report(new Error('Connection terminated unexpectedly'))
+    for (let i = 1; i < OUTAGE_THRESHOLD; i++, time += 1000) drop()
+    expect(error).not.toHaveBeenCalled()
+    drop()
+    expect(error).toHaveBeenCalledOnce()
+    expect(error.mock.calls[0][1]).toBeInstanceOf(Error)
+    for (let i = 1; i < OUTAGE_THRESHOLD; i++, time += 1000) drop()
+    expect(error).toHaveBeenCalledOnce()
+  })
+
+  it('forgets dropped connections older than the window', () => {
+    const { error } = spies()
+    let time = 0
+    const report = bossErrorReporter(() => time)
+    for (let i = 0; i < OUTAGE_THRESHOLD * 3; i++) {
+      report(new Error('Connection terminated unexpectedly'))
+      time += OUTAGE_WINDOW_MS / (OUTAGE_THRESHOLD - 2)
+    }
+    expect(error).not.toHaveBeenCalled()
   })
 })
