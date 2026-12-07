@@ -7,6 +7,8 @@ import { initials } from '@/lib/person-name'
 import { isPreviewDeployment } from '@/server/core/config'
 import type { SessionUser } from '@/server/core/context'
 import { LanguageSwitcher } from './language-switcher'
+import { NotificationBell } from './notifications/notification-bell'
+import type { InboxEntry } from './notifications/types'
 import { BottomNav, TopNavLinks } from './nav-links'
 import { SignOutButton } from './sign-out-button'
 
@@ -16,7 +18,16 @@ type Section = { href: string; label: string }
  * Floating pill nav with the EN/FR toggle; signed-in users also get the phone bottom nav.
  * `sections` adds in-page links and a "Get started" button for signed-out visitors (landing page).
  */
-export async function SiteNav({ user, sections }: { user: SessionUser | null; sections?: Section[] }) {
+export async function SiteNav({
+  user,
+  sections,
+  inbox,
+}: {
+  user: SessionUser | null
+  sections?: Section[]
+  /** The signed-in area passes the inbox: the bell shows only there. */
+  inbox?: { unread: number; entries: InboxEntry[] }
+}) {
   const t = await getTranslations()
   return (
     <>
@@ -60,6 +71,7 @@ export async function SiteNav({ user, sections }: { user: SessionUser | null; se
             </ul>
           )}
           <div className="flex items-center gap-1">
+            {user && inbox && <NotificationBell unread={inbox.unread} entries={inbox.entries} />}
             <LanguageSwitcher />
             {user ? (
               <>

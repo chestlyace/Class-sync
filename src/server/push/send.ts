@@ -2,7 +2,9 @@ import { and, eq, inArray, isNull, sql } from 'drizzle-orm'
 import type { Db } from '@/server/db'
 import { pushSubscription, user } from '@/server/db/schema'
 import { emailDb } from '@/server/email/db'
+import { now } from '@/server/core/clock'
 import { runAfterResponse } from '@/server/lib/after-response'
+import { recordInbox } from '@/server/notifications/store'
 import { recordOpsEvent, scrubError } from '@/server/ops/events'
 import type { PushKind, PushPayload } from './payload'
 
@@ -108,6 +110,13 @@ export async function sendPush(
 ): Promise<{ sent: number; skipped: number; failed: number; removed: number }> {
   const result = { sent: 0, skipped: 0, failed: 0, removed: 0 }
   if (items.length === 0) return result
+  // The in-app inbox first, on its own: it reaches everyone, with or without a device or VAPID
+  // keys, and a failure here never stops the push (nor a push failure the inbox).
+  try {
+    await recordInbox(db ?? emailDb(), items, now())
+  } catch (error) {
+    console.error('[push] could not record inbox items', error)
+  }
   try {
     const keys = vapidKeys()
     if (!testClient && !keys) {

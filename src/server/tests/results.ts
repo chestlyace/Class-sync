@@ -121,6 +121,7 @@ export async function releaseResults(ctx: Ctx, testId: string): Promise<{ releas
             testTitle: test.title,
             url: '/t/' + encodeURIComponent(test.code),
             tag: `results-${test.id}`,
+            courseId: owned.id,
           }),
         })),
       )
