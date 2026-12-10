@@ -78,6 +78,26 @@ export function isExpectedAuthLog(args: unknown[]): boolean {
   )
 }
 
+const CLOSED_CONNECTION = 'Connection closed.'
+const NATIVE_FRAME = '[native code]'
+
+/**
+ * True for Safari's own "Connection closed." error, thrown when a React Server Components fetch
+ * stream is cut by a route change. It has no app frame (the stack is just native code), and the
+ * console shows React error #412 just before it. There is nothing in Clasync to fix, so the
+ * client leaves it out of Sentry (CLASYNC-1F). Other browsers and app stack frames still report.
+ */
+export function isSafariConnectionClosed(event: Event): boolean {
+  const errors = event.exception?.values
+  if (!errors || errors.length !== 1) return false
+  const [error] = errors
+  if (error.type !== 'Error' || error.value !== CLOSED_CONNECTION) return false
+  const frames = error.stacktrace?.frames
+  if (!frames?.length || !frames.every((frame) => frame.filename === NATIVE_FRAME)) return false
+  const browser = event.contexts?.browser as { name?: unknown } | undefined
+  return browser?.name === 'Safari' || browser?.name === 'Mobile Safari'
+}
+
 /**
  * Even with personal data off, Sentry reads a visitor's IP from forwarding headers
  * (x-forwarded-for on Vercel). Keep only the user agent, which says which browser failed.
