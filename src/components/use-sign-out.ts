@@ -1,18 +1,15 @@
 'use client'
 
-import { LogOut } from 'lucide-react'
-import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { unsubscribePushAction } from '@/app/actions/push'
-import { Button } from '@/components/ui/button'
 import { authClient } from '@/lib/auth-client'
 import { turnOffPush } from '@/lib/push-client'
 
 const PUSH_OFF_TIMEOUT_MS = 2500
 
-export function SignOutButton() {
-  const t = useTranslations('nav')
+/** Signs out and goes to the sign-in page; `pending` while that runs. */
+export function useSignOut(): { signOut: () => Promise<void>; pending: boolean } {
   const router = useRouter()
   const [pending, setPending] = useState(false)
 
@@ -38,17 +35,5 @@ export function SignOutButton() {
     }
   }
 
-  return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="icon-lg"
-      onClick={signOut}
-      pending={pending}
-      aria-label={t('signOut')}
-      title={t('signOut')}
-    >
-      <LogOut aria-hidden="true" />
-    </Button>
-  )
+  return { signOut, pending }
 }

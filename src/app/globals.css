@@ -4,7 +4,8 @@
 /* The BlockNote shadcn UI ships Tailwind class names in its JS; generate them too. */
 @source "../../node_modules/@blocknote/shadcn/dist";
 
-@custom-variant dark (&:is(.dark *));
+/* The public site has its own theme ([data-site], below): the app's dark variant stays out of it. */
+@custom-variant dark (&:is(.dark *):not(:is([data-site], [data-site] *)));
 
 @theme inline {
   --color-background: var(--background);
@@ -149,38 +150,51 @@
   --info-soft: #e8f0fe;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* Signed-in app, dark (next-themes puts .dark on <html>). Its own palette, not an inverted light
+   one: surfaces get lighter as they rise (background, then muted, then card and popover). Never on a
+   public page, which keeps its own theme even when the app's choice is still on <html>. */
+.dark:not(:has([data-site])) {
+  color-scheme: dark;
+  --background: #0e0e10;
+  --foreground: #f5f5f7;
+  --card: #18181b;
+  --card-foreground: #f5f5f7;
+  --popover: #18181b;
+  --popover-foreground: #f5f5f7;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #1a1a1d;
+  --secondary-foreground: #f5f5f7;
+  --muted: #1a1a1d;
+  --muted-foreground: #a1a1a6;
+  --accent: #26262b;
+  --accent-foreground: #f5f5f7;
+  --destructive: #f4a29c;
+  --border: #2a2a2f;
+  --input: #3a3a41;
+  --ring: #3b82f6;
+  --chart-1: #3b82f6;
+  --chart-2: #a1a1a6;
+  --chart-3: #2c4170;
+  --chart-4: #f5f5f7;
+  --chart-5: #3a3a41;
+  --sidebar: #1a1a1d;
+  --sidebar-foreground: #f5f5f7;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #26262b;
+  --sidebar-accent-foreground: #f5f5f7;
+  --sidebar-border: #2a2a2f;
+  --sidebar-ring: #3b82f6;
+  --subtle: #c7c7cc;
+  --ok: #84d6a0;
+  --ok-soft: #11261a;
+  --late: #f0c46e;
+  --late-soft: #2b2210;
+  --alert: #f4a29c;
+  --alert-soft: #2c1515;
+  --info: #9dbcfb;
+  --info-soft: #162240;
 }
 
 /* ---------- Public site: light and dark (app/(site)/layout.tsx) ----------

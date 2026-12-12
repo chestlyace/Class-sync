@@ -43,6 +43,7 @@ import {
   ChangePasswordForm,
   GoogleSignInMethod,
   LanguageSwitch,
+  ThemeSwitch,
   NameForm,
   SchoolLocationButton,
 } from './settings-forms'
@@ -165,7 +166,7 @@ export default async function SettingsPage({ searchParams }: PageProps<'/setting
         </span>
         <div className="flex min-w-0 flex-[1_1_220px] flex-col gap-0.5">
           <span className="text-xl font-semibold break-words">{user.name}</span>
-          <span className="break-all text-[#48484a]">{user.email}</span>
+          <span className="break-all text-subtle">{user.email}</span>
           <span className="font-mono text-[11px] font-semibold tracking-[0.1em] text-muted-foreground uppercase">
             {isLecturer ? t('lecturer') : t('student')} · {accountVerified ? t('account.verified') : t('account.unverified')}
             {accountVerified && !user.emailVerified ? ` · ${t('account.emailUnverified')}` : ''}
@@ -188,10 +189,11 @@ export default async function SettingsPage({ searchParams }: PageProps<'/setting
         </Link>
       )}
 
-      <section aria-labelledby="preferences" className="flex flex-col gap-4">
+      <section aria-labelledby="preferences" className="flex scroll-mt-24 flex-col gap-4">
         <SectionHeading id="preferences">{t('preferences.title')}</SectionHeading>
-        <Panel>
+        <Panel className="flex flex-col gap-6">
           <LanguageSwitch locale={locale} />
+          <ThemeSwitch />
         </Panel>
       </section>
 
@@ -280,7 +282,7 @@ export default async function SettingsPage({ searchParams }: PageProps<'/setting
                           <li key={cls.id}>
                             <Link
                               href={`/classes/${encodeURIComponent(cls.id)}`}
-                              className="text-sm text-[#48484a] hover:text-primary hover:underline"
+                              className="text-sm text-subtle hover:text-primary hover:underline"
                             >
                               {cls.name} · {cls.academicYear}
                             </Link>
@@ -291,7 +293,7 @@ export default async function SettingsPage({ searchParams }: PageProps<'/setting
                         <p className="text-[13px] text-muted-foreground">{t('schools.located', { radius: school.radiusM })}</p>
                       ) : (
                         <div className="flex flex-col gap-2">
-                          <p className="text-[13px] text-[#9a3412]">{t('schools.notLocated')}</p>
+                          <p className="text-[13px] text-late">{t('schools.notLocated')}</p>
                           <SchoolLocationButton schoolId={school.id} />
                         </div>
                       )}
@@ -327,7 +329,7 @@ export default async function SettingsPage({ searchParams }: PageProps<'/setting
                       {cls.schoolName} · {cls.academicYear}
                     </span>
                     {cls.myMatricule ? (
-                      <span className="font-mono text-xs tracking-[0.04em] text-[#48484a] uppercase">
+                      <span className="font-mono text-xs tracking-[0.04em] text-subtle uppercase">
                         {t('classes.matricule', { matricule: cls.myMatricule })}
                       </span>
                     ) : (

@@ -12,7 +12,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
           <p className="font-display text-8xl leading-[0.88] tracking-[0.005em]">
             {t('landing.hero.titleLead')} <span className="text-muted-foreground">{t('landing.hero.titleTail')}</span>
           </p>
-          <p className="max-w-md text-lg text-[#48484a]">{t('auth.aside')}</p>
+          <p className="max-w-md text-lg text-subtle">{t('auth.aside')}</p>
         </div>
         <div className="mx-auto flex w-full max-w-[440px] flex-col gap-6 rounded-3xl border bg-background p-6 sm:p-8 lg:mx-0 lg:flex-[1_1_380px]">
           {children}

@@ -180,7 +180,7 @@ export const GUIDES: readonly Guide[] = [
     id: 'checkIn',
     role: 'student',
     steps: [
-      { id: 'openCheckIn', route: 'dashboard', target: `${tour('nav')} a[href="/check-in"]`, action: 'open' },
+      { id: 'openCheckIn', route: 'dashboard', target: tour('open-check-in') },
       { id: 'code', route: 'checkIn', target: tour('check-in') },
       { id: 'after', route: 'checkIn' },
     ],

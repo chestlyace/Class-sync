@@ -260,11 +260,11 @@ export function SignUpForm({
         )}
         <FieldSet>
           <FieldLegend variant="label">{t('language')}</FieldLegend>
-          <div className="grid grid-cols-2 gap-1 rounded-full bg-[#ebebef] p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-full bg-accent p-1">
             {(['en', 'fr'] as const).map((value) => (
               <label
                 key={value}
-                className="flex h-10 cursor-pointer items-center justify-center rounded-full text-sm font-medium text-[#48484a] has-[:checked]:bg-background has-[:checked]:font-semibold has-[:checked]:text-foreground has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50"
+                className="flex h-10 cursor-pointer items-center justify-center rounded-full text-sm font-medium text-subtle has-[:checked]:bg-background has-[:checked]:font-semibold has-[:checked]:text-foreground has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50"
               >
                 <input
                   type="radio"

@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Inter, JetBrains_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
+import { ThemeProvider } from "next-themes";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { InlineScript } from "@/components/inline-script";
 import { ServiceWorker } from "@/components/service-worker";
 import { CAPTURE_INSTALL_PROMPT_SCRIPT } from "@/lib/push-client";
+import { APP_THEME_KEY } from "@/lib/app-theme";
 import "./globals.css";
 
 const inter = Inter({
@@ -53,6 +55,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={locale}
       translate="no"
+      // next-themes sets the class before React loads, so the server's markup differs on purpose.
+      suppressHydrationWarning
       className={`${inter.variable} ${bebasNeue.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
@@ -64,7 +68,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <InlineScript html={CAPTURE_INSTALL_PROMPT_SCRIPT} />
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange storageKey={APP_THEME_KEY}>
+          <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+        </ThemeProvider>
         <ServiceWorker />
       </body>
     </html>

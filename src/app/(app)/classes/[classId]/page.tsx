@@ -181,7 +181,7 @@ async function LecturerClass({
             <ul className="flex flex-col divide-y overflow-hidden rounded-3xl border bg-card">
               <li
                 aria-hidden="true"
-                className="hidden items-center justify-between gap-4 bg-[#fafafa] px-5 py-3 font-mono text-[11px] font-semibold tracking-[0.1em] text-muted-foreground uppercase sm:flex"
+                className="hidden items-center justify-between gap-4 bg-muted px-5 py-3 font-mono text-[11px] font-semibold tracking-[0.1em] text-muted-foreground uppercase sm:flex"
               >
                 <span>{t('name')}</span>
                 <span className="mr-auto pl-8">{t('matricule')}</span>

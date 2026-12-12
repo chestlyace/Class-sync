@@ -155,7 +155,7 @@ export default async function AdminPeoplePage({ searchParams }: PageProps<'/admi
                         {person.phoneNumberVerified && <Badge variant="outline">{t('badges.whatsappVerified')}</Badge>}
                         {person.suspendedAt && <Badge variant="outline">{t('badges.suspended')}</Badge>}
                       </span>
-                      <span className="text-sm break-all text-[#48484a]">{person.email}</span>
+                      <span className="text-sm break-all text-subtle">{person.email}</span>
                     </span>
                     <span className="flex shrink-0 flex-col gap-0.5 text-[13px] text-muted-foreground sm:items-end sm:text-right">
                       <span className="font-mono text-[11px] font-semibold tracking-[0.1em] uppercase">

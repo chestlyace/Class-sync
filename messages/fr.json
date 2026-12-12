@@ -172,12 +172,54 @@
     "signOut": "Déconnexion",
     "staging": "Préproduction",
     "dashboard": "Tableau de bord",
-    "join": "Rejoindre",
-    "newClass": "Nouvelle classe",
     "main": "Navigation principale",
     "back": "Retour",
-    "account": "Connecté en tant que {name}",
-    "settings": "Profil et paramètres"
+    "today": "Aujourd'hui",
+    "schedule": "Planning",
+    "inbox": "Notifications",
+    "inboxUnread": "Notifications, {count, plural, one {# non lue} other {# non lues}}",
+    "joinClass": "Rejoindre une classe",
+    "homeLabel": "Clasync, Aujourd'hui",
+    "newMenu": {
+      "open": "Nouveau",
+      "inCourse": "Dans ce cours",
+      "startCheckIn": "Lancer l'appel",
+      "test": "Test",
+      "assignment": "Devoir",
+      "notes": "Notes de cours",
+      "create": "Créer",
+      "course": "Cours",
+      "courseHint": "Dans l'une de vos classes",
+      "class": "Classe",
+      "classHint": "Un groupe d'étudiants pour une année",
+      "school": "Établissement",
+      "schoolHint": "Seulement si le vôtre n'est pas encore sur Clasync",
+      "joinColleague": "Rejoindre la classe d'un collègue",
+      "joinColleagueHint": "Avec le code enseignant qu'il vous donne"
+    },
+    "accountMenu": {
+      "open": "{name}, menu du compte",
+      "account": "Compte",
+      "notifications": "Notifications",
+      "appearance": "Langue et thème",
+      "guides": "Guides et aide",
+      "signOut": "Se déconnecter",
+      "signingOut": "Déconnexion…"
+    },
+    "search": {
+      "open": "Rechercher",
+      "results": "Résultats",
+      "goTo": "Aller à",
+      "actions": "Actions",
+      "newCourse": "Nouveau cours",
+      "newClass": "Nouvelle classe",
+      "newSchool": "Nouvel établissement",
+      "lightTheme": "Passer au thème clair",
+      "darkTheme": "Passer au thème sombre",
+      "placeholderLecturer": "Rechercher un cours, une page ou une action",
+      "placeholderStudent": "Rechercher un cours ou une page",
+      "empty": "Aucun résultat. Essayez le nom ou le code d'un cours."
+    }
   },
   "schools": {
     "title": "Établissements",
@@ -364,6 +406,11 @@
       "deleting": "Suppression…",
       "classroom": "Salle de cours",
       "classroomCreated": "Créée le {date}"
+    },
+    "index": {
+      "lecturer": "Vos classes et leurs cours, par établissement.",
+      "student": "Les cours de votre classe.",
+      "copyCode": "Copier le code étudiant de {name}"
     }
   },
   "errors": {
@@ -529,7 +576,7 @@
     "retry": "Réessayer"
   },
   "dashboard": {
-    "title": "Tableau de bord",
+    "title": "Aujourd'hui",
     "greeting": "Bonjour, {name}",
     "lecturerEyebrow": "Enseignant",
     "studentEyebrow": "Étudiant",
@@ -632,9 +679,14 @@
       "emailUnverified": "E-mail non vérifié"
     },
     "preferences": {
-      "title": "Préférences",
+      "title": "Langue et thème",
       "language": "Langue",
-      "languageHint": "Pour l'application et tous les e-mails que Clasync vous envoie."
+      "languageHint": "Pour l'application et tous les e-mails que Clasync vous envoie.",
+      "theme": "Thème",
+      "themeHint": "Le thème clair se lit le mieux sur un projecteur, dans une salle éclairée. Auto suit votre téléphone ou votre ordinateur.",
+      "themeLight": "Clair",
+      "themeDark": "Sombre",
+      "themeSystem": "Auto"
     },
     "notifications": {
       "title": "Notifications et application",
@@ -3429,11 +3481,11 @@
         "steps": {
           "hello": {
             "title": "Bienvenue sur Clasync",
-            "body": "Cette courte visite vous fait faire le tour. Fermez-la quand vous voulez : tous les guides sont dans les Paramètres."
+            "body": "Cette courte visite vous fait faire le tour. Fermez-la quand vous voulez : tous les guides sont dans le menu sous vos initiales."
           },
           "menu": {
             "title": "Votre menu",
-            "body": "Tableau de bord vous ramène ici. Planning montre votre semaine de cours. Rejoindre vous permet d'enseigner dans la classe d'un collègue avec son code enseignant. Nouvelle classe en crée une."
+            "body": "Aujourd'hui vous ramène ici. Cours liste vos classes et vos cours. Planning montre votre semaine. Notifications regroupe ce qui mérite un coup d'œil. Nouveau crée un cours, une classe ou un établissement, ou rejoint la classe d'un collègue."
           },
           "create": {
             "title": "Commencez ici",
@@ -3445,7 +3497,7 @@
           },
           "help": {
             "title": "Des guides, à tout moment",
-            "body": "Vos guides sont dans les Paramètres, sous vos initiales : créer une classe et un cours, faire l'appel, régler le CC, préparer un test pour le CC et donner un devoir."
+            "body": "Ouvrez le menu sous vos initiales, puis Guides et aide : créer une classe et un cours, faire l'appel, régler le CC, préparer un test pour le CC et donner un devoir."
           }
         }
       },
@@ -3644,11 +3696,11 @@
         "steps": {
           "hello": {
             "title": "Bienvenue sur Clasync",
-            "body": "Cette courte visite vous fait faire le tour. Fermez-la quand vous voulez : tous les guides sont dans les Paramètres."
+            "body": "Cette courte visite vous fait faire le tour. Fermez-la quand vous voulez : tous les guides sont dans le menu sous vos initiales."
           },
           "menu": {
             "title": "Votre menu",
-            "body": "Tableau de bord vous ramène ici. Rejoindre vous ajoute à une classe. Pointer sert à confirmer que vous êtes en cours."
+            "body": "Aujourd'hui vous ramène ici. Cours liste vos cours. Notifications regroupe vos notes, les nouveaux devoirs et les changements de cours. Rejoindre une classe vous ajoute à une classe."
           },
           "join": {
             "title": "Commencez ici",
@@ -3660,7 +3712,7 @@
           },
           "help": {
             "title": "Des guides, à tout moment",
-            "body": "Vos guides sont dans les Paramètres, sous vos initiales : rejoindre une classe, pointer et passer un test."
+            "body": "Ouvrez le menu sous vos initiales, puis Guides et aide : rejoindre une classe, pointer et passer un test."
           }
         }
       },
@@ -3687,12 +3739,12 @@
         "description": "Confirmer votre présence avec le code affiché à l'écran.",
         "steps": {
           "openCheckIn": {
-            "title": "Ouvrez Pointer",
-            "body": "Quand votre enseignant fait l'appel, vous pointez ici."
+            "title": "Guettez le bandeau",
+            "body": "Quand votre enseignant ouvre un appel, un bandeau apparaît ici, sur Aujourd'hui. Appuyez sur Pointer pour taper le code."
           },
           "code": {
             "title": "Tapez le code",
-            "body": "Un appel ouvert apparaît ici et sur votre tableau de bord. Tapez le code que votre enseignant affiche à l'écran : il change chaque minute. Certaines classes demandent aussi votre position pour vérifier que vous êtes sur le campus."
+            "body": "Un appel ouvert apparaît ici et sur Aujourd'hui. Tapez le code que votre enseignant affiche à l'écran : il change chaque minute. Certaines classes demandent aussi votre position pour vérifier que vous êtes sur le campus."
           },
           "after": {
             "title": "Pointez aussi à la fin",
@@ -4602,11 +4654,8 @@
   "notifications": {
     "title": "Notifications",
     "description": "Devoirs, résultats, changements de cours et nouvelles notes de cours, du plus récent au plus ancien.",
-    "bell": "Notifications",
-    "bellUnread": "Notifications, {count} non lues",
     "unread": "Non lu :",
     "markAllRead": "Tout marquer comme lu",
-    "seeAll": "Tout voir",
     "empty": "Rien de nouveau. Les devoirs, les notes et les changements de cours s'afficheront ici.",
     "noOlder": "Aucune notification plus ancienne.",
     "pages": "Plus de notifications",

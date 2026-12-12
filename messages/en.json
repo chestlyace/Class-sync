@@ -172,12 +172,54 @@
     "signOut": "Sign out",
     "staging": "Staging",
     "dashboard": "Dashboard",
-    "join": "Join",
-    "newClass": "New class",
     "main": "Main navigation",
     "back": "Back",
-    "account": "Signed in as {name}",
-    "settings": "Profile and settings"
+    "today": "Today",
+    "schedule": "Schedule",
+    "inbox": "Inbox",
+    "inboxUnread": "Inbox, {count} unread",
+    "joinClass": "Join a class",
+    "homeLabel": "Clasync, Today",
+    "newMenu": {
+      "open": "New",
+      "inCourse": "In this course",
+      "startCheckIn": "Start check-in",
+      "test": "Test",
+      "assignment": "Assignment",
+      "notes": "Notes",
+      "create": "Create",
+      "course": "Course",
+      "courseHint": "In one of your classes",
+      "class": "Class",
+      "classHint": "One group of students for one year",
+      "school": "School",
+      "schoolHint": "Only if yours isn't on Clasync yet",
+      "joinColleague": "Join a colleague's class",
+      "joinColleagueHint": "With the lecturer code they share"
+    },
+    "accountMenu": {
+      "open": "{name}, account menu",
+      "account": "Account",
+      "notifications": "Notifications",
+      "appearance": "Language and theme",
+      "guides": "Guides and help",
+      "signOut": "Sign out",
+      "signingOut": "Signing out…"
+    },
+    "search": {
+      "open": "Search",
+      "results": "Results",
+      "goTo": "Go to",
+      "actions": "Actions",
+      "newCourse": "New course",
+      "newClass": "New class",
+      "newSchool": "New school",
+      "lightTheme": "Switch to light theme",
+      "darkTheme": "Switch to dark theme",
+      "placeholderLecturer": "Search courses, pages and actions",
+      "placeholderStudent": "Search courses and pages",
+      "empty": "Nothing found. Try a course name or code."
+    }
   },
   "schools": {
     "title": "Schools",
@@ -364,6 +406,11 @@
       "deleting": "Deleting…",
       "classroom": "Classroom",
       "classroomCreated": "Created {date}"
+    },
+    "index": {
+      "lecturer": "Your classes and their courses, by school.",
+      "student": "The courses of your class.",
+      "copyCode": "Copy the student code for {name}"
     }
   },
   "errors": {
@@ -529,7 +576,7 @@
     "retry": "Try again"
   },
   "dashboard": {
-    "title": "Dashboard",
+    "title": "Today",
     "greeting": "Hello, {name}",
     "lecturerEyebrow": "Lecturer",
     "studentEyebrow": "Student",
@@ -632,9 +679,14 @@
       "emailUnverified": "Email not verified"
     },
     "preferences": {
-      "title": "Preferences",
+      "title": "Language and theme",
       "language": "Language",
-      "languageHint": "For the app and every email Clasync sends you."
+      "languageHint": "For the app and every email Clasync sends you.",
+      "theme": "Theme",
+      "themeHint": "Light is easiest to read on a projector in a bright room. Auto follows your phone or computer.",
+      "themeLight": "Light",
+      "themeDark": "Dark",
+      "themeSystem": "Auto"
     },
     "notifications": {
       "title": "Notifications and app",
@@ -3429,11 +3481,11 @@
         "steps": {
           "hello": {
             "title": "Welcome to Clasync",
-            "body": "This short tour shows you around. Close it at any time: you'll find every guide in Settings."
+            "body": "This short tour shows you around. Close it at any time: you'll find every guide in the menu under your initials."
           },
           "menu": {
             "title": "Your menu",
-            "body": "Dashboard brings you back here. Schedule shows your week of classes. Join lets you teach in a colleague's class with their lecturer code. New class creates one."
+            "body": "Today brings you back here. Courses lists your classes and courses. Schedule shows your week. Inbox holds what needs a look. New creates a course, a class or a school, or joins a colleague's class."
           },
           "create": {
             "title": "Start here",
@@ -3445,7 +3497,7 @@
           },
           "help": {
             "title": "Guides, any time",
-            "body": "Your guides are in Settings, under your initials: creating a class and a course, taking attendance, setting up the CA, making a test for the CA and giving an assignment."
+            "body": "Open the menu under your initials, then Guides and help: creating a class and a course, taking attendance, setting up the CA, making a test for the CA and giving an assignment."
           }
         }
       },
@@ -3644,11 +3696,11 @@
         "steps": {
           "hello": {
             "title": "Welcome to Clasync",
-            "body": "This short tour shows you around. Close it at any time: you'll find every guide in Settings."
+            "body": "This short tour shows you around. Close it at any time: you'll find every guide in the menu under your initials."
           },
           "menu": {
             "title": "Your menu",
-            "body": "Dashboard brings you back here. Join adds you to a class. Check in is where you confirm you're in class."
+            "body": "Today brings you back here. Courses lists your courses. Inbox holds your marks, new assignments and class changes. Join a class adds you to a class."
           },
           "join": {
             "title": "Start here",
@@ -3660,7 +3712,7 @@
           },
           "help": {
             "title": "Guides, any time",
-            "body": "Your guides are in Settings, under your initials: joining a class, checking in and taking a test."
+            "body": "Open the menu under your initials, then Guides and help: joining a class, checking in and taking a test."
           }
         }
       },
@@ -3687,12 +3739,12 @@
         "description": "Confirm you're in class with the code on the screen.",
         "steps": {
           "openCheckIn": {
-            "title": "Open Check in",
-            "body": "When your lecturer takes attendance, you check in here."
+            "title": "Watch for the banner",
+            "body": "When your lecturer opens a check-in, a banner appears here on Today. Press Check in on it to type the code."
           },
           "code": {
             "title": "Type the code",
-            "body": "An open check-in appears here and on your dashboard. Type the code your lecturer shows on the screen: it changes every minute. Some classes also ask for your location to check you're on campus."
+            "body": "An open check-in appears here and on Today. Type the code your lecturer shows on the screen: it changes every minute. Some classes also ask for your location to check you're on campus."
           },
           "after": {
             "title": "Check in at the end too",
@@ -4600,13 +4652,10 @@
     }
   },
   "notifications": {
-    "title": "Notifications",
+    "title": "Inbox",
     "description": "Assignments, marks, class changes and new notes, newest first.",
-    "bell": "Notifications",
-    "bellUnread": "Notifications, {count} unread",
     "unread": "Unread:",
     "markAllRead": "Mark all read",
-    "seeAll": "See all",
     "empty": "Nothing new. Assignments, marks and class changes will show up here.",
     "noOlder": "No older notifications.",
     "pages": "More notifications",

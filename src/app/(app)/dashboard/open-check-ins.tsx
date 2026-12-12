@@ -48,7 +48,7 @@ export function OpenCheckIns({ initial }: { initial: OpenCheckInView[] }) {
   return (
     <div aria-live="polite" className="contents">
       {pending.length > 0 && (
-        <div className="flex flex-col gap-4 rounded-3xl border border-primary/30 bg-primary/5 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div data-tour="open-check-in" className="flex flex-col gap-4 rounded-3xl border border-primary/30 bg-primary/5 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex gap-3">
             <ClipboardCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
             <p className="font-semibold">{t('bannerTitle', { courses })}</p>

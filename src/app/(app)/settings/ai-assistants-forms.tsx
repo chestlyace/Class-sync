@@ -38,7 +38,7 @@ export function ConnectorUrl({ url }: { url: string }) {
 
 function Steps({ items }: { items: string[] }) {
   return (
-    <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-sm text-[#48484a] marker:font-mono marker:text-xs marker:text-muted-foreground">
+    <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-sm text-subtle marker:font-mono marker:text-xs marker:text-muted-foreground">
       {items.map((item) => (
         <li key={item} className="pl-1">
           {item}
@@ -49,7 +49,7 @@ function Steps({ items }: { items: string[] }) {
 }
 
 const TRIGGER =
-  'h-11 rounded-full px-2 text-[13px] text-[#48484a] data-active:bg-background data-active:font-semibold data-active:text-foreground data-active:shadow-none sm:h-9 sm:px-4 sm:text-sm'
+  'h-11 rounded-full px-2 text-[13px] text-subtle data-active:bg-background data-active:font-semibold data-active:text-foreground data-active:shadow-none sm:h-9 sm:px-4 sm:text-sm'
 
 /** How to add the connector in Claude, ChatGPT, or a tool configured by file. */
 export function ConnectorHowTo({ url }: { url: string }) {
@@ -63,7 +63,7 @@ export function ConnectorHowTo({ url }: { url: string }) {
     <Tabs defaultValue="claude" className="gap-4">
       <TabsList
         aria-label={t('label')}
-        className="grid w-full grid-cols-3 rounded-full bg-[#ebebef] p-1 group-data-horizontal/tabs:h-auto sm:w-fit"
+        className="grid w-full grid-cols-3 rounded-full bg-accent p-1 group-data-horizontal/tabs:h-auto sm:w-fit"
       >
         <TabsTrigger value="claude" className={TRIGGER}>
           {t('claude.tab')}
@@ -83,7 +83,7 @@ export function ConnectorHowTo({ url }: { url: string }) {
         <p className="text-[13px] text-muted-foreground">{t('chatgpt.note')}</p>
       </TabsContent>
       <TabsContent value="other" className="flex min-w-0 flex-col gap-3">
-        <p className="text-sm text-[#48484a]">{t('other.intro')}</p>
+        <p className="text-sm text-subtle">{t('other.intro')}</p>
         <div className="flex items-start gap-2">
           <pre className="min-w-0 flex-1 overflow-x-auto rounded-xl bg-muted px-3.5 py-3 font-mono text-xs leading-relaxed">
             <code>{snippet}</code>
@@ -127,7 +127,7 @@ function NewToken({ name, value, onDone }: { name: string; value: string; onDone
         <CopyButton value={value} label={t('copy')} />
       </div>
       <p className="flex items-start gap-2 text-sm font-medium">
-        <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#9a3412]" />
+        <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-late" />
         {t('copyNow')}
       </p>
       <Button type="button" variant="outline" size="lg" className="self-start" onClick={onDone}>
@@ -164,7 +164,7 @@ export function CreateTokenForm({ atLimit, max, nameMax }: { atLimit: boolean; m
       )}
       {atLimit ? (
         <p role="status" className="flex items-start gap-2 rounded-2xl bg-muted px-4 py-3 text-sm">
-          <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#9a3412]" />
+          <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-late" />
           {t('limit', { max })}
         </p>
       ) : (
