@@ -17,6 +17,7 @@ import { NewSessionForm } from '../../attendance-controls'
 import { formatSessionDate } from '../../attendance-format'
 import { MyAttendance } from '../my-attendance'
 import { TabHeading } from '../tab-heading'
+import { TurnoutChart } from './turnout-chart'
 
 type GridView =
   | { role: 'lecturer'; course: CourseSummary; sessions: GridSession[]; rows: GridRow[]; hasCampusLocation: boolean }
@@ -70,6 +71,8 @@ export default async function AttendanceGridPage({ params }: PageProps<'/courses
           <NewSessionForm courseId={course.id} hasCampusLocation={hasCampusLocation} />
         </Panel>
       </section>
+
+      <TurnoutChart sessions={sessions} rows={rows} locale={locale} />
 
       <section aria-labelledby="sessions" data-tour="sessions" className="flex flex-col gap-4">
         <SectionHeading id="sessions">
