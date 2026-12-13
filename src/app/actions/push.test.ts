@@ -14,7 +14,7 @@ vi.mock('@/server/auth/session', () => ({
   },
 }))
 const revalidatePath = vi.fn()
-vi.mock('next/cache', () => ({ revalidatePath: (path: string) => revalidatePath(path) }))
+vi.mock('next/cache', () => ({ revalidatePath: (...args: unknown[]) => revalidatePath(...args) }))
 
 import {
   isMyDeviceAction,
