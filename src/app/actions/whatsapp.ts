@@ -32,7 +32,7 @@ export async function disconnectWhatsAppAction(): Promise<ActionResult<null>> {
     const ctx = await getCtx()
     requireWhatsApp()
     await disconnectWhatsApp(ctx)
-    revalidatePath('/settings')
+    revalidatePath('/settings', 'layout')
     return null
   })
 }
@@ -44,7 +44,7 @@ export async function setWhatsAppPreferenceAction(key: keyof WhatsAppPrefs, on: 
     const ctx = await getCtx()
     requireWhatsApp()
     await setWhatsAppPreference(ctx, key, on)
-    revalidatePath('/settings')
+    revalidatePath('/settings', 'layout')
     return null
   })
 }

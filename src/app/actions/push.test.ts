@@ -74,7 +74,7 @@ describe('push Server Actions', () => {
     current = ctx
     expect(await removeDeviceAction(left.id)).toEqual({ ok: true, data: null })
     expect(await listMyDevices(ctx)).toEqual([])
-    expect(revalidatePath).toHaveBeenCalledWith('/settings')
+    expect(revalidatePath).toHaveBeenCalledWith('/settings', 'layout')
   })
 
   it('sendTestPushAction is limited to 5 per hour', async () => {
@@ -98,7 +98,7 @@ describe('push Server Actions', () => {
       details: { reason: 'rate_limited', retryAfter: expect.any(Number) },
     })
     expect(sent).toHaveLength(5)
-    expect(JSON.parse(sent[0])).toMatchObject({ kind: 'test', url: '/settings', tag: 'test' })
+    expect(JSON.parse(sent[0])).toMatchObject({ kind: 'test', url: '/settings/notifications', tag: 'test' })
   })
 
   it('isMyDeviceAction answers for the signed-in user only', async () => {

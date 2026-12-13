@@ -10,6 +10,7 @@ import {
   readLiveCode,
   signUp,
   submitCode,
+  switchToFrench,
   userPages,
 } from './helpers'
 
@@ -184,8 +185,9 @@ test('attendance with a rotating code and a campus check, end to end', async ({
       await expect(alice.getByRole('heading', { name: 'My attendance' })).toBeVisible()
       await expect(alice.getByRole('list', { name: 'Sessions' })).toContainText('Present')
 
-      await alice.getByRole('button', { name: 'FR', exact: true }).click()
-      await expect(alice.locator('html')).toHaveAttribute('lang', 'fr')
+      const attendanceUrl = alice.url()
+      await switchToFrench(alice)
+      await alice.goto(attendanceUrl)
       await expect(alice.getByRole('heading', { name: 'Mes présences' })).toBeVisible()
       await expect(alice.getByRole('list', { name: 'Séances' })).toContainText('Présent')
       await expectNoHorizontalScroll(alice)

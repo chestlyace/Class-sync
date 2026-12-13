@@ -10,7 +10,7 @@ export async function markGuideSeenAction(guideId: string): Promise<ActionResult
   return toActionResult(async () => {
     await markGuideSeen(await getCtx(), guideId)
     // The Settings list ticks seen guides.
-    revalidatePath('/settings')
+    revalidatePath('/settings', 'layout')
     return null
   })
 }

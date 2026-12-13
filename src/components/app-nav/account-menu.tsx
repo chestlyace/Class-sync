@@ -32,9 +32,9 @@ export function AccountMenu({ name, email }: { name: string; email: string }) {
         </div>
         <DropdownMenuSeparator className="mx-1 my-1.5" />
         <MenuItem icon={User} title={t('account')} href="/settings" />
-        <MenuItem icon={Bell} title={t('notifications')} href="/settings#notifications" />
-        <MenuItem icon={Languages} title={t('appearance')} href="/settings#preferences" />
-        <MenuItem icon={Compass} title={t('guides')} href="/settings#guides" />
+        <MenuItem icon={Bell} title={t('notifications')} href="/settings/notifications" />
+        <MenuItem icon={Languages} title={t('appearance')} href="/settings/appearance" />
+        <MenuItem icon={Compass} title={t('guides')} href="/settings/guides" />
         <DropdownMenuSeparator className="mx-1 my-1.5" />
         <MenuItem icon={LogOut} title={pending ? t('signingOut') : t('signOut')} onSelect={() => void signOut()} />
       </DropdownMenuContent>
