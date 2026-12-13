@@ -44,7 +44,11 @@ export async function AppNav({ user, unread }: { user: SessionUser; unread: numb
             {lecturer ? (
               <NewMenu />
             ) : (
-              <Link href="/join" className={buttonVariants({ variant: 'outline', className: 'max-md:size-10 max-md:px-0' })}>
+              <Link
+                href="/join"
+                data-tour="join-class"
+                className={buttonVariants({ variant: 'outline', className: 'max-md:size-10 max-md:px-0' })}
+              >
                 <KeyRound aria-hidden="true" data-icon="inline-start" />
                 <span className="max-md:sr-only">{t('joinClass')}</span>
               </Link>

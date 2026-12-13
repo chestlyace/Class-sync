@@ -4,8 +4,11 @@ import Link from 'next/link'
 import { ErrorState } from '@/components/error-state'
 import { Eyebrow, Panel, SectionHeading } from '@/components/page-header'
 import { DEFAULT_LOCALE, isLocale } from '@/i18n/locale'
-import { getCourse } from '@/server/courses/service'
+import { getCourse, requireCourseOwner } from '@/server/courses/service'
 import { listSlots, type SlotView } from '@/server/schedule/timetable'
+import { needsYou, type NeedsItem } from '@/server/today/needs'
+import { orEmptyOnError } from '../../dashboard/fallback'
+import { NeedsList } from '../../dashboard/needs-list'
 import { loadPage } from '../../load-page'
 import { minutesToTime, weekdayName } from '../../schedule/schedule-format'
 import { MyAssignments } from './my-assignments'
@@ -14,7 +17,9 @@ import { MyCa } from './my-ca'
 import { MyNotes } from './my-notes'
 import { MyTests } from './my-tests'
 
-type OverviewView = { role: 'lecturer'; slots: SlotView[] } | { role: 'student'; lecturerName: string }
+type OverviewView =
+  | { role: 'lecturer'; slots: SlotView[]; needs: NeedsItem[] | undefined }
+  | { role: 'student'; lecturerName: string }
 
 export async function generateMetadata() {
   const t = await getTranslations('courses.page')
@@ -26,7 +31,14 @@ export default async function CourseOverviewPage({ params }: PageProps<'/courses
   const t = await getTranslations('courses.page')
   const view = await loadPage<OverviewView>(async (ctx) => {
     if (ctx.user.role !== 'lecturer') return { role: 'student', lecturerName: (await getCourse(ctx, courseId)).lecturerName }
-    return { role: 'lecturer', slots: await listSlots(ctx, courseId) }
+    const [slots, needs] = await Promise.all([
+      listSlots(ctx, courseId),
+      // Best effort, as on Today: if it fails, the overview shows without it.
+      orEmptyOnError('course needs you', async () => [
+        await needsYou(ctx, [await requireCourseOwner(ctx, courseId)]),
+      ]),
+    ])
+    return { role: 'lecturer', slots, needs: needs[0] }
   })
   if (!view.ok) return <ErrorState code={view.code} />
 
@@ -45,10 +57,18 @@ export default async function CourseOverviewPage({ params }: PageProps<'/courses
       </>
     )
   }
-  return <LecturerOverview courseId={courseId} slots={view.data.slots} />
+  return <LecturerOverview courseId={courseId} slots={view.data.slots} needs={view.data.needs} />
 }
 
-async function LecturerOverview({ courseId, slots }: { courseId: string; slots: SlotView[] }) {
+async function LecturerOverview({
+  courseId,
+  slots,
+  needs,
+}: {
+  courseId: string
+  slots: SlotView[]
+  needs: NeedsItem[] | undefined
+}) {
   const t = await getTranslations('courses.overview')
   const rawLocale = await getLocale()
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE
@@ -61,26 +81,29 @@ async function LecturerOverview({ courseId, slots }: { courseId: string; slots: 
   const times = [...slots].sort((a, b) => a.weekday - b.weekday || a.startMinute - b.startMinute)
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
-      <section aria-labelledby="overview-create" className="flex flex-col gap-4">
-        <SectionHeading id="overview-create">{t('create')}</SectionHeading>
-        <ul className="grid gap-3 sm:grid-cols-3">
-          {creates.map(({ href, icon: Icon, title, hint }) => (
-            <li key={href}>
-              <Link
-                href={href}
-                className="flex h-full flex-col gap-1.5 rounded-[20px] border p-4.5 transition-[border-color,box-shadow] outline-none hover:border-input hover:shadow-sm focus-visible:ring-3 focus-visible:ring-ring/50"
-              >
-                <span className="mb-1.5 flex size-9 items-center justify-center rounded-xl bg-muted">
-                  <Icon aria-hidden="true" className="size-4" />
-                </span>
-                <span className="font-semibold">{title}</span>
-                <span className="text-sm text-muted-foreground">{hint}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="flex min-w-0 flex-col gap-10">
+        <section aria-labelledby="overview-create" className="flex flex-col gap-4">
+          <SectionHeading id="overview-create">{t('create')}</SectionHeading>
+          <ul className="grid gap-3 sm:grid-cols-3">
+            {creates.map(({ href, icon: Icon, title, hint }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="flex h-full flex-col gap-1.5 rounded-[20px] border p-4.5 transition-[border-color,box-shadow] outline-none hover:border-input hover:shadow-sm focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  <span className="mb-1.5 flex size-9 items-center justify-center rounded-xl bg-muted">
+                    <Icon aria-hidden="true" className="size-4" />
+                  </span>
+                  <span className="font-semibold">{title}</span>
+                  <span className="text-sm text-muted-foreground">{hint}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        {needs && <NeedsList items={needs} locale={locale} showCourse={false} />}
+      </div>
       <section aria-labelledby="overview-times" data-tour="course-timetable" className="flex flex-col gap-4">
         <SectionHeading id="overview-times">{t('classTimes')}</SectionHeading>
         {times.length === 0 ? (

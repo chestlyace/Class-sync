@@ -71,7 +71,7 @@ export const GUIDES: readonly Guide[] = [
     steps: [
       { id: 'hello', route: 'dashboard' },
       { id: 'menu', route: 'dashboard', target: tour('nav') },
-      { id: 'create', route: 'dashboard', target: tour('new-course') },
+      { id: 'create', route: 'dashboard', target: tour('new-menu') },
       { id: 'checklist', route: 'dashboard', target: '[data-testid="setup-checklist"]', optional: true },
       { id: 'help', route: 'dashboard', target: tour('settings') },
     ],
@@ -80,7 +80,8 @@ export const GUIDES: readonly Guide[] = [
     id: 'classAndCourse',
     role: 'lecturer',
     steps: [
-      { id: 'openNewClass', route: 'dashboard', target: tour('new-class'), action: 'open' },
+      // New is a menu, so Next opens the class form instead of a click on it.
+      { id: 'openNewClass', route: 'dashboard', target: tour('new-menu') },
       // Before the class form, so going to add a school from it steps back here, and coming back steps on.
       { id: 'schoolForm', route: 'schoolNew', target: tour('school-form'), detour: true },
       { id: 'classForm', route: 'classNew', target: tour('class-form') },

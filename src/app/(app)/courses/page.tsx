@@ -1,9 +1,10 @@
-import { ChevronRight, KeyRound, Plus } from 'lucide-react'
+import { KeyRound, Plus } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import Link from 'next/link'
 import { CopyButton } from '@/components/copy-button'
 import { ErrorState } from '@/components/error-state'
 import { PageHeader, Panel, SectionHeading } from '@/components/page-header'
+import { RowLink, Rows } from '@/components/rows'
 import { buttonVariants } from '@/components/ui/button'
 import { getSessionUser } from '@/server/auth/session'
 import { listMyClasses, type ClassSummary } from '@/server/classes/service'
@@ -123,30 +124,10 @@ async function ClassCourses({ cls, courses, isLecturer }: { cls: ClassSummary; c
   )
 }
 
-function Rows({ children }: { children: React.ReactNode }) {
-  return <ul className="divide-y overflow-hidden rounded-[20px] border bg-background empty:hidden">{children}</ul>
-}
-
 async function CourseRow({ course, isLecturer, context }: { course: CourseSummary; isLecturer: boolean; context?: string }) {
   const tDash = await getTranslations('dashboard')
   const meta = [course.code, tDash('semester', { n: course.semester }), isLecturer ? null : tDash('taughtBy', { name: course.lecturerName }), context]
     .filter(Boolean)
     .join(' · ')
-  return (
-    <li>
-      <Link
-        href={`/courses/${encodeURIComponent(course.id)}`}
-        className="group flex min-h-16 items-center gap-4 px-4.5 py-3.5 transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
-      >
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="font-semibold break-words">{course.title}</span>
-          <span className="text-[13.5px] break-words text-muted-foreground">{meta}</span>
-        </span>
-        <ChevronRight
-          aria-hidden="true"
-          className="size-4 shrink-0 text-muted-foreground transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none"
-        />
-      </Link>
-    </li>
-  )
+  return <RowLink href={`/courses/${encodeURIComponent(course.id)}`} title={course.title} meta={meta} />
 }

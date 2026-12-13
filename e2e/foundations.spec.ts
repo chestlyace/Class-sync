@@ -62,7 +62,8 @@ test('classes, joining and courses, end to end', async ({
     })
 
     await test.step('lecturer A creates the school, with the browser location', async () => {
-      await a.getByRole('link', { name: 'Nouvel établissement', exact: true }).click()
+      await a.getByRole('button', { name: 'Nouveau', exact: true }).click()
+      await a.getByRole('menuitem', { name: /^Établissement/ }).click()
       await expect(a).toHaveURL(/\/schools\/new$/)
 
       // Search comes first: the new name matches nothing.
@@ -122,7 +123,8 @@ test('classes, joining and courses, end to end', async ({
     await test.step('lecturer B signs up and joins with the lecturer code', async () => {
       await signUp(b, { name: 'Bernard Tabi', email: emailOf('b'), role: 'lecturer' }, EN)
       await expect(b.getByRole('heading', { name: 'Hello, Bernard' })).toBeVisible()
-      await b.getByRole('link', { name: 'Join a class as lecturer', exact: true }).click()
+      await b.getByRole('button', { name: 'New', exact: true }).click()
+      await b.getByRole('menuitem', { name: /^Join a colleague's class/ }).click()
       await expect(b).toHaveURL(/\/join$/)
       await expect(b.getByLabel('Matricule')).toHaveCount(0) // lecturers enter the code only
       await b.getByLabel('Class code', { exact: true }).fill(lecturerCode)
@@ -146,7 +148,7 @@ test('classes, joining and courses, end to end', async ({
     await test.step('student signs up and joins with a sloppy code and matricule', async () => {
       await signUp(s, { name: 'Sam Student', email: emailOf('s'), role: 'student' }, EN)
       await expect(s.getByRole('heading', { name: 'Hello, Sam' })).toBeVisible()
-      await s.getByRole('main').getByRole('link', { name: 'Join a class', exact: true }).click()
+      await s.getByRole('link', { name: 'Join a class', exact: true }).click()
       await expect(s).toHaveURL(/\/join$/)
       const sloppy = `${studentCode.slice(0, 3)} ${studentCode.slice(3)}`.toLowerCase()
       await s.getByLabel('Class code', { exact: true }).fill(sloppy)
@@ -160,10 +162,10 @@ test('classes, joining and courses, end to end', async ({
       await expect(s.getByText('Student code')).toHaveCount(0)
     })
 
-    // ---- 4. Student dashboard lists both courses -------------------------------------------
-    await test.step('student dashboard lists both lecturers\' courses', async () => {
+    // ---- 4. Student Today lists both courses -----------------------------------------------
+    await test.step('student Today lists both lecturers\' courses', async () => {
       await s.goto('/dashboard')
-      await expect(s.getByRole('heading', { name: schoolName })).toBeVisible()
+      await expect(s.getByRole('heading', { name: 'Your courses' })).toBeVisible()
       await expect(s.getByRole('link', { name: new RegExp(courseA) })).toContainText('With Ada Lovelace')
       await expect(s.getByRole('link', { name: new RegExp(courseB) })).toContainText('With Bernard Tabi')
       await expectNoHorizontalScroll(s)

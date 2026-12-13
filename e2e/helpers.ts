@@ -91,7 +91,8 @@ export async function createSchoolAndClass(
   page: Page,
   opts: { schoolName: string; town: string; className: string; lat: number; lng: number },
 ) {
-  await page.getByRole('link', { name: 'New school', exact: true }).click()
+  await page.getByRole('button', { name: 'New', exact: true }).click()
+  await page.getByRole('menuitem', { name: /^School/ }).click()
   await expect(page).toHaveURL(/\/schools\/new$/)
   await page.getByLabel('School name', { exact: true }).fill(opts.schoolName)
   await page.getByLabel('Town', { exact: true }).fill(opts.town)
