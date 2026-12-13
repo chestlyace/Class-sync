@@ -606,16 +606,9 @@
   "dashboard": {
     "title": "Aujourd'hui",
     "greeting": "Bonjour, {name}",
-    "lecturerEyebrow": "Enseignant",
-    "studentEyebrow": "Étudiant",
-    "thisWeek": "Cette semaine",
     "joinNotOpen": "Le lien Google Meet s'ouvre 15 minutes avant le début du cours.",
     "joinEnded": "Le cours est terminé : son lien Google Meet n'est plus disponible.",
     "joinUnavailable": "Le lien Google Meet n'est pas encore disponible. Réessayez plus tard ou demandez à votre enseignant.",
-    "newSchool": "Nouvel établissement",
-    "newClass": "Nouvelle classe",
-    "newCourse": "Nouveau cours",
-    "joinAsLecturer": "Rejoindre une classe comme enseignant",
     "joinClass": "Rejoindre une classe",
     "lecturerEmptyTitle": "Aucune classe pour l'instant",
     "lecturerEmptyBody": "Créez une classe dans votre établissement, ou rejoignez celle d'un collègue avec son code enseignant.",
@@ -632,8 +625,6 @@
     "likelyMeta": "{className} · {schoolName} · {count, plural, one {# étudiant} other {# étudiants}}",
     "openCourse": "Ouvrir le cours",
     "startCheckIn": "Lancer un pointage",
-    "lastSession": "à la dernière séance",
-    "noSessions": "Aucune séance pour l'instant",
     "setup": {
       "eyebrow": "Premiers pas",
       "progress": "{done, plural, one {# étape terminée} other {# étapes terminées}} sur {total}",
@@ -691,6 +682,27 @@
       "installTitlePhone": "Installez Clasync sur ce téléphone",
       "installBody": "Il s'ouvre dans sa propre fenêtre, à un geste de l'écran d'accueil, du Dock ou de la barre des tâches.",
       "install": "Installer"
+    },
+    "comingUp": "À venir",
+    "yourCourses": "Vos cours",
+    "allCourses": "Tous les cours",
+    "lastTime": "la dernière fois",
+    "students": "{count, plural, one {# étudiant} other {# étudiants}}",
+    "upNext": {
+      "next": "Ensuite · {time}",
+      "now": "En cours · jusqu'à {time}",
+      "later": "Plus tard aujourd'hui : {course} à {time}"
+    },
+    "needs": {
+      "title": "À traiter",
+      "empty": "Rien à traiter pour le moment.",
+      "mark": "{count, plural, one {# rendu} other {# rendus}} à corriger",
+      "markAction": "Corriger",
+      "release": "{title} est terminé. Résultats non publiés",
+      "releaseAction": "Publier",
+      "joined": "{count, plural, one {# étudiant l'a passé} other {# étudiants l'ont passé}}",
+      "answer": "Ce cours a-t-il eu lieu ?",
+      "answerAction": "Répondre"
     }
   },
   "settings": {
@@ -1399,7 +1411,6 @@
       "nothingHandedIn": "Vous n'avez rien rendu.",
       "myAssignments": "Mes devoirs",
       "noAssignments": "Aucun devoir pour l'instant.",
-      "dueThisWeek": "À rendre cette semaine",
       "dueOn": "À rendre le {date}",
       "wasDue": "Date limite passée : {date}",
       "gradedMark": "Noté · {mark} / {max}",
@@ -3552,7 +3563,7 @@
           },
           "create": {
             "title": "Commencez ici",
-            "body": "Dans cet ordre : votre établissement, une classe (un groupe d'étudiants pour une année), puis un cours. Présences, tests, devoirs, notes et CC se trouvent dans un cours."
+            "body": "Tout ce que vous créez part de Nouveau : votre établissement, une classe (un groupe d'étudiants pour une année), puis un cours. Présences, tests, devoirs, notes et CC se trouvent dans un cours."
           },
           "checklist": {
             "title": "Votre liste de départ",
@@ -3569,8 +3580,8 @@
         "description": "Votre établissement, votre classe, son premier cours, et le code pour la rejoindre.",
         "steps": {
           "openNewClass": {
-            "title": "Ouvrez Nouvelle classe",
-            "body": "Une classe est un groupe d'étudiants pour une année universitaire, par exemple Info L3."
+            "title": "Nouvelle classe se trouve sous Nouveau",
+            "body": "Une classe est un groupe d'étudiants pour une année universitaire, par exemple Info L3. Suivant ouvre le formulaire."
           },
           "schoolForm": {
             "title": "Trouvez ou ajoutez votre établissement",

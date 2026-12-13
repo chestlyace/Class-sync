@@ -131,7 +131,7 @@ test('assignments with uploads, grading and release, end to end', async ({
     // ---- 3. Alice (French) finds it, opens the attachment --------------------------------------
     await test.step('Alice sees it on her dashboard and course page, and opens the attachment', async () => {
       await alice.goto('/dashboard')
-      const due = alice.getByRole('region', { name: 'À rendre cette semaine' })
+      const due = alice.getByRole('region', { name: 'À venir' })
       await expect(due).toContainText(assignmentTitle)
       await expectNoHorizontalScroll(alice)
 

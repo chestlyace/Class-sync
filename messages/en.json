@@ -606,16 +606,9 @@
   "dashboard": {
     "title": "Today",
     "greeting": "Hello, {name}",
-    "lecturerEyebrow": "Lecturer",
-    "studentEyebrow": "Student",
-    "thisWeek": "This week",
     "joinNotOpen": "The Google Meet link opens 15 minutes before the class starts.",
     "joinEnded": "The class has ended, so its Google Meet link is no longer available.",
     "joinUnavailable": "The Google Meet link is not available yet. Try again later or ask your lecturer.",
-    "newSchool": "New school",
-    "newClass": "New class",
-    "newCourse": "New course",
-    "joinAsLecturer": "Join a class as lecturer",
     "joinClass": "Join a class",
     "lecturerEmptyTitle": "No classes yet",
     "lecturerEmptyBody": "Create a class at your school, or join a colleague's class with their lecturer code.",
@@ -632,8 +625,6 @@
     "likelyMeta": "{className} · {schoolName} · {count, plural, one {# student} other {# students}}",
     "openCourse": "Open course",
     "startCheckIn": "Start check-in",
-    "lastSession": "at the last session",
-    "noSessions": "No sessions yet",
     "setup": {
       "eyebrow": "Getting started",
       "progress": "{done} of {total} done",
@@ -691,6 +682,27 @@
       "installTitlePhone": "Install Clasync on this phone",
       "installBody": "It opens in its own window, one tap from your home screen, dock or taskbar.",
       "install": "Install"
+    },
+    "comingUp": "Coming up",
+    "yourCourses": "Your courses",
+    "allCourses": "All courses",
+    "lastTime": "last time",
+    "students": "{count, plural, one {# student} other {# students}}",
+    "upNext": {
+      "next": "Up next · {time}",
+      "now": "Now · until {time}",
+      "later": "Later today: {course} at {time}"
+    },
+    "needs": {
+      "title": "Needs you",
+      "empty": "Nothing needs you right now.",
+      "mark": "{count, plural, one {# submission} other {# submissions}} to mark",
+      "markAction": "Mark",
+      "release": "{title} ended. Results not released",
+      "releaseAction": "Release",
+      "joined": "{count, plural, one {# student took it} other {# students took it}}",
+      "answer": "Was this class taught?",
+      "answerAction": "Answer"
     }
   },
   "settings": {
@@ -1399,7 +1411,6 @@
       "nothingHandedIn": "You didn't hand anything in.",
       "myAssignments": "My assignments",
       "noAssignments": "No assignments yet.",
-      "dueThisWeek": "Due this week",
       "dueOn": "Due {date}",
       "wasDue": "Was due {date}",
       "gradedMark": "Graded · {mark} / {max}",
@@ -3552,7 +3563,7 @@
           },
           "create": {
             "title": "Start here",
-            "body": "Set up in this order: your school, a class (one group of students for one year), then a course. Attendance, tests, assignments, notes and the CA all live in a course."
+            "body": "Everything you create starts from New: your school, a class (one group of students for one year), then a course. Attendance, tests, assignments, notes and the CA all live in a course."
           },
           "checklist": {
             "title": "Your checklist",
@@ -3569,8 +3580,8 @@
         "description": "Your school, your class, its first course, and the code students join with.",
         "steps": {
           "openNewClass": {
-            "title": "Open New class",
-            "body": "A class is one group of students for one academic year, such as CS L3."
+            "title": "New class is under New",
+            "body": "A class is one group of students for one academic year, such as CS L3. Next opens the form."
           },
           "schoolForm": {
             "title": "Find or add your school",

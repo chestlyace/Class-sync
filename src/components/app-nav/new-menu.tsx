@@ -24,7 +24,7 @@ export function NewMenu() {
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
-        <Button variant="contrast" className="max-md:size-10 max-md:px-0" aria-label={t('open')}>
+        <Button variant="contrast" data-tour="new-menu" className="max-md:size-10 max-md:px-0" aria-label={t('open')}>
           <Plus aria-hidden="true" data-icon="inline-start" />
           <span className="max-md:hidden">{t('open')}</span>
         </Button>
