@@ -583,7 +583,9 @@ describe('student assignment services', () => {
         state: 'closed',
         mark: null,
         maxMark: 20,
+        releasedAt: null,
       })
+      expect(list.find((a) => a.id === graded)?.releasedAt).toBeInstanceOf(Date)
       expect(list.map((a) => a.id)).toEqual([closed, late, todoPast, graded, submitted, todo])
 
       const algoOnly = await listMyAssignments(alice, { courseId: algo.id })
