@@ -147,7 +147,7 @@ test('notes, sharing and practice', async ({
     // ---- 1. Topics: a place to share into, then Normalisation and the hidden SQL joins ----------
     await test.step('topics: "Week 1" in course 2; "Normalisation" and a hidden "SQL joins" in course 1', async () => {
       await lecturer.goto(`${course2}/notes`)
-      await expect(lecturer.getByRole('heading', { level: 1, name: 'Notes and resources' })).toBeVisible()
+      await expect(lecturer.getByRole('heading', { level: 2, name: 'Notes and resources' })).toBeVisible()
       await expect(lecturer.getByText('No topics yet.', { exact: false })).toBeVisible()
       await createTopic(lecturer, 'Week 1')
 

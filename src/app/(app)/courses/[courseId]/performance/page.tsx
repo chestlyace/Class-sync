@@ -1,10 +1,10 @@
-import { ArrowLeft, Download, Hand, Info } from 'lucide-react'
+import { Download, Info } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
-import Link from 'next/link'
 import { ErrorState } from '@/components/error-state'
 import { IdempotentDownloadLink } from '@/components/idempotent-download-link'
-import { PageHeader, Panel, SectionHeading } from '@/components/page-header'
+import { Panel, SectionHeading } from '@/components/page-header'
 import { buttonVariants } from '@/components/ui/button'
+import { getSessionUser } from '@/server/auth/session'
 import { getCourse, listLecturerCourses, type CourseSummary } from '@/server/courses/service'
 import type { CaSettings } from '@/server/performance/rules'
 import { getCourseCa, type StudentCa } from '@/server/performance/service'
@@ -12,6 +12,8 @@ import { listCaTemplates, type CaTemplate, type DefaultTemplate } from '@/server
 import { loadPage } from '../../../load-page'
 import { CaSettingsForm } from '../../ca-settings-form'
 import { CaTable } from '../../ca-table'
+import { MarksViews, TabHeading } from '../tab-heading'
+import { MyCa } from '../my-ca'
 
 type CaView = {
   course: CourseSummary
@@ -29,6 +31,8 @@ export async function generateMetadata() {
 
 export default async function CoursePerformancePage({ params }: PageProps<'/courses/[courseId]/performance'>) {
   const { courseId } = await params
+  // Students see their own side of this tab.
+  if ((await getSessionUser())?.role === 'student') return <MyCa courseId={courseId} />
   const t = await getTranslations('performance.lecturer')
   const view = await loadPage<CaView>(async (ctx) => {
     const ca = await getCourseCa(ctx, courseId) // FORBIDDEN unless I teach this course
@@ -51,16 +55,11 @@ export default async function CoursePerformancePage({ params }: PageProps<'/cour
 
   return (
     <>
-      <PageHeader
-        eyebrow={course.code ? `${t('eyebrow')} · ${course.code}` : t('eyebrow')}
+      <TabHeading
         title={t('title')}
-        description={`${course.title} · ${course.className}`}
         actions={
           <>
-            <Link href={`${courseHref}/performance/participation`} data-tour="ca-participation" className={buttonVariants({ variant: 'default' })}>
-              <Hand aria-hidden="true" data-icon="inline-start" />
-              {t('participationLink')}
-            </Link>
+            <MarksViews courseId={course.id} current="ca" />
             {/* A file download, not a page: a plain link, so the router doesn't prefetch it. Repeat taps are ignored. */}
             <IdempotentDownloadLink
               href={`${courseHref}/performance/export`}
@@ -71,10 +70,6 @@ export default async function CoursePerformancePage({ params }: PageProps<'/cour
               <Download aria-hidden="true" data-icon="inline-start" />
               {t('export')}
             </IdempotentDownloadLink>
-            <Link href={courseHref} className={buttonVariants({ variant: 'outline' })}>
-              <ArrowLeft aria-hidden="true" data-icon="inline-start" />
-              {course.title}
-            </Link>
           </>
         }
       />

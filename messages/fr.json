@@ -366,7 +366,6 @@
       "eyebrow": "Cours",
       "semester": "Semestre {n}",
       "lecturer": "Enseignant : {name}",
-      "openClass": "Ouvrir la classe",
       "roster": "Liste des étudiants",
       "rosterCount": "{count, plural, one {# étudiant} other {# étudiants}}",
       "rosterEmpty": "Aucun étudiant inscrit à ce cours pour l'instant.",
@@ -394,7 +393,6 @@
       "includeResults": "Étudiants correspondants"
     },
     "settings": {
-      "link": "Paramètres",
       "eyebrow": "Paramètres du cours",
       "description": "Corrigez l'intitulé, le code ou le semestre. Les changements apparaissent tout de suite pour vous et vos étudiants.",
       "editTitle": "Informations du cours",
@@ -405,12 +403,42 @@
       "delete": "Supprimer le cours",
       "deleting": "Suppression…",
       "classroom": "Salle de cours",
-      "classroomCreated": "Créée le {date}"
+      "classroomCreated": "Créée le {date}",
+      "classTimesHint": "Quand le cours a lieu chaque semaine. Les étudiants les voient dans leur planning et reçoivent un rappel avant chaque cours."
     },
     "index": {
       "lecturer": "Vos classes et leurs cours, par établissement.",
       "student": "Les cours de votre classe.",
       "copyCode": "Copier le code étudiant de {name}"
+    },
+    "frame": {
+      "breadcrumb": "Fil d'Ariane",
+      "semester": "Semestre {n}",
+      "students": "{count, plural, one {# étudiant} other {# étudiants}}",
+      "delegate": "vous êtes délégué",
+      "takeAttendance": "Faire l'appel",
+      "tabs": {
+        "overview": "Aperçu",
+        "attendance": "Présences",
+        "tests": "Tests",
+        "assignments": "Devoirs",
+        "notes": "Notes",
+        "marks": "CC",
+        "students": "Étudiants",
+        "settings": "Paramètres"
+      }
+    },
+    "overview": {
+      "create": "Créer",
+      "newTest": "Nouveau test",
+      "newTestHint": "QCM ou rédaction, fait en classe",
+      "newAssignment": "Nouveau devoir",
+      "newAssignmentHint": "Les étudiants rendent des fichiers ou du texte",
+      "addNotes": "Ajouter des notes",
+      "addNotesHint": "Écrivez, ou téléversez des diapositives et des PDF",
+      "classTimes": "Horaires",
+      "noClassTimes": "Pas encore d'horaires.",
+      "editClassTimes": "Modifier les horaires"
     }
   },
   "errors": {
@@ -1010,7 +1038,6 @@
       }
     },
     "lecturer": {
-      "courseLink": "Présences",
       "eyebrow": "Présences",
       "gridTitle": "Présences",
       "newSession": "Nouvelle séance",
@@ -1120,7 +1147,6 @@
   },
   "assignments": {
     "lecturer": {
-      "courseLink": "Devoirs",
       "eyebrow": "Devoir",
       "listTitle": "Devoirs",
       "count": "{count, plural, one {# devoir} other {# devoirs}}",
@@ -1422,7 +1448,6 @@
       "notApplicableGroup": "{name} non applicable"
     },
     "lecturer": {
-      "courseLink": "CC",
       "participationLink": "Participation",
       "eyebrow": "Contrôle continu",
       "title": "CC",
@@ -1612,7 +1637,8 @@
           "group": "Moyenne pondérée des tests que vous mettez dans ce CC.",
           "groupBest": "Seul{count, plural, one { le meilleur test} other {s les # meilleurs tests}} de chaque étudiant dans ce CC compte{count, plural, one {} other {nt}}."
         }
-      }
+      },
+      "views": "Vues du CC"
     },
     "student": {
       "title": "Mon CC",
@@ -1650,7 +1676,6 @@
   },
   "tests": {
     "lecturer": {
-      "courseLink": "Tests",
       "eyebrow": "Tests",
       "listTitle": "Tests",
       "count": "{count, plural, one {# test} other {# tests}}",
@@ -2194,7 +2219,6 @@
   },
   "notes": {
     "lecturer": {
-      "courseLink": "Notes",
       "breadcrumb": "Notes",
       "title": "Notes et ressources",
       "description": "Notes, fichiers et liens de ce cours, par thème. Les étudiants voient un thème dès que vous le leur montrez.",
@@ -2338,7 +2362,6 @@
     "student": {
       "eyebrow": "Notes",
       "title": "Notes",
-      "back": "Retour à {course}",
       "searchLabel": "Rechercher dans les notes du cours",
       "searchPlaceholder": "Rechercher dans les notes du cours",
       "searchButton": "Rechercher",
@@ -3408,7 +3431,6 @@
       "saving": "Enregistrement…"
     },
     "timetable": {
-      "courseLink": "Emploi du temps",
       "eyebrow": "Emploi du temps",
       "title": "Emploi du temps",
       "slotsTitle": "Cours hebdomadaires",
@@ -3572,7 +3594,7 @@
           },
           "courseReady": {
             "title": "Votre cours est prêt",
-            "body": "D'ici, vous faites l'appel, réglez l'emploi du temps, donnez des tests et des devoirs, partagez vos notes et suivez le CC. L'Aide a un guide pour chacun."
+            "body": "Chaque cours a les mêmes onglets : présences, tests, devoirs, notes et CC, avec étudiants et paramètres pour vous. L'Aide a un guide pour chacun."
           }
         }
       },
@@ -3585,8 +3607,8 @@
             "body": "Ouvrez le cours que vous donnez : le guide continue là-bas. Pas encore de cours ? Créez-en un avec le guide « Créer une classe et un cours »."
           },
           "openAttendance": {
-            "title": "Ouvrez Présences",
-            "body": "Chaque cours a ses propres présences."
+            "title": "Lancer l'appel",
+            "body": "Chaque cours a ses propres présences. Ce bouton les ouvre, depuis n'importe quel onglet du cours."
           },
           "startSession": {
             "title": "Démarrez une séance",
@@ -3624,7 +3646,7 @@
           },
           "participation": {
             "title": "Participation",
-            "body": "En cours, touchez +1 ou −1 pour un étudiant qui participe. Le solde de ses touches donne ses points de participation."
+            "body": "Passez à Participation pendant le cours, et touchez +1 ou −1 pour un étudiant qui participe. Le solde de ses touches donne ses points de participation."
           },
           "export": {
             "title": "Exporter",
@@ -3641,7 +3663,7 @@
             "body": "Ouvrez le cours concerné : le guide continue là-bas. Pas encore de cours ? Créez-en un avec le guide « Créer une classe et un cours »."
           },
           "openTests": {
-            "title": "Ouvrez Tests",
+            "title": "Ouvrez l'onglet Tests",
             "body": "Tous les tests du cours sont ici."
           },
           "newTest": {
@@ -3680,7 +3702,7 @@
             "body": "Ouvrez le cours concerné : le guide continue là-bas. Pas encore de cours ? Créez-en un avec le guide « Créer une classe et un cours »."
           },
           "openAssignments": {
-            "title": "Ouvrez Devoirs",
+            "title": "Ouvrez l'onglet Devoirs",
             "body": "Tous les devoirs du cours sont ici."
           },
           "newAssignment": {
@@ -3703,15 +3725,15 @@
         "steps": {
           "hello": {
             "title": "Votre cours",
-            "body": "Tout ce que vous faites avec cette classe pour ce cours part de cette page. Voici à quoi sert chaque bouton."
+            "body": "Tout ce que vous faites avec cette classe pour ce cours part d'ici. Les onglets sont les mêmes pour vous et vos étudiants ; voici ce qu'ils contiennent."
           },
           "attendance": {
-            "title": "Présences",
+            "title": "Lancer l'appel",
             "body": "Démarrez une séance au début du cours et affichez le code d'appel."
           },
           "timetable": {
-            "title": "Emploi du temps",
-            "body": "Réglez les horaires hebdomadaires du cours. Ils apparaissent dans votre Planning et sur le tableau de bord des étudiants."
+            "title": "Horaires",
+            "body": "Les horaires hebdomadaires du cours. Ils apparaissent dans votre Planning et sur le tableau de bord des étudiants. Modifiez-les dans Paramètres."
           },
           "work": {
             "title": "Tests et devoirs",
@@ -3723,7 +3745,7 @@
           },
           "ca": {
             "title": "CC",
-            "body": "Le contrôle continu, calculé à partir des présences, des devoirs, de la participation et des tests."
+            "body": "Le contrôle continu, calculé à partir des présences, des devoirs, de la participation et des tests. La participation est une seconde vue de cet onglet."
           },
           "roster": {
             "title": "Étudiants",

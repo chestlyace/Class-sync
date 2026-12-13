@@ -1,17 +1,20 @@
-import { ArrowLeft, ChevronRight, Plus } from 'lucide-react'
+import { ChevronRight, Plus } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import Link from 'next/link'
 import { ErrorState } from '@/components/error-state'
-import { PageHeader, SectionHeading } from '@/components/page-header'
+import { SectionHeading } from '@/components/page-header'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import { DEFAULT_LOCALE, isLocale } from '@/i18n/locale'
+import { getSessionUser } from '@/server/auth/session'
 import { listCourseAssignments, type AssignmentListItem } from '@/server/assignments/lecturer'
 import { now } from '@/server/core/clock'
 import { config } from '@/server/core/config'
 import { getCourse, type CourseSummary } from '@/server/courses/service'
 import { loadPage } from '../../../load-page'
 import { formatSessionDate } from '../../attendance-format'
+import { TabHeading } from '../tab-heading'
+import { MyAssignments } from '../my-assignments'
 
 export async function generateMetadata() {
   const t = await getTranslations('assignments.lecturer')
@@ -20,6 +23,8 @@ export async function generateMetadata() {
 
 export default async function AssignmentListPage({ params }: PageProps<'/courses/[courseId]/assignments'>) {
   const { courseId } = await params
+  // Students see their own side of this tab.
+  if ((await getSessionUser())?.role === 'student') return <MyAssignments courseId={courseId} />
   const t = await getTranslations('assignments.lecturer')
   const rawLocale = await getLocale()
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE
@@ -34,21 +39,13 @@ export default async function AssignmentListPage({ params }: PageProps<'/courses
 
   return (
     <>
-      <PageHeader
-        eyebrow={course.code ? `${t('eyebrow')} · ${course.code}` : t('eyebrow')}
+      <TabHeading
         title={t('listTitle')}
-        description={`${course.title} · ${course.className}`}
         actions={
-          <>
-            <Link href={`${courseHref}/assignments/new`} data-tour="new-assignment" className={buttonVariants({ variant: 'default' })}>
-              <Plus aria-hidden="true" data-icon="inline-start" />
-              {t('new')}
-            </Link>
-            <Link href={courseHref} className={buttonVariants({ variant: 'outline' })}>
-              <ArrowLeft aria-hidden="true" data-icon="inline-start" />
-              {course.title}
-            </Link>
-          </>
+          <Link href={`${courseHref}/assignments/new`} data-tour="new-assignment" className={buttonVariants({ variant: 'default' })}>
+            <Plus aria-hidden="true" data-icon="inline-start" />
+            {t('new')}
+          </Link>
         }
       />
 

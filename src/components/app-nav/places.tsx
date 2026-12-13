@@ -41,8 +41,8 @@ function Count({ unread, className }: { unread: number; className?: string }) {
 }
 
 /** A pill behind the current place that slides to the next one; no slide when motion is reduced. */
-function useIndicator(current: string | undefined) {
-  const list = useRef<HTMLUListElement>(null)
+export function useIndicator<T extends HTMLElement = HTMLUListElement>(current: string | undefined) {
+  const list = useRef<T>(null)
   const [box, setBox] = useState<{ x: number; w: number } | null>(null)
   useLayoutEffect(() => {
     const measure = () => {
