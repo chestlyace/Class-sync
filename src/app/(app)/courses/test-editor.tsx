@@ -25,13 +25,16 @@ import {
 } from '@/server/tests/rules'
 import { copyTestAction, saveTestAction } from './test-actions'
 import { TestError } from './test-error'
+import { TestGenerate, type Generated, type GenerationTopic } from './test-generate'
 import {
   blankOption,
   blankQuestion,
   editorTotal,
   emptyEditorValues,
+  isBlankQuestion,
   testDraftKey,
   toEditorDraft,
+  toEditorQuestions,
   toEditorValues,
   type EditorQuestion,
   type EditorValues,
@@ -61,6 +64,7 @@ export function TestEditor({
   saved,
   isCatchUp = false,
   caGroups = [],
+  generation = null,
 }: {
   courseId: string
   testId: string | null
@@ -71,6 +75,8 @@ export function TestEditor({
   isCatchUp?: boolean
   /** The course's named CAs, in order; empty when its tests make one part. */
   caGroups?: { id: string; name: string }[]
+  /** The course's notes the AI can draft from; null when AI generation is off here. */
+  generation?: { topics: GenerationTopic[] } | null
 }) {
   const t = useTranslations('tests.lecturer.editor')
   const locale = useLocale()
@@ -80,6 +86,7 @@ export function TestEditor({
   const [offer, setOffer] = useState<EditorValues | null>(null)
   const [state, setState] = useState<ActionResult<{ testId: string }> | null>(null)
   const [pending, startSaving] = useTransition()
+  const [generated, setGenerated] = useState<{ added: number; skipped: string[] } | null>(null)
   const dirty = useRef(false)
 
   // Offer back unsaved work from an earlier visit, when it differs from what is saved.
@@ -114,6 +121,14 @@ export function TestEditor({
       questions.splice(index + by, 0, moved)
       return { ...v, questions }
     })
+  }
+
+  /** AI-drafted questions go after the lecturer's own (a lone untouched card is replaced), for review. */
+  function addGenerated(result: Generated) {
+    const kept = values.questions.filter((q) => !isBlankQuestion(q))
+    const incoming = toEditorQuestions(result.questions, locale).slice(0, Math.max(0, MAX_QUESTIONS - kept.length))
+    update((v) => ({ ...v, title: v.title.trim() ? v.title : result.title, questions: [...kept, ...incoming] }))
+    setGenerated({ added: incoming.length, skipped: result.skipped })
   }
 
   function restore() {
@@ -201,7 +216,25 @@ export function TestEditor({
             ))}
           </ol>
 
+          {generated && (
+            <div role="status" className="flex flex-col gap-1 rounded-2xl border border-primary/30 bg-primary/5 p-4 text-sm">
+              <p className="font-medium">{t('generatedAdded', { count: generated.added })}</p>
+              {generated.skipped.length > 0 && (
+                <p className="text-muted-foreground">{t('generatedSkipped', { names: generated.skipped.join(', ') })}</p>
+              )}
+            </div>
+          )}
+
           <div className="flex flex-wrap gap-2.5">
+            {generation && (
+              <TestGenerate
+                courseId={courseId}
+                topics={generation.topics}
+                defaultMark={values.defaultMark}
+                room={MAX_QUESTIONS - values.questions.filter((q) => !isBlankQuestion(q)).length}
+                onGenerated={addGenerated}
+              />
+            )}
             {(['mcq', 'short'] as const).map((kind) => (
               <Button
                 key={kind}

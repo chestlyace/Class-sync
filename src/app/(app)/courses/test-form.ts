@@ -98,16 +98,25 @@ export function toEditorValues(input: SavedTestInput, locale: string): EditorVal
     weight: numberText(input.weight, locale),
     countsInCa: input.countsInCa,
     caGroupId: input.caGroupId ?? '',
-    questions: input.questions.map((q) => ({
-      key: newKey(),
-      kind: q.kind,
-      prompt: q.prompt,
-      mark: q.mark === null ? '' : numberText(q.mark, locale),
-      options:
-        q.kind === 'mcq' ? q.options.map((o) => ({ key: newKey(), text: o.text, correct: o.correct })) : [],
-      guide: q.kind === 'short' ? q.guide : '',
-    })),
+    questions: toEditorQuestions(input.questions, locale),
   }
+}
+
+/** Saved or AI-drafted questions as editor cards, each with a fresh key. */
+export function toEditorQuestions(questions: QuestionInput[], locale: string): EditorQuestion[] {
+  return questions.map((q) => ({
+    key: newKey(),
+    kind: q.kind,
+    prompt: q.prompt,
+    mark: q.mark === null ? '' : numberText(q.mark, locale),
+    options: q.kind === 'mcq' ? q.options.map((o) => ({ key: newKey(), text: o.text, correct: o.correct })) : [],
+    guide: q.kind === 'short' ? q.guide : '',
+  }))
+}
+
+/** True for a card nobody has typed in yet (the new test's first card, or one just added). */
+export function isBlankQuestion(q: EditorQuestion): boolean {
+  return q.prompt.trim() === '' && q.mark.trim() === '' && q.guide.trim() === '' && q.options.every((o) => o.text.trim() === '' && !o.correct)
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

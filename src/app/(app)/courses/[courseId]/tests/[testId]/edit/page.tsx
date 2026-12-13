@@ -21,6 +21,8 @@ import {
 import { questionMark } from '@/server/tests/rules'
 import { loadPage } from '../../../../../load-page'
 import { CatchUpForm } from '../../../../catch-up-form'
+import { isTestGenerationOn } from '@/server/tests/ai/generator'
+import { listGenerationSources, type GenerationSourceTopic } from '@/server/tests/generate'
 import { CopyTestForm, TestEditor } from '../../../../test-editor'
 import { TestStatePill } from '../../../../test-state'
 
@@ -36,6 +38,7 @@ type EditView = {
   userId: string
   catchUp: CatchUpEdit | null
   caGroups: { id: string; name: string }[]
+  generation: { topics: GenerationSourceTopic[] } | null
 }
 
 export async function generateMetadata() {
@@ -69,10 +72,11 @@ export default async function EditTestPage({
     }
     const ca = await getCaSettings(ctx.db, courseId)
     const caGroups = ca.groups.flatMap((g) => (g.id ? [{ id: g.id, name: g.name }] : []))
-    return { test, courses, userId: ctx.user.id, catchUp, caGroups }
+    const generation = isTestGenerationOn() ? { topics: await listGenerationSources(ctx, courseId) } : null
+    return { test, courses, userId: ctx.user.id, catchUp, caGroups, generation }
   })
   if (!view.ok) return <ErrorState code={view.code} />
-  const { test, courses, userId, catchUp, caGroups } = view.data
+  const { test, courses, userId, catchUp, caGroups, generation } = view.data
   const { summary, input } = test
   const testHref = `/courses/${encodeURIComponent(courseId)}/tests/${encodeURIComponent(summary.id)}`
   const locked = summary.state !== 'not_started'
@@ -109,7 +113,7 @@ export default async function EditTestPage({
       {locked ? (
         <LockedTest test={test} />
       ) : (
-        <TestEditor courseId={courseId} testId={summary.id} userId={userId} saved={input} isCatchUp={catchUp !== null} caGroups={caGroups} />
+        <TestEditor courseId={courseId} testId={summary.id} userId={userId} saved={input} isCatchUp={catchUp !== null} caGroups={caGroups} generation={generation} />
       )}
 
       {catchUp && (
