@@ -67,7 +67,7 @@ export function Search({ role }: { role: Role }) {
     const all: Item[] = [
       { group: t('goTo'), title: tNav('today'), icon: House, run: go('/dashboard') },
       { group: t('goTo'), title: tNav('courses'), icon: BookOpen, run: go('/courses') },
-      ...(role === 'lecturer' ? [{ group: t('goTo'), title: tNav('schedule'), icon: CalendarDays, run: go('/schedule') }] : []),
+      { group: t('goTo'), title: tNav('schedule'), icon: CalendarDays, run: go('/schedule') },
       { group: t('goTo'), title: tNav('inbox'), icon: Inbox, run: go('/notifications') },
       { group: t('goTo'), title: tNav('accountMenu.account'), icon: User, run: go('/settings') },
       ...(courses ?? []).map((c) => ({

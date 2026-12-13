@@ -6,23 +6,18 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
-import type { Role } from '@/server/core/context'
 import { useInboxUnread } from './use-inbox-unread'
 
 type Place = { key: string; href: string; label: string; icon: LucideIcon; match: RegExp }
 
-function usePlaces(role: Role): Place[] {
+function usePlaces(): Place[] {
   const t = useTranslations('nav')
-  const places: Place[] = [
+  return [
     { key: 'today', href: '/dashboard', label: t('today'), icon: House, match: /^\/dashboard(\/|$)/ },
     { key: 'courses', href: '/courses', label: t('courses'), icon: BookOpen, match: /^\/(courses|classes|assignments)(\/|$)/ },
+    { key: 'schedule', href: '/schedule', label: t('schedule'), icon: CalendarDays, match: /^\/schedule(\/|$)/ },
+    { key: 'inbox', href: '/notifications', label: t('inbox'), icon: Inbox, match: /^\/notifications(\/|$)/ },
   ]
-  // Students get Schedule once it has a student week; today the page is the lecturer's.
-  if (role === 'lecturer') {
-    places.push({ key: 'schedule', href: '/schedule', label: t('schedule'), icon: CalendarDays, match: /^\/schedule(\/|$)/ })
-  }
-  places.push({ key: 'inbox', href: '/notifications', label: t('inbox'), icon: Inbox, match: /^\/notifications(\/|$)/ })
-  return places
 }
 
 function Count({ unread, className }: { unread: number; className?: string }) {
@@ -72,10 +67,10 @@ function label(place: Place, unread: number, t: ReturnType<typeof useTranslation
 }
 
 /** The places in the top pill (tablet and up). */
-export function TopPlaces({ role, unread: initialUnread }: { role: Role; unread: number }) {
+export function TopPlaces({ unread: initialUnread }: { unread: number }) {
   const t = useTranslations('nav')
   const pathname = usePathname()
-  const places = usePlaces(role)
+  const places = usePlaces()
   const unread = useInboxUnread(initialUnread)
   const current = places.find((p) => p.match.test(pathname))?.key
   const { list, indicator } = useIndicator(current)
@@ -104,10 +99,10 @@ export function TopPlaces({ role, unread: initialUnread }: { role: Role; unread:
 }
 
 /** The same places in the floating bottom pill on phones. */
-export function BottomPlaces({ role, unread: initialUnread, label: navLabel }: { role: Role; unread: number; label: string }) {
+export function BottomPlaces({ unread: initialUnread, label: navLabel }: { unread: number; label: string }) {
   const t = useTranslations('nav')
   const pathname = usePathname()
-  const places = usePlaces(role)
+  const places = usePlaces()
   const unread = useInboxUnread(initialUnread)
   const current = places.find((p) => p.match.test(pathname))?.key
   const { list, indicator } = useIndicator(current)

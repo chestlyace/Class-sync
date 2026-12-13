@@ -3530,7 +3530,10 @@
       "onlineAndCampus": "Un cours en ligne ne peut pas aussi exiger la présence sur le campus.",
       "alreadyOnline": "Ce cours est déjà en ligne.",
       "noClassroom": "Créez d’abord la salle du cours, ou collez un lien Meet."
-    }
+    },
+    "studentDescription": "Vos cours de la semaine, pour tous vos cours.",
+    "freeDay": "Pas de cours",
+    "now": "Maintenant · {time}"
   },
   "removal": {
     "heading": "Ce qui sera supprimé",

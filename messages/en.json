@@ -3530,7 +3530,10 @@
       "onlineAndCampus": "An online class cannot also require students on campus.",
       "alreadyOnline": "This class is already online.",
       "noClassroom": "Create the course's classroom first, or paste a Meet link."
-    }
+    },
+    "studentDescription": "Your classes this week, across all your courses.",
+    "freeDay": "No classes",
+    "now": "Now · {time}"
   },
   "removal": {
     "heading": "What will be deleted",
