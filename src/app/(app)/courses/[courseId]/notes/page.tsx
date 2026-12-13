@@ -1,12 +1,11 @@
 import { getTranslations } from 'next-intl/server'
 import { ErrorState } from '@/components/error-state'
-import { PageHeader } from '@/components/page-header'
 import { config } from '@/server/core/config'
 import { getCourseNotes } from '@/server/notes/read'
 import { loadPage } from '../../../load-page'
-import { NotesBreadcrumb } from '../../notes-breadcrumb'
 import { NewTopicDialog, NotesLecturer } from '../../notes-lecturer'
 import { StudentNotes } from '../../notes-student'
+import { TabHeading } from '../tab-heading'
 
 export async function generateMetadata() {
   const t = await getTranslations('notes.lecturer')
@@ -29,14 +28,8 @@ export default async function CourseNotesPage({
 
   return (
     <>
-      <PageHeader
-        eyebrow={
-          <NotesBreadcrumb courseId={data.course.id} courseTitle={data.course.title} notesLabel={t('breadcrumb')} />
-        }
-        title={t('title')}
-        description={t('description')}
-        actions={<NewTopicDialog courseId={data.course.id} />}
-      />
+      <TabHeading title={t('title')} actions={<NewTopicDialog courseId={data.course.id} />} />
+      <p className="-mt-5 max-w-prose text-sm text-muted-foreground">{t('description')}</p>
       <NotesLecturer
         courseId={data.course.id}
         topics={data.topics}

@@ -7,6 +7,7 @@ import {
   isExpiredOAuthStateLog,
   isNextRequestErrorLog,
   isNodeWarningLog,
+  isSafariConnectionClosed,
   withoutResetToken,
   withoutResetTokenInBreadcrumb,
   withoutResetTokenInSpan,
@@ -120,6 +121,67 @@ describe('isExpectedAuthLog', () => {
     expect(isExpectedAuthLog(['[auth] signup_disabled'])).toBe(false)
     expect(isExpectedAuthLog([new Error('signup_disabled')])).toBe(false)
     expect(isExpectedAuthLog([])).toBe(false)
+  })
+})
+
+describe('isSafariConnectionClosed', () => {
+  function closedEvent(overrides: Partial<Event> = {}): Event {
+    return {
+      exception: {
+        values: [
+          {
+            type: 'Error',
+            value: 'Connection closed.',
+            stacktrace: { frames: [{ filename: '[native code]', function: 'eh' }] },
+          },
+        ],
+      },
+      contexts: { browser: { name: 'Mobile Safari' } },
+      ...overrides,
+    }
+  }
+
+  it("spots Safari's native connection-closed error after a route change", () => {
+    // CLASYNC-1F: Mobile Safari, /dashboard, React error #412 in the console just before it.
+    expect(isSafariConnectionClosed(closedEvent())).toBe(true)
+    expect(
+      isSafariConnectionClosed(closedEvent({ contexts: { browser: { name: 'Safari' } } })),
+    ).toBe(true)
+  })
+
+  it('keeps app errors, other browsers and other messages', () => {
+    expect(isSafariConnectionClosed(closedEvent({ contexts: { browser: { name: 'Chrome' } } }))).toBe(false)
+    expect(
+      isSafariConnectionClosed(
+        closedEvent({
+          exception: {
+            values: [
+              {
+                type: 'Error',
+                value: 'Connection closed.',
+                stacktrace: {
+                  frames: [
+                    { filename: '[native code]', function: 'eh' },
+                    { filename: 'app:///_next/static/chunks/main.js', function: 'x' },
+                  ],
+                },
+              },
+            ],
+          },
+        }),
+      ),
+    ).toBe(false)
+    expect(
+      isSafariConnectionClosed(
+        closedEvent({
+          exception: {
+            values: [{ type: 'Error', value: 'Connection closed by remote host', stacktrace: { frames: [{ filename: '[native code]' }] } }],
+          },
+        }),
+      ),
+    ).toBe(false)
+    expect(isSafariConnectionClosed({ contexts: { browser: { name: 'Mobile Safari' } } })).toBe(false)
+    expect(isSafariConnectionClosed({ exception: { values: [] }, contexts: { browser: { name: 'Mobile Safari' } } })).toBe(false)
   })
 })
 

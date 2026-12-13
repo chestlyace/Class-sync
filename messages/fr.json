@@ -172,12 +172,54 @@
     "signOut": "Déconnexion",
     "staging": "Préproduction",
     "dashboard": "Tableau de bord",
-    "join": "Rejoindre",
-    "newClass": "Nouvelle classe",
     "main": "Navigation principale",
     "back": "Retour",
-    "account": "Connecté en tant que {name}",
-    "settings": "Profil et paramètres"
+    "today": "Aujourd'hui",
+    "schedule": "Planning",
+    "inbox": "Notifications",
+    "inboxUnread": "Notifications, {count, plural, one {# non lue} other {# non lues}}",
+    "joinClass": "Rejoindre une classe",
+    "homeLabel": "Clasync, Aujourd'hui",
+    "newMenu": {
+      "open": "Nouveau",
+      "inCourse": "Dans ce cours",
+      "startCheckIn": "Lancer l'appel",
+      "test": "Test",
+      "assignment": "Devoir",
+      "notes": "Notes de cours",
+      "create": "Créer",
+      "course": "Cours",
+      "courseHint": "Dans l'une de vos classes",
+      "class": "Classe",
+      "classHint": "Un groupe d'étudiants pour une année",
+      "school": "Établissement",
+      "schoolHint": "Seulement si le vôtre n'est pas encore sur Clasync",
+      "joinColleague": "Rejoindre la classe d'un collègue",
+      "joinColleagueHint": "Avec le code enseignant qu'il vous donne"
+    },
+    "accountMenu": {
+      "open": "{name}, menu du compte",
+      "account": "Compte",
+      "notifications": "Notifications",
+      "appearance": "Langue et thème",
+      "guides": "Guides et aide",
+      "signOut": "Se déconnecter",
+      "signingOut": "Déconnexion…"
+    },
+    "search": {
+      "open": "Rechercher",
+      "results": "Résultats",
+      "goTo": "Aller à",
+      "actions": "Actions",
+      "newCourse": "Nouveau cours",
+      "newClass": "Nouvelle classe",
+      "newSchool": "Nouvel établissement",
+      "lightTheme": "Passer au thème clair",
+      "darkTheme": "Passer au thème sombre",
+      "placeholderLecturer": "Rechercher un cours, une page ou une action",
+      "placeholderStudent": "Rechercher un cours ou une page",
+      "empty": "Aucun résultat. Essayez le nom ou le code d'un cours."
+    }
   },
   "schools": {
     "title": "Établissements",
@@ -324,7 +366,6 @@
       "eyebrow": "Cours",
       "semester": "Semestre {n}",
       "lecturer": "Enseignant : {name}",
-      "openClass": "Ouvrir la classe",
       "roster": "Liste des étudiants",
       "rosterCount": "{count, plural, one {# étudiant} other {# étudiants}}",
       "rosterEmpty": "Aucun étudiant inscrit à ce cours pour l'instant.",
@@ -349,10 +390,12 @@
       "includeTooShort": "Saisissez au moins 2 caractères d'un matricule, ou 3 d'un nom.",
       "includeNeedsClass": "Dès que des étudiants auront rejoint cette classe, vous pourrez ajouter ici des étudiants des autres classes de l'établissement.",
       "includeNoMatches": "Aucun étudiant de l'établissement ne correspond à « {query} ».",
-      "includeResults": "Étudiants correspondants"
+      "includeResults": "Étudiants correspondants",
+      "searchLabel": "Rechercher des étudiants",
+      "searchPlaceholder": "Nom, e-mail ou matricule",
+      "searchEmpty": "Aucun étudiant ne correspond à cette recherche."
     },
     "settings": {
-      "link": "Paramètres",
       "eyebrow": "Paramètres du cours",
       "description": "Corrigez l'intitulé, le code ou le semestre. Les changements apparaissent tout de suite pour vous et vos étudiants.",
       "editTitle": "Informations du cours",
@@ -363,7 +406,52 @@
       "delete": "Supprimer le cours",
       "deleting": "Suppression…",
       "classroom": "Salle de cours",
-      "classroomCreated": "Créée le {date}"
+      "classroomCreated": "Créée le {date}",
+      "classTimesHint": "Quand le cours a lieu chaque semaine. Les étudiants les voient dans leur planning et reçoivent un rappel avant chaque cours."
+    },
+    "index": {
+      "lecturer": "Vos classes et leurs cours, par établissement.",
+      "student": "Les cours de votre classe.",
+      "copyCode": "Copier le code étudiant de {name}"
+    },
+    "frame": {
+      "breadcrumb": "Fil d'Ariane",
+      "semester": "Semestre {n}",
+      "students": "{count, plural, one {# étudiant} other {# étudiants}}",
+      "delegate": "vous êtes délégué",
+      "takeAttendance": "Faire l'appel",
+      "tabs": {
+        "overview": "Aperçu",
+        "attendance": "Présences",
+        "tests": "Tests",
+        "assignments": "Devoirs",
+        "notes": "Notes",
+        "marks": "CC",
+        "students": "Étudiants",
+        "settings": "Paramètres"
+      }
+    },
+    "overview": {
+      "create": "Créer",
+      "newTest": "Nouveau test",
+      "newTestHint": "QCM ou rédaction, fait en classe",
+      "newAssignment": "Nouveau devoir",
+      "newAssignmentHint": "Les étudiants rendent des fichiers ou du texte",
+      "addNotes": "Ajouter des notes",
+      "addNotesHint": "Écrivez, ou téléversez des diapositives et des PDF",
+      "classTimes": "Horaires",
+      "noClassTimes": "Pas encore d'horaires.",
+      "editClassTimes": "Modifier les horaires",
+      "glance": {
+        "title": "En bref",
+        "students": "Étudiants",
+        "lastSession": "Dernière séance",
+        "lastSessionValue": "{attended} sur {total} · {date}",
+        "none": "Aucune pour l'instant",
+        "sessions": "Séances",
+        "tests": "Tests",
+        "assignments": "Devoirs"
+      }
     }
   },
   "errors": {
@@ -529,18 +617,11 @@
     "retry": "Réessayer"
   },
   "dashboard": {
-    "title": "Tableau de bord",
+    "title": "Aujourd'hui",
     "greeting": "Bonjour, {name}",
-    "lecturerEyebrow": "Enseignant",
-    "studentEyebrow": "Étudiant",
-    "thisWeek": "Cette semaine",
     "joinNotOpen": "Le lien Google Meet s'ouvre 15 minutes avant le début du cours.",
     "joinEnded": "Le cours est terminé : son lien Google Meet n'est plus disponible.",
     "joinUnavailable": "Le lien Google Meet n'est pas encore disponible. Réessayez plus tard ou demandez à votre enseignant.",
-    "newSchool": "Nouvel établissement",
-    "newClass": "Nouvelle classe",
-    "newCourse": "Nouveau cours",
-    "joinAsLecturer": "Rejoindre une classe comme enseignant",
     "joinClass": "Rejoindre une classe",
     "lecturerEmptyTitle": "Aucune classe pour l'instant",
     "lecturerEmptyBody": "Créez une classe dans votre établissement, ou rejoignez celle d'un collègue avec son code enseignant.",
@@ -557,8 +638,6 @@
     "likelyMeta": "{className} · {schoolName} · {count, plural, one {# étudiant} other {# étudiants}}",
     "openCourse": "Ouvrir le cours",
     "startCheckIn": "Lancer un pointage",
-    "lastSession": "à la dernière séance",
-    "noSessions": "Aucune séance pour l'instant",
     "setup": {
       "eyebrow": "Premiers pas",
       "progress": "{done, plural, one {# étape terminée} other {# étapes terminées}} sur {total}",
@@ -616,10 +695,41 @@
       "installTitlePhone": "Installez Clasync sur ce téléphone",
       "installBody": "Il s'ouvre dans sa propre fenêtre, à un geste de l'écran d'accueil, du Dock ou de la barre des tâches.",
       "install": "Installer"
+    },
+    "comingUp": "À venir",
+    "yourCourses": "Vos cours",
+    "allCourses": "Tous les cours",
+    "lastTime": "la dernière fois",
+    "students": "{count, plural, one {# étudiant} other {# étudiants}}",
+    "upNext": {
+      "next": "Ensuite · {time}",
+      "now": "En cours · jusqu'à {time}",
+      "later": "Plus tard aujourd'hui : {course} à {time}"
+    },
+    "needs": {
+      "title": "À traiter",
+      "empty": "Rien à traiter pour le moment.",
+      "mark": "{count, plural, one {# rendu} other {# rendus}} à corriger",
+      "markAction": "Corriger",
+      "release": "{title} est terminé. Résultats non publiés",
+      "releaseAction": "Publier",
+      "joined": "{count, plural, one {# étudiant l'a passé} other {# étudiants l'ont passé}}",
+      "answer": "Ce cours a-t-il eu lieu ?",
+      "answerAction": "Répondre"
+    },
+    "results": {
+      "title": "Nouveaux résultats",
+      "test": "Test",
+      "assignment": "Devoir",
+      "yourMark": "votre note"
+    },
+    "delegate": {
+      "title": "Vous êtes délégué de classe",
+      "body": "Vous pouvez faire l'appel pour tous les cours de {classes}. Cherchez Faire l'appel en haut d'un cours."
     }
   },
   "settings": {
-    "title": "Profil et paramètres",
+    "title": "Compte",
     "lecturer": "Enseignant",
     "student": "Étudiant",
     "account": {
@@ -632,9 +742,15 @@
       "emailUnverified": "E-mail non vérifié"
     },
     "preferences": {
-      "title": "Préférences",
+      "title": "Langue et thème",
       "language": "Langue",
-      "languageHint": "Pour l'application et tous les e-mails que Clasync vous envoie."
+      "languageHint": "Pour l'application et tous les e-mails que Clasync vous envoie.",
+      "theme": "Thème",
+      "themeHint": "Le thème clair se lit le mieux sur un projecteur, dans une salle éclairée. Auto suit votre téléphone ou votre ordinateur.",
+      "themeLight": "Clair",
+      "themeDark": "Sombre",
+      "themeSystem": "Auto",
+      "description": "La langue dans laquelle Clasync vous parle, et son apparence."
     },
     "notifications": {
       "title": "Notifications et application",
@@ -724,7 +840,8 @@
       "hint": "Au moins 8 caractères. Vos autres appareils seront déconnectés.",
       "submit": "Changer le mot de passe",
       "saving": "Modification…",
-      "changed": "Mot de passe modifié."
+      "changed": "Mot de passe modifié.",
+      "description": "Le mot de passe pour vous connecter par e-mail."
     },
     "ai": {
       "title": "Assistants IA",
@@ -853,6 +970,22 @@
     "guides": {
       "title": "Guides",
       "description": "De courtes visites qui vous montrent les boutons utiles. Lancez-en une à tout moment : elle vous accompagne dans les vraies pages."
+    },
+    "nav": {
+      "label": "Sections du compte",
+      "profile": "Profil",
+      "appearance": "Langue et thème",
+      "notifications": "Notifications",
+      "whatsapp": "WhatsApp",
+      "security": "Connexion et sécurité",
+      "schools": "Établissements et classes",
+      "classes": "Mes classes",
+      "ai": "Assistants IA",
+      "guides": "Guides"
+    },
+    "profile": {
+      "title": "Profil",
+      "description": "Votre nom apparaît sur les listes de classe et pour les personnes avec qui vous enseignez ou apprenez."
     }
   },
   "unsubscribe": {
@@ -869,7 +1002,7 @@
       "title": "Ce lien ne fonctionne plus.",
       "body": "Vous pouvez activer ou désactiver les annonces dans les Paramètres, après vous être connecté."
     },
-    "settingsLink": "Ouvrir les Paramètres"
+    "settingsLink": "Ouvrir les réglages des notifications"
   },
   "join": {
     "title": "Rejoindre une classe",
@@ -958,7 +1091,6 @@
       }
     },
     "lecturer": {
-      "courseLink": "Présences",
       "eyebrow": "Présences",
       "gridTitle": "Présences",
       "newSession": "Nouvelle séance",
@@ -1054,7 +1186,12 @@
       "sessionOver": "Cette séance est terminée : elle a commencé il y a plus de {hours} heures. Démarrez une nouvelle séance pour faire l'appel.",
       "checkMark": "{label} : {state}",
       "statusOverridden": "{status} (fixé par vous)",
-      "startedByDelegate": "Démarrée par {name} (délégué)"
+      "startedByDelegate": "Démarrée par {name} (délégué)",
+      "turnout": {
+        "title": "Présence par séance",
+        "average": "En moyenne {percent} % de présents sur {count, plural, one {# séance} other {# séances}}.",
+        "bar": "{date} : {present} présents sur {total}"
+      }
     },
     "delegate": {
       "eyebrow": "Présences · Délégué",
@@ -1068,7 +1205,6 @@
   },
   "assignments": {
     "lecturer": {
-      "courseLink": "Devoirs",
       "eyebrow": "Devoir",
       "listTitle": "Devoirs",
       "count": "{count, plural, one {# devoir} other {# devoirs}}",
@@ -1321,7 +1457,6 @@
       "nothingHandedIn": "Vous n'avez rien rendu.",
       "myAssignments": "Mes devoirs",
       "noAssignments": "Aucun devoir pour l'instant.",
-      "dueThisWeek": "À rendre cette semaine",
       "dueOn": "À rendre le {date}",
       "wasDue": "Date limite passée : {date}",
       "gradedMark": "Noté · {mark} / {max}",
@@ -1370,7 +1505,6 @@
       "notApplicableGroup": "{name} non applicable"
     },
     "lecturer": {
-      "courseLink": "CC",
       "participationLink": "Participation",
       "eyebrow": "Contrôle continu",
       "title": "CC",
@@ -1560,7 +1694,8 @@
           "group": "Moyenne pondérée des tests que vous mettez dans ce CC.",
           "groupBest": "Seul{count, plural, one { le meilleur test} other {s les # meilleurs tests}} de chaque étudiant dans ce CC compte{count, plural, one {} other {nt}}."
         }
-      }
+      },
+      "views": "Vues du CC"
     },
     "student": {
       "title": "Mon CC",
@@ -1598,7 +1733,6 @@
   },
   "tests": {
     "lecturer": {
-      "courseLink": "Tests",
       "eyebrow": "Tests",
       "listTitle": "Tests",
       "count": "{count, plural, one {# test} other {# tests}}",
@@ -1677,7 +1811,9 @@
         "countsInCaHint": "Ses résultats comptent dans le CC du cours une fois publiés.",
         "practiceHint": "Un test d'entraînement : les étudiants le passent normalement, mais il ne compte jamais dans le CC.",
         "caGroup": "Compte dans",
-        "weightHintGroup": "Son poids parmi les tests de son CC."
+        "weightHintGroup": "Son poids parmi les tests de son CC.",
+        "generatedAdded": "{count, plural, one {# question a été ajoutée par l'IA} other {# questions ont été ajoutées par l'IA}}. Vérifiez chacune avant d'enregistrer.",
+        "generatedSkipped": "Non lus : {names}."
       },
       "copy": {
         "title": "Copier dans un autre cours",
@@ -1824,7 +1960,53 @@
         "testOver": "Le test est terminé : personne ne peut plus revenir.",
         "isCatchUp": "Un rattrapage compte comme le test qu'il rattrape : changez-le sur ce test."
       },
-      "practice": "Hors CC"
+      "practice": "Hors CC",
+      "generate": {
+        "open": "Générer avec l'IA",
+        "title": "Générer des questions avec l'IA",
+        "description": "L'IA rédige des questions et les ajoute à ce test. Rien n'est enregistré tant que vous ne les avez pas relues et que vous n'avez pas cliqué sur Enregistrer.",
+        "source": "Origine des questions",
+        "fromNotes": "À partir de mes notes",
+        "fromNotesHint": "De nouvelles questions rédigées à partir des notes déjà dans ce cours.",
+        "fromPaper": "À partir d'un sujet",
+        "fromPaperHint": "Importez vos propres questions (PDF, Word ou photo) et l'IA les met au format du site.",
+        "pickNotes": "Notes à utiliser ({max} au plus)",
+        "noNotes": "Ce cours n'a pas encore de notes lisibles par l'IA. Ajoutez des notes saisies, des fichiers PDF, Word ou des images dans Notes, ou importez plutôt un sujet.",
+        "fileTag": "fichier",
+        "uploadLabel": "Sujet",
+        "chooseFiles": "Choisir des fichiers",
+        "noFiles": "Aucun fichier choisi",
+        "uploadHint": "Jusqu'à {max} fichiers : PDF ou Word (4,5 Mo au plus chacun) ou photos (JPEG, PNG, WebP). Ils sont lus une fois et ne sont pas conservés.",
+        "count": "Nombre de questions",
+        "countHint": "De 1 à {max}.",
+        "mix": "Type de questions",
+        "mixBoth": "QCM et réponses courtes",
+        "mixMcq": "QCM uniquement",
+        "mixShort": "Réponses courtes uniquement",
+        "instructions": "Consignes pour l'IA (facultatif)",
+        "instructionsPlaceholderNotes": "Par exemple : insister sur le chapitre 2, questions plus difficiles, 4 options par question",
+        "instructionsPlaceholderPaper": "Par exemple : la question 5 vaut 4 points, ignorer la partie B",
+        "cancel": "Annuler",
+        "generate": "Générer",
+        "generating": "Génération…",
+        "working": "L'IA lit le document. Cela peut prendre jusqu'à une minute.",
+        "errorOff": "L'IA n'est pas disponible pour le moment. Vous pouvez toujours rédiger les questions vous-même.",
+        "errorCap": "La limite mensuelle de l'IA est atteinte. Vous pouvez toujours rédiger les questions vous-même.",
+        "errorRateLimited": "Trop de demandes à l'IA en peu de temps. Patientez quelques minutes et réessayez.",
+        "errorUnreadable": "L'IA n'a pu lire aucun de ces documents. Utilisez des fichiers PDF, Word, JPEG, PNG ou WebP dans les limites de taille.",
+        "errorFailed": "L'IA n'a pas pu rédiger de questions cette fois. Réessayez.",
+        "errorEmpty": "L'IA n'a trouvé aucune question utilisable. Essayez un autre document ou des consignes plus claires.",
+        "errorNetwork": "Impossible de joindre Clasync. Vérifiez votre connexion et réessayez.",
+        "errorTooManyFiles": "Choisissez {max} fichiers au plus.",
+        "errorFileTooLarge": "Un des fichiers est trop volumineux (15 Mo au plus)."
+      },
+      "filter": {
+        "label": "Afficher",
+        "all": "Tous",
+        "notStarted": "Pas commencés",
+        "ended": "Terminés",
+        "none": "Aucun test ici pour l'instant."
+      }
     },
     "student": {
       "metaTitle": "Test",
@@ -2101,7 +2283,6 @@
   },
   "notes": {
     "lecturer": {
-      "courseLink": "Notes",
       "breadcrumb": "Notes",
       "title": "Notes et ressources",
       "description": "Notes, fichiers et liens de ce cours, par thème. Les étudiants voient un thème dès que vous le leur montrez.",
@@ -2245,7 +2426,6 @@
     "student": {
       "eyebrow": "Notes",
       "title": "Notes",
-      "back": "Retour à {course}",
       "searchLabel": "Rechercher dans les notes du cours",
       "searchPlaceholder": "Rechercher dans les notes du cours",
       "searchButton": "Rechercher",
@@ -3315,7 +3495,6 @@
       "saving": "Enregistrement…"
     },
     "timetable": {
-      "courseLink": "Emploi du temps",
       "eyebrow": "Emploi du temps",
       "title": "Emploi du temps",
       "slotsTitle": "Cours hebdomadaires",
@@ -3386,7 +3565,10 @@
       "onlineAndCampus": "Un cours en ligne ne peut pas aussi exiger la présence sur le campus.",
       "alreadyOnline": "Ce cours est déjà en ligne.",
       "noClassroom": "Créez d’abord la salle du cours, ou collez un lien Meet."
-    }
+    },
+    "studentDescription": "Vos cours de la semaine, pour tous vos cours.",
+    "freeDay": "Pas de cours",
+    "now": "Maintenant · {time}"
   },
   "removal": {
     "heading": "Ce qui sera supprimé",
@@ -3429,15 +3611,15 @@
         "steps": {
           "hello": {
             "title": "Bienvenue sur Clasync",
-            "body": "Cette courte visite vous fait faire le tour. Fermez-la quand vous voulez : tous les guides sont dans les Paramètres."
+            "body": "Cette courte visite vous fait faire le tour. Fermez-la quand vous voulez : tous les guides sont dans le menu sous vos initiales."
           },
           "menu": {
             "title": "Votre menu",
-            "body": "Tableau de bord vous ramène ici. Planning montre votre semaine de cours. Rejoindre vous permet d'enseigner dans la classe d'un collègue avec son code enseignant. Nouvelle classe en crée une."
+            "body": "Aujourd'hui vous ramène ici. Cours liste vos classes et vos cours. Planning montre votre semaine. Notifications regroupe ce qui mérite un coup d'œil. Nouveau crée un cours, une classe ou un établissement, ou rejoint la classe d'un collègue."
           },
           "create": {
             "title": "Commencez ici",
-            "body": "Dans cet ordre : votre établissement, une classe (un groupe d'étudiants pour une année), puis un cours. Présences, tests, devoirs, notes et CC se trouvent dans un cours."
+            "body": "Tout ce que vous créez part de Nouveau : votre établissement, une classe (un groupe d'étudiants pour une année), puis un cours. Présences, tests, devoirs, notes et CC se trouvent dans un cours."
           },
           "checklist": {
             "title": "Votre liste de départ",
@@ -3445,7 +3627,7 @@
           },
           "help": {
             "title": "Des guides, à tout moment",
-            "body": "Vos guides sont dans les Paramètres, sous vos initiales : créer une classe et un cours, faire l'appel, régler le CC, préparer un test pour le CC et donner un devoir."
+            "body": "Ouvrez le menu sous vos initiales, puis Guides et aide : créer une classe et un cours, faire l'appel, régler le CC, préparer un test pour le CC et donner un devoir."
           }
         }
       },
@@ -3454,8 +3636,8 @@
         "description": "Votre établissement, votre classe, son premier cours, et le code pour la rejoindre.",
         "steps": {
           "openNewClass": {
-            "title": "Ouvrez Nouvelle classe",
-            "body": "Une classe est un groupe d'étudiants pour une année universitaire, par exemple Info L3."
+            "title": "Nouvelle classe se trouve sous Nouveau",
+            "body": "Une classe est un groupe d'étudiants pour une année universitaire, par exemple Info L3. Suivant ouvre le formulaire."
           },
           "schoolForm": {
             "title": "Trouvez ou ajoutez votre établissement",
@@ -3479,7 +3661,7 @@
           },
           "courseReady": {
             "title": "Votre cours est prêt",
-            "body": "D'ici, vous faites l'appel, réglez l'emploi du temps, donnez des tests et des devoirs, partagez vos notes et suivez le CC. L'Aide a un guide pour chacun."
+            "body": "Chaque cours a les mêmes onglets : présences, tests, devoirs, notes et CC, avec étudiants et paramètres pour vous. L'Aide a un guide pour chacun."
           }
         }
       },
@@ -3492,8 +3674,8 @@
             "body": "Ouvrez le cours que vous donnez : le guide continue là-bas. Pas encore de cours ? Créez-en un avec le guide « Créer une classe et un cours »."
           },
           "openAttendance": {
-            "title": "Ouvrez Présences",
-            "body": "Chaque cours a ses propres présences."
+            "title": "Lancer l'appel",
+            "body": "Chaque cours a ses propres présences. Ce bouton les ouvre, depuis n'importe quel onglet du cours."
           },
           "startSession": {
             "title": "Démarrez une séance",
@@ -3531,7 +3713,7 @@
           },
           "participation": {
             "title": "Participation",
-            "body": "En cours, touchez +1 ou −1 pour un étudiant qui participe. Le solde de ses touches donne ses points de participation."
+            "body": "Passez à Participation pendant le cours, et touchez +1 ou −1 pour un étudiant qui participe. Le solde de ses touches donne ses points de participation."
           },
           "export": {
             "title": "Exporter",
@@ -3548,7 +3730,7 @@
             "body": "Ouvrez le cours concerné : le guide continue là-bas. Pas encore de cours ? Créez-en un avec le guide « Créer une classe et un cours »."
           },
           "openTests": {
-            "title": "Ouvrez Tests",
+            "title": "Ouvrez l'onglet Tests",
             "body": "Tous les tests du cours sont ici."
           },
           "newTest": {
@@ -3587,7 +3769,7 @@
             "body": "Ouvrez le cours concerné : le guide continue là-bas. Pas encore de cours ? Créez-en un avec le guide « Créer une classe et un cours »."
           },
           "openAssignments": {
-            "title": "Ouvrez Devoirs",
+            "title": "Ouvrez l'onglet Devoirs",
             "body": "Tous les devoirs du cours sont ici."
           },
           "newAssignment": {
@@ -3610,15 +3792,15 @@
         "steps": {
           "hello": {
             "title": "Votre cours",
-            "body": "Tout ce que vous faites avec cette classe pour ce cours part de cette page. Voici à quoi sert chaque bouton."
+            "body": "Tout ce que vous faites avec cette classe pour ce cours part d'ici. Les onglets sont les mêmes pour vous et vos étudiants ; voici ce qu'ils contiennent."
           },
           "attendance": {
-            "title": "Présences",
+            "title": "Lancer l'appel",
             "body": "Démarrez une séance au début du cours et affichez le code d'appel."
           },
           "timetable": {
-            "title": "Emploi du temps",
-            "body": "Réglez les horaires hebdomadaires du cours. Ils apparaissent dans votre Planning et sur le tableau de bord des étudiants."
+            "title": "Horaires",
+            "body": "Les horaires hebdomadaires du cours. Ils apparaissent dans votre Planning et sur le tableau de bord des étudiants. Modifiez-les dans Paramètres."
           },
           "work": {
             "title": "Tests et devoirs",
@@ -3630,7 +3812,7 @@
           },
           "ca": {
             "title": "CC",
-            "body": "Le contrôle continu, calculé à partir des présences, des devoirs, de la participation et des tests."
+            "body": "Le contrôle continu, calculé à partir des présences, des devoirs, de la participation et des tests. La participation est une seconde vue de cet onglet."
           },
           "roster": {
             "title": "Étudiants",
@@ -3644,11 +3826,11 @@
         "steps": {
           "hello": {
             "title": "Bienvenue sur Clasync",
-            "body": "Cette courte visite vous fait faire le tour. Fermez-la quand vous voulez : tous les guides sont dans les Paramètres."
+            "body": "Cette courte visite vous fait faire le tour. Fermez-la quand vous voulez : tous les guides sont dans le menu sous vos initiales."
           },
           "menu": {
             "title": "Votre menu",
-            "body": "Tableau de bord vous ramène ici. Rejoindre vous ajoute à une classe. Pointer sert à confirmer que vous êtes en cours."
+            "body": "Aujourd'hui vous ramène ici. Cours liste vos cours. Notifications regroupe vos notes, les nouveaux devoirs et les changements de cours. Rejoindre une classe vous ajoute à une classe."
           },
           "join": {
             "title": "Commencez ici",
@@ -3660,7 +3842,7 @@
           },
           "help": {
             "title": "Des guides, à tout moment",
-            "body": "Vos guides sont dans les Paramètres, sous vos initiales : rejoindre une classe, pointer et passer un test."
+            "body": "Ouvrez le menu sous vos initiales, puis Guides et aide : rejoindre une classe, pointer et passer un test."
           }
         }
       },
@@ -3687,12 +3869,12 @@
         "description": "Confirmer votre présence avec le code affiché à l'écran.",
         "steps": {
           "openCheckIn": {
-            "title": "Ouvrez Pointer",
-            "body": "Quand votre enseignant fait l'appel, vous pointez ici."
+            "title": "Guettez le bandeau",
+            "body": "Quand votre enseignant ouvre un appel, un bandeau apparaît ici, sur Aujourd'hui. Appuyez sur Pointer pour taper le code."
           },
           "code": {
             "title": "Tapez le code",
-            "body": "Un appel ouvert apparaît ici et sur votre tableau de bord. Tapez le code que votre enseignant affiche à l'écran : il change chaque minute. Certaines classes demandent aussi votre position pour vérifier que vous êtes sur le campus."
+            "body": "Un appel ouvert apparaît ici et sur Aujourd'hui. Tapez le code que votre enseignant affiche à l'écran : il change chaque minute. Certaines classes demandent aussi votre position pour vérifier que vous êtes sur le campus."
           },
           "after": {
             "title": "Pointez aussi à la fin",
@@ -4602,11 +4784,8 @@
   "notifications": {
     "title": "Notifications",
     "description": "Devoirs, résultats, changements de cours et nouvelles notes de cours, du plus récent au plus ancien.",
-    "bell": "Notifications",
-    "bellUnread": "Notifications, {count} non lues",
     "unread": "Non lu :",
     "markAllRead": "Tout marquer comme lu",
-    "seeAll": "Tout voir",
     "empty": "Rien de nouveau. Les devoirs, les notes et les changements de cours s'afficheront ici.",
     "noOlder": "Aucune notification plus ancienne.",
     "pages": "Plus de notifications",
@@ -4615,6 +4794,22 @@
     "grouped": {
       "notesAdded": "De nouvelles notes de cours ont été ajoutées.",
       "topicReleased": "De nouveaux sujets de révision ont été publiés."
+    },
+    "filter": {
+      "label": "Afficher",
+      "all": "Tout",
+      "unread": "Non lus"
+    },
+    "groups": {
+      "today": "Aujourd'hui",
+      "week": "Cette semaine",
+      "earlier": "Plus tôt"
+    },
+    "newBadge": "Nouveau",
+    "upToDate": {
+      "title": "Vous êtes à jour",
+      "body": "Les nouvelles notes, les devoirs et les changements de cours apparaissent ici.",
+      "showAll": "Tout afficher"
     }
   }
 }

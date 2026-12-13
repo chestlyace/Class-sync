@@ -54,14 +54,14 @@ test('welcome tour, then the class-and-course guide from Settings', async ({
     await test.step('Settings lists the guides and starts one, which follows the user to the next page', async () => {
       // No Help button in the nav any more.
       await expect(page.getByRole('button', { name: 'Help and guides' })).toHaveCount(0)
-      await page.goto('/settings')
+      await page.goto('/settings/guides')
       const guides = page.getByRole('region', { name: 'Guides' })
       await expect(guides.getByRole('button', { name: /Take attendance/ })).toBeVisible()
       await expect(guides.getByRole('button', { name: /Welcome tour.*Replay/ })).toBeVisible()
       await guides.getByRole('button', { name: /Create a class and a course/ }).click()
       await expect(page).toHaveURL(/\/dashboard$/)
-      await expect(card.getByRole('heading', { name: 'Open New class' })).toBeVisible()
-      await card.getByRole('button', { name: 'Open it' }).click()
+      await expect(card.getByRole('heading', { name: 'New class is under New' })).toBeVisible()
+      await card.getByRole('button', { name: 'Next' }).click()
       await expect(page).toHaveURL(/\/classes\/new$/)
       await expect(card.getByRole('heading', { name: 'Pick the school, then name the class' })).toBeVisible()
       await expectNoHorizontalScroll(page)

@@ -71,7 +71,7 @@ export const GUIDES: readonly Guide[] = [
     steps: [
       { id: 'hello', route: 'dashboard' },
       { id: 'menu', route: 'dashboard', target: tour('nav') },
-      { id: 'create', route: 'dashboard', target: tour('new-course') },
+      { id: 'create', route: 'dashboard', target: tour('new-menu') },
       { id: 'checklist', route: 'dashboard', target: '[data-testid="setup-checklist"]', optional: true },
       { id: 'help', route: 'dashboard', target: tour('settings') },
     ],
@@ -80,7 +80,8 @@ export const GUIDES: readonly Guide[] = [
     id: 'classAndCourse',
     role: 'lecturer',
     steps: [
-      { id: 'openNewClass', route: 'dashboard', target: tour('new-class'), action: 'open' },
+      // New is a menu, so Next opens the class form instead of a click on it.
+      { id: 'openNewClass', route: 'dashboard', target: tour('new-menu') },
       // Before the class form, so going to add a school from it steps back here, and coming back steps on.
       { id: 'schoolForm', route: 'schoolNew', target: tour('school-form'), detour: true },
       { id: 'classForm', route: 'classNew', target: tour('class-form') },
@@ -106,7 +107,7 @@ export const GUIDES: readonly Guide[] = [
     role: 'lecturer',
     steps: [
       pickCourse,
-      { id: 'openCa', route: 'course', target: tour('course-ca'), action: 'open' },
+      { id: 'openCa', route: 'course', target: tour('course-tab-marks'), action: 'open' },
       { id: 'settings', route: 'courseCa', target: tour('ca-settings') },
       { id: 'table', route: 'courseCa', target: tour('ca-table') },
       { id: 'participation', route: 'courseCa', target: tour('ca-participation') },
@@ -118,7 +119,7 @@ export const GUIDES: readonly Guide[] = [
     role: 'lecturer',
     steps: [
       pickCourse,
-      { id: 'openTests', route: 'course', target: tour('course-tests'), action: 'open' },
+      { id: 'openTests', route: 'course', target: tour('course-tab-tests'), action: 'open' },
       { id: 'newTest', route: 'courseTests', target: tour('new-test'), action: 'open' },
       { id: 'questions', route: 'courseTestNew', target: '#test-title' },
       { id: 'weight', route: 'courseTestNew', target: '#test-weight' },
@@ -132,7 +133,7 @@ export const GUIDES: readonly Guide[] = [
     role: 'lecturer',
     steps: [
       pickCourse,
-      { id: 'openAssignments', route: 'course', target: tour('course-assignments'), action: 'open' },
+      { id: 'openAssignments', route: 'course', target: tour('course-tab-assignments'), action: 'open' },
       { id: 'newAssignment', route: 'courseAssignments', target: tour('new-assignment'), action: 'open' },
       { id: 'form', route: 'courseAssignmentNew', target: 'main form' },
       // Saving the draft opens the assignment's edit page: this step follows there.
@@ -147,10 +148,10 @@ export const GUIDES: readonly Guide[] = [
       { id: 'hello', route: 'course' },
       { id: 'attendance', route: 'course', target: tour('course-attendance') },
       { id: 'timetable', route: 'course', target: tour('course-timetable') },
-      { id: 'work', route: 'course', target: tour('course-tests') },
-      { id: 'notes', route: 'course', target: tour('course-notes') },
-      { id: 'ca', route: 'course', target: tour('course-ca') },
-      { id: 'roster', route: 'course', target: tour('course-roster') },
+      { id: 'work', route: 'course', target: tour('course-tab-tests') },
+      { id: 'notes', route: 'course', target: tour('course-tab-notes') },
+      { id: 'ca', route: 'course', target: tour('course-tab-marks') },
+      { id: 'roster', route: 'course', target: tour('course-tab-students') },
     ],
   },
 
@@ -180,7 +181,7 @@ export const GUIDES: readonly Guide[] = [
     id: 'checkIn',
     role: 'student',
     steps: [
-      { id: 'openCheckIn', route: 'dashboard', target: `${tour('nav')} a[href="/check-in"]`, action: 'open' },
+      { id: 'openCheckIn', route: 'dashboard', target: tour('open-check-in') },
       { id: 'code', route: 'checkIn', target: tour('check-in') },
       { id: 'after', route: 'checkIn' },
     ],

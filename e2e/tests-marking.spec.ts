@@ -196,7 +196,7 @@ test('marking a test with AI suggestions, release and the CA, end to end', async
     // ---- 4. Meanwhile, the CA gives tests 10 points --------------------------------------------
     await test.step('during the grace, the lecturer gives tests 10 of the 30 CA points; tests have not started', async () => {
       await lecturer.goto(courseUrl)
-      await lecturer.getByRole('link', { name: 'CA', exact: true }).click()
+      await lecturer.getByRole('link', { name: 'Marks', exact: true }).click()
       await expect(lecturer).toHaveURL(/\/courses\/[^/]+\/performance$/)
       await expect(lecturer.getByLabel('CA total', { exact: true })).toHaveValue('30')
       await lecturer.getByLabel('Attendance', { exact: true }).fill('5')

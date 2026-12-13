@@ -1,10 +1,10 @@
-import { ArrowLeft, PenLine } from 'lucide-react'
+import { PenLine } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import Link from 'next/link'
 import { ErrorState } from '@/components/error-state'
-import { PageHeader, Panel, SectionHeading } from '@/components/page-header'
-import { buttonVariants } from '@/components/ui/button'
+import { Panel, SectionHeading } from '@/components/page-header'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { isCourseDelegate } from '@/server/classes/delegates'
 import { getAttendanceGrid, type GridRow, type GridSession } from '@/server/attendance/reports'
 import { listCurrentSessions, requireAttendanceRunner, type SessionSummary } from '@/server/attendance/sessions'
 import type { AttendanceStatus } from '@/server/attendance/status'
@@ -15,11 +15,16 @@ import { getSchool } from '@/server/schools/service'
 import { loadPage } from '../../../load-page'
 import { NewSessionForm } from '../../attendance-controls'
 import { formatSessionDate } from '../../attendance-format'
+import { MyAttendance } from '../my-attendance'
+import { TabHeading } from '../tab-heading'
+import { TurnoutChart } from './turnout-chart'
 
 type GridView =
   | { role: 'lecturer'; course: CourseSummary; sessions: GridSession[]; rows: GridRow[]; hasCampusLocation: boolean }
   /** A class delegate: start a session and run today's ones; no history, no corrections. */
   | { role: 'delegate'; course: CourseSummary; current: SessionSummary[]; hasCampusLocation: boolean }
+  /** Any other student: their own attendance only. */
+  | { role: 'student' }
 
 export async function generateMetadata() {
   const t = await getTranslations('attendance.lecturer')
@@ -33,6 +38,7 @@ export default async function AttendanceGridPage({ params }: PageProps<'/courses
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE
   const view = await loadPage<GridView>(async (ctx) => {
     if (ctx.user.role === 'student') {
+      if (!(await isCourseDelegate(ctx.db, ctx.user.id, courseId))) return { role: 'student' }
       const { course } = await requireAttendanceRunner(ctx, courseId) // FORBIDDEN unless a delegate of the class
       const [current, school] = await Promise.all([listCurrentSessions(ctx, courseId), getSchool(ctx, course.schoolId)])
       return { role: 'delegate', course, current, hasCampusLocation: school.latitude !== null && school.longitude !== null }
@@ -43,23 +49,21 @@ export default async function AttendanceGridPage({ params }: PageProps<'/courses
     return { role: 'lecturer', course, ...grid, hasCampusLocation: school.latitude !== null && school.longitude !== null }
   })
   if (!view.ok) return <ErrorState code={view.code} />
-  if (view.data.role === 'delegate') return <DelegateAttendance {...view.data} locale={locale} />
+  if (view.data.role === 'student') return <MyAttendance courseId={courseId} />
+  if (view.data.role === 'delegate') {
+    return (
+      <>
+        <DelegateAttendance {...view.data} locale={locale} />
+        <MyAttendance courseId={courseId} />
+      </>
+    )
+  }
   const { course, sessions, rows, hasCampusLocation } = view.data
   const courseHref = `/courses/${encodeURIComponent(course.id)}`
 
   return (
     <>
-      <PageHeader
-        eyebrow={course.code ? `${t('eyebrow')} · ${course.code}` : t('eyebrow')}
-        title={t('gridTitle')}
-        description={`${course.title} · ${course.className}`}
-        actions={
-          <Link href={courseHref} className={buttonVariants({ variant: 'outline' })}>
-            <ArrowLeft aria-hidden="true" data-icon="inline-start" />
-            {course.title}
-          </Link>
-        }
-      />
+      <TabHeading title={t('gridTitle')} />
 
       <section aria-labelledby="new-session" data-tour="new-session" className="flex flex-col gap-4">
         <SectionHeading id="new-session">{t('newSession')}</SectionHeading>
@@ -67,6 +71,8 @@ export default async function AttendanceGridPage({ params }: PageProps<'/courses
           <NewSessionForm courseId={course.id} hasCampusLocation={hasCampusLocation} />
         </Panel>
       </section>
+
+      <TurnoutChart sessions={sessions} rows={rows} locale={locale} />
 
       <section aria-labelledby="sessions" data-tour="sessions" className="flex flex-col gap-4">
         <SectionHeading id="sessions">
@@ -204,17 +210,7 @@ async function DelegateAttendance({
   const courseHref = `/courses/${encodeURIComponent(course.id)}`
   return (
     <>
-      <PageHeader
-        eyebrow={course.code ? `${t('eyebrow')} · ${course.code}` : t('eyebrow')}
-        title={tLecturer('gridTitle')}
-        description={`${course.title} · ${course.className}`}
-        actions={
-          <Link href={courseHref} className={buttonVariants({ variant: 'outline' })}>
-            <ArrowLeft aria-hidden="true" data-icon="inline-start" />
-            {course.title}
-          </Link>
-        }
-      />
+      <TabHeading title={tLecturer('gridTitle')} />
       <p className="-mt-5 max-w-prose text-sm text-muted-foreground">{t('intro')}</p>
 
       <section aria-labelledby="new-session" data-tour="new-session" className="flex flex-col gap-4">

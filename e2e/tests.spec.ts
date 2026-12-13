@@ -7,6 +7,7 @@ import {
   joinClassAsStudent,
   signUp,
   simulateLeave,
+  switchToFrench,
   userPages,
 } from './helpers'
 
@@ -301,9 +302,7 @@ test('a test run with offline answers, leaving and letting back in, end to end',
 
     // ---- 7. Alice's course page, in French -----------------------------------------------------
     await test.step("Alice's course page in French lists the test with her total", async () => {
-      await alice.goto('/dashboard')
-      await alice.getByRole('button', { name: 'FR', exact: true }).click()
-      await expect(alice.locator('html')).toHaveAttribute('lang', 'fr')
+      await switchToFrench(alice)
       await alice.goto(courseUrl)
       const mine = alice.getByRole('region', { name: 'Mes tests' })
       await expect(mine).toContainText(testTitle)

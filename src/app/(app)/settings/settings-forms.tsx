@@ -3,7 +3,8 @@
 import { LocateFixed } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
-import { useActionState, useState, useTransition } from 'react'
+import { useActionState, useState, useSyncExternalStore, useTransition } from 'react'
+import { useTheme } from 'next-themes'
 import { setLocale } from '@/app/actions/locale'
 import { ActionError, isInvalidField } from '@/components/action-error'
 import { GoogleMark } from '@/components/google-button'
@@ -14,6 +15,7 @@ import { Input } from '@/components/ui/input'
 import type { ActionResult } from '@/lib/action-result'
 import { authClient } from '@/lib/auth-client'
 import { authErrorKey } from '@/lib/auth-errors'
+import { APP_THEMES } from '@/lib/app-theme'
 import { submitWith } from '@/lib/form-submit'
 import type { Locale } from '@/i18n/locale'
 import { addMatriculeAction, setSchoolLocationAction } from './actions'
@@ -87,11 +89,11 @@ export function LanguageSwitch({ locale }: { locale: Locale }) {
     <FieldSet>
       <FieldLegend variant="label">{t('language')}</FieldLegend>
       <FieldDescription>{t('languageHint')}</FieldDescription>
-      <div className="grid max-w-xs grid-cols-2 gap-1 rounded-full bg-[#ebebef] p-1" aria-busy={pending || undefined}>
+      <div className="grid max-w-xs grid-cols-2 gap-1 rounded-full bg-accent p-1" aria-busy={pending || undefined}>
         {(['en', 'fr'] as const).map((value) => (
           <label
             key={value}
-            className="flex h-10 cursor-pointer items-center justify-center rounded-full text-sm font-medium text-[#48484a] has-[:checked]:bg-background has-[:checked]:font-semibold has-[:checked]:text-foreground has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50"
+            className="flex h-10 cursor-pointer items-center justify-center rounded-full text-sm font-medium text-subtle has-[:checked]:bg-background has-[:checked]:font-semibold has-[:checked]:text-foreground has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50"
           >
             <input
               type="radio"
@@ -108,6 +110,41 @@ export function LanguageSwitch({ locale }: { locale: Locale }) {
               className="sr-only"
             />
             {value === 'en' ? tCommon('english') : tCommon('french')}
+          </label>
+        ))}
+      </div>
+    </FieldSet>
+  )
+}
+
+const noSubscribe = () => () => {}
+
+/** Light, dark, or Auto (the device's setting). Kept in this browser, not on the profile. */
+export function ThemeSwitch() {
+  const t = useTranslations('settings.preferences')
+  const { theme, setTheme } = useTheme()
+  // The choice is only known in the browser: render no selection on the server.
+  const mounted = useSyncExternalStore(noSubscribe, () => true, () => false)
+  const labels = { light: t('themeLight'), dark: t('themeDark'), system: t('themeSystem') }
+  return (
+    <FieldSet>
+      <FieldLegend variant="label">{t('theme')}</FieldLegend>
+      <FieldDescription>{t('themeHint')}</FieldDescription>
+      <div className="grid max-w-sm grid-cols-3 gap-1 rounded-full bg-accent p-1">
+        {APP_THEMES.map((value) => (
+          <label
+            key={value}
+            className="flex h-10 cursor-pointer items-center justify-center rounded-full text-sm font-medium text-subtle has-[:checked]:bg-background has-[:checked]:font-semibold has-[:checked]:text-foreground has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50"
+          >
+            <input
+              type="radio"
+              name="theme"
+              value={value}
+              checked={mounted && theme === value}
+              onChange={() => setTheme(value)}
+              className="sr-only"
+            />
+            {labels[value]}
           </label>
         ))}
       </div>
@@ -247,9 +284,9 @@ export function GoogleSignInMethod({
     try {
       const { error: authError } = await authClient.linkSocial({
         provider: 'google',
-        callbackURL: '/settings#sign-in-methods',
-        // Better Auth appends `?error=…`, so no fragment here.
-        errorCallbackURL: '/settings',
+        callbackURL: '/settings/security',
+        // Better Auth appends `?error=…`.
+        errorCallbackURL: '/settings/security',
       })
       if (authError) {
         setMessage(tRoot(authErrorKey(authError.code, authError.status)))
@@ -359,7 +396,7 @@ export function ChangePasswordForm() {
         </Field>
         <FieldError>{error}</FieldError>
         {done && (
-          <p role="status" className="text-sm text-[#047857]">
+          <p role="status" className="text-sm text-ok">
             {t('changed')}
           </p>
         )}

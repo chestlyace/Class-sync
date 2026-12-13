@@ -23,7 +23,7 @@ import { setSchoolLocation } from '@/server/schools/service'
 export async function addMatriculeAction(_prev: ActionResult<null> | null, data: FormData): Promise<ActionResult<null>> {
   return toActionResult(async () => {
     await addMyMatricule(await getCtx(), formString(data, 'classId'), formString(data, 'matricule'))
-    revalidatePath('/settings')
+    revalidatePath('/settings', 'layout')
     return null
   })
 }
@@ -32,7 +32,7 @@ export async function addMatriculeAction(_prev: ActionResult<null> | null, data:
 export async function removePhoneNumberAction(): Promise<ActionResult<null>> {
   return toActionResult(async () => {
     await removePhoneNumber(await getCtx())
-    revalidatePath('/settings')
+    revalidatePath('/settings', 'layout')
     return null
   })
 }
@@ -45,7 +45,7 @@ export async function setSchoolLocationAction(schoolId: string, position: unknow
       throw new AppError('VALIDATION', 'Invalid location', { fields: ['location'] })
     }
     await setSchoolLocation(await getCtx(), schoolId, { latitude: parsed.latitude, longitude: parsed.longitude })
-    revalidatePath('/settings')
+    revalidatePath('/settings', 'layout')
     return null
   })
 }
@@ -74,7 +74,7 @@ export async function createAccessTokenAction(
       throw new AppError('VALIDATION', 'Invalid token', { fields })
     }
     const { key } = await createAccessToken(await getCtx(), { name, expiresInDays })
-    revalidatePath('/settings')
+    revalidatePath('/settings', 'layout')
     return { key, name }
   })
 }
@@ -83,7 +83,7 @@ export async function createAccessTokenAction(
 export async function revokeAccessTokenAction(_prev: ActionResult<unknown> | null, data: FormData): Promise<ActionResult<null>> {
   return toActionResult(async () => {
     await revokeAccessToken(await getCtx(), String(data.get('id') ?? ''))
-    revalidatePath('/settings')
+    revalidatePath('/settings', 'layout')
     return null
   })
 }
@@ -92,7 +92,7 @@ export async function revokeAccessTokenAction(_prev: ActionResult<unknown> | nul
 export async function disconnectAppAction(_prev: ActionResult<unknown> | null, data: FormData): Promise<ActionResult<null>> {
   return toActionResult(async () => {
     await disconnectApp(await getCtx(), String(data.get('clientId') ?? ''))
-    revalidatePath('/settings')
+    revalidatePath('/settings', 'layout')
     return null
   })
 }
@@ -102,7 +102,7 @@ export async function setAnnouncementsAction(enabled: boolean): Promise<ActionRe
   return toActionResult(async () => {
     if (typeof enabled !== 'boolean') throw new AppError('VALIDATION', 'enabled must be a boolean')
     await setAnnouncementsEnabled(await getCtx(), enabled)
-    revalidatePath('/settings')
+    revalidatePath('/settings', 'layout')
     return null
   })
 }

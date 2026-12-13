@@ -1,9 +1,10 @@
-import { ExternalLink } from 'lucide-react'
+import { CalendarClock, ExternalLink } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
+import Link from 'next/link'
 import { CopyButton } from '@/components/copy-button'
 import { DeleteConfirmForm } from '@/components/delete-confirm-form'
 import { ErrorState } from '@/components/error-state'
-import { PageHeader, Panel, SectionHeading } from '@/components/page-header'
+import { Panel, SectionHeading } from '@/components/page-header'
 import { RemovalImpact } from '@/components/removal-impact'
 import { buttonVariants } from '@/components/ui/button'
 import { DEFAULT_LOCALE, isLocale } from '@/i18n/locale'
@@ -18,6 +19,7 @@ import { loadPage } from '../../../load-page'
 import { ClassroomButton } from '../../../schedule/classroom-button'
 import { formatDay } from '../../../schedule/schedule-format'
 import { deleteCourseAction } from '../../actions'
+import { TabHeading } from '../tab-heading'
 import { EditCourseForm } from './edit-course-form'
 
 export async function generateMetadata() {
@@ -50,15 +52,20 @@ export default async function CourseSettingsPage({ params }: PageProps<'/courses
   const { course, impact, showClassroom, classroom, googleGranted } = view.data
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-8">
-      <PageHeader
-        eyebrow={t('courses.settings.eyebrow')}
-        title={course.title}
-        description={t('courses.settings.description')}
-      />
+    <div className="flex w-full max-w-2xl flex-col gap-8">
+      <TabHeading title={t('courses.settings.eyebrow')} />
       <Panel className="flex flex-col gap-5">
         <SectionHeading>{t('courses.settings.editTitle')}</SectionHeading>
+        <p className="text-sm text-muted-foreground">{t('courses.settings.description')}</p>
         <EditCourseForm course={course} />
+      </Panel>
+      <Panel className="flex flex-col items-start gap-4">
+        <SectionHeading>{t('courses.overview.classTimes')}</SectionHeading>
+        <p className="text-sm text-muted-foreground">{t('courses.settings.classTimesHint')}</p>
+        <Link href={`/courses/${encodeURIComponent(course.id)}/timetable`} className={buttonVariants({ variant: 'outline' })}>
+          <CalendarClock aria-hidden="true" data-icon="inline-start" />
+          {t('courses.overview.editClassTimes')}
+        </Link>
       </Panel>
       {showClassroom && (
         <Panel className="flex flex-col gap-5">

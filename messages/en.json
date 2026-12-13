@@ -172,12 +172,54 @@
     "signOut": "Sign out",
     "staging": "Staging",
     "dashboard": "Dashboard",
-    "join": "Join",
-    "newClass": "New class",
     "main": "Main navigation",
     "back": "Back",
-    "account": "Signed in as {name}",
-    "settings": "Profile and settings"
+    "today": "Today",
+    "schedule": "Schedule",
+    "inbox": "Inbox",
+    "inboxUnread": "Inbox, {count} unread",
+    "joinClass": "Join a class",
+    "homeLabel": "Clasync, Today",
+    "newMenu": {
+      "open": "New",
+      "inCourse": "In this course",
+      "startCheckIn": "Start check-in",
+      "test": "Test",
+      "assignment": "Assignment",
+      "notes": "Notes",
+      "create": "Create",
+      "course": "Course",
+      "courseHint": "In one of your classes",
+      "class": "Class",
+      "classHint": "One group of students for one year",
+      "school": "School",
+      "schoolHint": "Only if yours isn't on Clasync yet",
+      "joinColleague": "Join a colleague's class",
+      "joinColleagueHint": "With the lecturer code they share"
+    },
+    "accountMenu": {
+      "open": "{name}, account menu",
+      "account": "Account",
+      "notifications": "Notifications",
+      "appearance": "Language and theme",
+      "guides": "Guides and help",
+      "signOut": "Sign out",
+      "signingOut": "Signing out…"
+    },
+    "search": {
+      "open": "Search",
+      "results": "Results",
+      "goTo": "Go to",
+      "actions": "Actions",
+      "newCourse": "New course",
+      "newClass": "New class",
+      "newSchool": "New school",
+      "lightTheme": "Switch to light theme",
+      "darkTheme": "Switch to dark theme",
+      "placeholderLecturer": "Search courses, pages and actions",
+      "placeholderStudent": "Search courses and pages",
+      "empty": "Nothing found. Try a course name or code."
+    }
   },
   "schools": {
     "title": "Schools",
@@ -324,7 +366,6 @@
       "eyebrow": "Course",
       "semester": "Semester {n}",
       "lecturer": "Lecturer: {name}",
-      "openClass": "Open class",
       "roster": "Roster",
       "rosterCount": "{count, plural, one {# student} other {# students}}",
       "rosterEmpty": "No students on this course yet.",
@@ -339,7 +380,7 @@
       "restore": "Restore",
       "restoreLabel": "Put {name} back on this course",
       "includeTitle": "Add a student from this school",
-      "includeHint": "Search the school's students by name or matricule. Students of this class are managed in the roster above.",
+      "includeHint": "Search the school's students by name or matricule. Students of this class are managed in the list above.",
       "include": "Add",
       "includeLabel": "Add {name} to this course",
       "studentNext": "Assignments for this course will appear here.",
@@ -349,10 +390,12 @@
       "includeTooShort": "Type at least 2 characters of a matricule, or 3 of a name.",
       "includeNeedsClass": "Once students have joined this class, you can add students from the school's other classes here.",
       "includeNoMatches": "No student at this school matches “{query}”.",
-      "includeResults": "Matching students"
+      "includeResults": "Matching students",
+      "searchLabel": "Search students",
+      "searchPlaceholder": "Search by name, email or matricule",
+      "searchEmpty": "No student matches that search."
     },
     "settings": {
-      "link": "Settings",
       "eyebrow": "Course settings",
       "description": "Fix the title, code or semester. Changes show for you and your students straight away.",
       "editTitle": "Course details",
@@ -363,7 +406,52 @@
       "delete": "Delete course",
       "deleting": "Deleting…",
       "classroom": "Classroom",
-      "classroomCreated": "Created {date}"
+      "classroomCreated": "Created {date}",
+      "classTimesHint": "When the class meets each week. Students see them in their schedule, and reminders go out before each class."
+    },
+    "index": {
+      "lecturer": "Your classes and their courses, by school.",
+      "student": "The courses of your class.",
+      "copyCode": "Copy the student code for {name}"
+    },
+    "frame": {
+      "breadcrumb": "Breadcrumb",
+      "semester": "Semester {n}",
+      "students": "{count, plural, one {# student} other {# students}}",
+      "delegate": "you are a delegate",
+      "takeAttendance": "Take attendance",
+      "tabs": {
+        "overview": "Overview",
+        "attendance": "Attendance",
+        "tests": "Tests",
+        "assignments": "Assignments",
+        "notes": "Notes",
+        "marks": "Marks",
+        "students": "Students",
+        "settings": "Settings"
+      }
+    },
+    "overview": {
+      "create": "Create",
+      "newTest": "New test",
+      "newTestHint": "Multiple choice or written, run in class",
+      "newAssignment": "New assignment",
+      "newAssignmentHint": "Students hand in files or text",
+      "addNotes": "Add notes",
+      "addNotesHint": "Write, or upload slides and PDFs",
+      "classTimes": "Class times",
+      "noClassTimes": "No class times yet.",
+      "editClassTimes": "Edit class times",
+      "glance": {
+        "title": "At a glance",
+        "students": "Students",
+        "lastSession": "Last session",
+        "lastSessionValue": "{attended} of {total} · {date}",
+        "none": "None yet",
+        "sessions": "Sessions",
+        "tests": "Tests",
+        "assignments": "Assignments"
+      }
     }
   },
   "errors": {
@@ -529,18 +617,11 @@
     "retry": "Try again"
   },
   "dashboard": {
-    "title": "Dashboard",
+    "title": "Today",
     "greeting": "Hello, {name}",
-    "lecturerEyebrow": "Lecturer",
-    "studentEyebrow": "Student",
-    "thisWeek": "This week",
     "joinNotOpen": "The Google Meet link opens 15 minutes before the class starts.",
     "joinEnded": "The class has ended, so its Google Meet link is no longer available.",
     "joinUnavailable": "The Google Meet link is not available yet. Try again later or ask your lecturer.",
-    "newSchool": "New school",
-    "newClass": "New class",
-    "newCourse": "New course",
-    "joinAsLecturer": "Join a class as lecturer",
     "joinClass": "Join a class",
     "lecturerEmptyTitle": "No classes yet",
     "lecturerEmptyBody": "Create a class at your school, or join a colleague's class with their lecturer code.",
@@ -557,8 +638,6 @@
     "likelyMeta": "{className} · {schoolName} · {count, plural, one {# student} other {# students}}",
     "openCourse": "Open course",
     "startCheckIn": "Start check-in",
-    "lastSession": "at the last session",
-    "noSessions": "No sessions yet",
     "setup": {
       "eyebrow": "Getting started",
       "progress": "{done} of {total} done",
@@ -616,10 +695,41 @@
       "installTitlePhone": "Install Clasync on this phone",
       "installBody": "It opens in its own window, one tap from your home screen, dock or taskbar.",
       "install": "Install"
+    },
+    "comingUp": "Coming up",
+    "yourCourses": "Your courses",
+    "allCourses": "All courses",
+    "lastTime": "last time",
+    "students": "{count, plural, one {# student} other {# students}}",
+    "upNext": {
+      "next": "Up next · {time}",
+      "now": "Now · until {time}",
+      "later": "Later today: {course} at {time}"
+    },
+    "needs": {
+      "title": "Needs you",
+      "empty": "Nothing needs you right now.",
+      "mark": "{count, plural, one {# submission} other {# submissions}} to mark",
+      "markAction": "Mark",
+      "release": "{title} ended. Results not released",
+      "releaseAction": "Release",
+      "joined": "{count, plural, one {# student took it} other {# students took it}}",
+      "answer": "Was this class taught?",
+      "answerAction": "Answer"
+    },
+    "results": {
+      "title": "New results",
+      "test": "Test",
+      "assignment": "Assignment",
+      "yourMark": "your mark"
+    },
+    "delegate": {
+      "title": "You're a class delegate",
+      "body": "You can take attendance for every course in {classes}. Look for Take attendance at the top of a course."
     }
   },
   "settings": {
-    "title": "Profile and settings",
+    "title": "Account",
     "lecturer": "Lecturer",
     "student": "Student",
     "account": {
@@ -632,9 +742,15 @@
       "emailUnverified": "Email not verified"
     },
     "preferences": {
-      "title": "Preferences",
+      "title": "Language and theme",
       "language": "Language",
-      "languageHint": "For the app and every email Clasync sends you."
+      "languageHint": "For the app and every email Clasync sends you.",
+      "theme": "Theme",
+      "themeHint": "Light is easiest to read on a projector in a bright room. Auto follows your phone or computer.",
+      "themeLight": "Light",
+      "themeDark": "Dark",
+      "themeSystem": "Auto",
+      "description": "The language Clasync speaks to you, and how it looks."
     },
     "notifications": {
       "title": "Notifications and app",
@@ -724,7 +840,8 @@
       "hint": "At least 8 characters. Your other devices will be signed out.",
       "submit": "Change password",
       "saving": "Changing…",
-      "changed": "Password changed."
+      "changed": "Password changed.",
+      "description": "The password you sign in with by email."
     },
     "ai": {
       "title": "AI assistants",
@@ -853,6 +970,22 @@
     "guides": {
       "title": "Guides",
       "description": "Short tours that point at the buttons you need. Start one at any time: it walks you through the real pages."
+    },
+    "nav": {
+      "label": "Account sections",
+      "profile": "Profile",
+      "appearance": "Language and theme",
+      "notifications": "Notifications",
+      "whatsapp": "WhatsApp",
+      "security": "Sign-in and security",
+      "schools": "Schools and classes",
+      "classes": "My classes",
+      "ai": "AI assistants",
+      "guides": "Guides"
+    },
+    "profile": {
+      "title": "Profile",
+      "description": "Your name shows on class lists and to the people you teach or learn with."
     }
   },
   "unsubscribe": {
@@ -869,7 +1002,7 @@
       "title": "This link no longer works.",
       "body": "You can turn announcements on or off in Settings, after signing in."
     },
-    "settingsLink": "Open Settings"
+    "settingsLink": "Open notification settings"
   },
   "join": {
     "title": "Join a class",
@@ -958,7 +1091,6 @@
       }
     },
     "lecturer": {
-      "courseLink": "Attendance",
       "eyebrow": "Attendance",
       "gridTitle": "Attendance",
       "newSession": "New session",
@@ -1054,7 +1186,12 @@
       "sessionOver": "This session is over: it started more than {hours} hours ago. Start a new session to take attendance.",
       "checkMark": "{label}: {state}",
       "statusOverridden": "{status} (set by you)",
-      "startedByDelegate": "Started by {name} (delegate)"
+      "startedByDelegate": "Started by {name} (delegate)",
+      "turnout": {
+        "title": "Turnout by session",
+        "average": "Average {percent}% present over {count, plural, one {# session} other {# sessions}}.",
+        "bar": "{date}: {present} of {total} present"
+      }
     },
     "delegate": {
       "eyebrow": "Attendance · Delegate",
@@ -1068,7 +1205,6 @@
   },
   "assignments": {
     "lecturer": {
-      "courseLink": "Assignments",
       "eyebrow": "Assignment",
       "listTitle": "Assignments",
       "count": "{count, plural, one {# assignment} other {# assignments}}",
@@ -1321,7 +1457,6 @@
       "nothingHandedIn": "You didn't hand anything in.",
       "myAssignments": "My assignments",
       "noAssignments": "No assignments yet.",
-      "dueThisWeek": "Due this week",
       "dueOn": "Due {date}",
       "wasDue": "Was due {date}",
       "gradedMark": "Graded · {mark} / {max}",
@@ -1370,7 +1505,6 @@
       "notApplicableGroup": "{name} not applicable"
     },
     "lecturer": {
-      "courseLink": "CA",
       "participationLink": "Participation",
       "eyebrow": "Continuous assessment",
       "title": "CA",
@@ -1560,7 +1694,8 @@
           "group": "Weighted average of the tests you put in this CA.",
           "groupBest": "Only each student's best {count, plural, one {test} other {# tests}} in this CA {count, plural, one {counts} other {count}}."
         }
-      }
+      },
+      "views": "Marks views"
     },
     "student": {
       "title": "My CA",
@@ -1598,7 +1733,6 @@
   },
   "tests": {
     "lecturer": {
-      "courseLink": "Tests",
       "eyebrow": "Tests",
       "listTitle": "Tests",
       "count": "{count, plural, one {# test} other {# tests}}",
@@ -1677,7 +1811,9 @@
         "countsInCaHint": "Its results count in the course's CA once released.",
         "practiceHint": "A practice test: students take it as usual, but it never counts in the CA.",
         "caGroup": "Counts in",
-        "weightHintGroup": "How much this test counts among the tests of its CA."
+        "weightHintGroup": "How much this test counts among the tests of its CA.",
+        "generatedAdded": "{count, plural, one {# question was added by the AI} other {# questions were added by the AI}}. Check each one before you save.",
+        "generatedSkipped": "Not read: {names}."
       },
       "copy": {
         "title": "Copy to another course",
@@ -1824,7 +1960,53 @@
         "testOver": "The test is over: nobody can be let back in.",
         "isCatchUp": "A catch-up counts like the test it catches up on: change it there."
       },
-      "practice": "Not in CA"
+      "practice": "Not in CA",
+      "generate": {
+        "open": "Generate with AI",
+        "title": "Generate questions with AI",
+        "description": "The AI drafts questions and adds them to this test. Nothing is saved until you review them and press Save.",
+        "source": "Where the questions come from",
+        "fromNotes": "From my notes",
+        "fromNotesHint": "New questions written from notes already in this course.",
+        "fromPaper": "From a question paper",
+        "fromPaperHint": "Upload your own questions (PDF, Word or a photo) and the AI puts them in the site's format.",
+        "pickNotes": "Notes to use (up to {max})",
+        "noNotes": "This course has no notes the AI can read yet. Add typed notes, PDF, Word files or images under Notes, or upload a question paper instead.",
+        "fileTag": "file",
+        "uploadLabel": "Question paper",
+        "chooseFiles": "Choose files",
+        "noFiles": "No file chosen",
+        "uploadHint": "Up to {max} files: PDF or Word (up to 4.5 MB each) or photos (JPEG, PNG, WebP). They are read once and not kept.",
+        "count": "Number of questions",
+        "countHint": "1 to {max}.",
+        "mix": "Question type",
+        "mixBoth": "Multiple choice and short answer",
+        "mixMcq": "Multiple choice only",
+        "mixShort": "Short answer only",
+        "instructions": "Instructions for the AI (optional)",
+        "instructionsPlaceholderNotes": "For example: focus on chapter 2, make questions harder, 4 options per question",
+        "instructionsPlaceholderPaper": "For example: question 5 is worth 4 marks, skip section B",
+        "cancel": "Cancel",
+        "generate": "Generate",
+        "generating": "Generating…",
+        "working": "The AI is reading the material. This can take up to a minute.",
+        "errorOff": "AI is not available right now. You can still write questions by hand.",
+        "errorCap": "The monthly AI limit is reached. You can still write questions by hand.",
+        "errorRateLimited": "Too many AI requests in a short time. Wait a few minutes and try again.",
+        "errorUnreadable": "The AI could not read any of this material. Use PDF, Word, JPEG, PNG or WebP files within the size limits.",
+        "errorFailed": "The AI could not draft questions this time. Try again.",
+        "errorEmpty": "The AI found no question it could use. Try other material or clearer instructions.",
+        "errorNetwork": "Could not reach Clasync. Check your connection and try again.",
+        "errorTooManyFiles": "Choose at most {max} files.",
+        "errorFileTooLarge": "One of the files is too large (15 MB at most)."
+      },
+      "filter": {
+        "label": "Show",
+        "all": "All",
+        "notStarted": "Not started",
+        "ended": "Ended",
+        "none": "No test here yet."
+      }
     },
     "student": {
       "metaTitle": "Test",
@@ -2101,7 +2283,6 @@
   },
   "notes": {
     "lecturer": {
-      "courseLink": "Notes",
       "breadcrumb": "Notes",
       "title": "Notes and resources",
       "description": "Notes, files and links for this course, by topic. Students see a topic once it is shown to them.",
@@ -2245,7 +2426,6 @@
     "student": {
       "eyebrow": "Notes",
       "title": "Notes",
-      "back": "Back to {course}",
       "searchLabel": "Search this course's notes",
       "searchPlaceholder": "Search this course's notes",
       "searchButton": "Search",
@@ -3315,7 +3495,6 @@
       "saving": "Saving…"
     },
     "timetable": {
-      "courseLink": "Timetable",
       "eyebrow": "Timetable",
       "title": "Timetable",
       "slotsTitle": "Weekly classes",
@@ -3386,7 +3565,10 @@
       "onlineAndCampus": "An online class cannot also require students on campus.",
       "alreadyOnline": "This class is already online.",
       "noClassroom": "Create the course's classroom first, or paste a Meet link."
-    }
+    },
+    "studentDescription": "Your classes this week, across all your courses.",
+    "freeDay": "No classes",
+    "now": "Now · {time}"
   },
   "removal": {
     "heading": "What will be deleted",
@@ -3429,15 +3611,15 @@
         "steps": {
           "hello": {
             "title": "Welcome to Clasync",
-            "body": "This short tour shows you around. Close it at any time: you'll find every guide in Settings."
+            "body": "This short tour shows you around. Close it at any time: you'll find every guide in the menu under your initials."
           },
           "menu": {
             "title": "Your menu",
-            "body": "Dashboard brings you back here. Schedule shows your week of classes. Join lets you teach in a colleague's class with their lecturer code. New class creates one."
+            "body": "Today brings you back here. Courses lists your classes and courses. Schedule shows your week. Inbox holds what needs a look. New creates a course, a class or a school, or joins a colleague's class."
           },
           "create": {
             "title": "Start here",
-            "body": "Set up in this order: your school, a class (one group of students for one year), then a course. Attendance, tests, assignments, notes and the CA all live in a course."
+            "body": "Everything you create starts from New: your school, a class (one group of students for one year), then a course. Attendance, tests, assignments, notes and the CA all live in a course."
           },
           "checklist": {
             "title": "Your checklist",
@@ -3445,7 +3627,7 @@
           },
           "help": {
             "title": "Guides, any time",
-            "body": "Your guides are in Settings, under your initials: creating a class and a course, taking attendance, setting up the CA, making a test for the CA and giving an assignment."
+            "body": "Open the menu under your initials, then Guides and help: creating a class and a course, taking attendance, setting up the CA, making a test for the CA and giving an assignment."
           }
         }
       },
@@ -3454,8 +3636,8 @@
         "description": "Your school, your class, its first course, and the code students join with.",
         "steps": {
           "openNewClass": {
-            "title": "Open New class",
-            "body": "A class is one group of students for one academic year, such as CS L3."
+            "title": "New class is under New",
+            "body": "A class is one group of students for one academic year, such as CS L3. Next opens the form."
           },
           "schoolForm": {
             "title": "Find or add your school",
@@ -3479,7 +3661,7 @@
           },
           "courseReady": {
             "title": "Your course is ready",
-            "body": "From here you take attendance, set the timetable, give tests and assignments, share notes and follow the CA. Help has a guide for each."
+            "body": "Each course has the same tabs: attendance, tests, assignments, notes and marks, with students and settings for you. Help has a guide for each."
           }
         }
       },
@@ -3492,8 +3674,8 @@
             "body": "Open the course you are teaching: the guide carries on there. No course yet? Create one first with the guide “Create a class and a course”."
           },
           "openAttendance": {
-            "title": "Open Attendance",
-            "body": "Each course has its own attendance."
+            "title": "Start check-in",
+            "body": "Each course has its own attendance. This button opens it, on any tab of the course."
           },
           "startSession": {
             "title": "Start a session",
@@ -3518,7 +3700,7 @@
             "body": "Open the course whose CA you want to set up: the guide carries on there. No course yet? Create one first with the guide “Create a class and a course”."
           },
           "openCa": {
-            "title": "Open the CA",
+            "title": "Open Marks",
             "body": "The continuous assessment of this course is worked out here, from everything students do in it."
           },
           "settings": {
@@ -3531,7 +3713,7 @@
           },
           "participation": {
             "title": "Participation",
-            "body": "During class, tap +1 or −1 for a student who takes part. Their net taps give the participation points."
+            "body": "Switch to Participation during class, and tap +1 or −1 for a student who takes part. Their net taps give the participation points."
           },
           "export": {
             "title": "Export",
@@ -3548,7 +3730,7 @@
             "body": "Open the course the test is for: the guide carries on there. No course yet? Create one first with the guide “Create a class and a course”."
           },
           "openTests": {
-            "title": "Open Tests",
+            "title": "Open the Tests tab",
             "body": "A course's tests are all here."
           },
           "newTest": {
@@ -3587,7 +3769,7 @@
             "body": "Open the course the assignment is for: the guide carries on there. No course yet? Create one first with the guide “Create a class and a course”."
           },
           "openAssignments": {
-            "title": "Open Assignments",
+            "title": "Open the Assignments tab",
             "body": "A course's assignments are all here."
           },
           "newAssignment": {
@@ -3610,15 +3792,15 @@
         "steps": {
           "hello": {
             "title": "Your course",
-            "body": "Everything you do with this class for this course starts from this page. Here is what each button does."
+            "body": "Everything you do with this class for this course starts here. The tabs are the same for you and your students; here is what they hold."
           },
           "attendance": {
-            "title": "Attendance",
+            "title": "Start check-in",
             "body": "Start a session when class begins and show the check-in code."
           },
           "timetable": {
-            "title": "Timetable",
-            "body": "Set the weekly times of this course. They appear in your Schedule and on your students' dashboards."
+            "title": "Class times",
+            "body": "The weekly times of this course. They appear in your Schedule and on your students' dashboards. Change them in Settings."
           },
           "work": {
             "title": "Tests and assignments",
@@ -3629,8 +3811,8 @@
             "body": "Share course notes and files by topic. Students can also practise each topic."
           },
           "ca": {
-            "title": "CA",
-            "body": "The continuous assessment, worked out from attendance, assignments, participation and tests."
+            "title": "Marks",
+            "body": "The continuous assessment, worked out from attendance, assignments, participation and tests. Participation is a second view in this tab."
           },
           "roster": {
             "title": "Students",
@@ -3644,11 +3826,11 @@
         "steps": {
           "hello": {
             "title": "Welcome to Clasync",
-            "body": "This short tour shows you around. Close it at any time: you'll find every guide in Settings."
+            "body": "This short tour shows you around. Close it at any time: you'll find every guide in the menu under your initials."
           },
           "menu": {
             "title": "Your menu",
-            "body": "Dashboard brings you back here. Join adds you to a class. Check in is where you confirm you're in class."
+            "body": "Today brings you back here. Courses lists your courses. Inbox holds your marks, new assignments and class changes. Join a class adds you to a class."
           },
           "join": {
             "title": "Start here",
@@ -3660,7 +3842,7 @@
           },
           "help": {
             "title": "Guides, any time",
-            "body": "Your guides are in Settings, under your initials: joining a class, checking in and taking a test."
+            "body": "Open the menu under your initials, then Guides and help: joining a class, checking in and taking a test."
           }
         }
       },
@@ -3687,12 +3869,12 @@
         "description": "Confirm you're in class with the code on the screen.",
         "steps": {
           "openCheckIn": {
-            "title": "Open Check in",
-            "body": "When your lecturer takes attendance, you check in here."
+            "title": "Watch for the banner",
+            "body": "When your lecturer opens a check-in, a banner appears here on Today. Press Check in on it to type the code."
           },
           "code": {
             "title": "Type the code",
-            "body": "An open check-in appears here and on your dashboard. Type the code your lecturer shows on the screen: it changes every minute. Some classes also ask for your location to check you're on campus."
+            "body": "An open check-in appears here and on Today. Type the code your lecturer shows on the screen: it changes every minute. Some classes also ask for your location to check you're on campus."
           },
           "after": {
             "title": "Check in at the end too",
@@ -4600,13 +4782,10 @@
     }
   },
   "notifications": {
-    "title": "Notifications",
+    "title": "Inbox",
     "description": "Assignments, marks, class changes and new notes, newest first.",
-    "bell": "Notifications",
-    "bellUnread": "Notifications, {count} unread",
     "unread": "Unread:",
     "markAllRead": "Mark all read",
-    "seeAll": "See all",
     "empty": "Nothing new. Assignments, marks and class changes will show up here.",
     "noOlder": "No older notifications.",
     "pages": "More notifications",
@@ -4615,6 +4794,22 @@
     "grouped": {
       "notesAdded": "New notes were added.",
       "topicReleased": "New revision topics were released."
+    },
+    "filter": {
+      "label": "Show",
+      "all": "All",
+      "unread": "Unread"
+    },
+    "groups": {
+      "today": "Today",
+      "week": "This week",
+      "earlier": "Earlier"
+    },
+    "newBadge": "New",
+    "upToDate": {
+      "title": "You're up to date",
+      "body": "New marks, assignments and class changes show up here.",
+      "showAll": "Show all"
     }
   }
 }

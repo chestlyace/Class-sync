@@ -7,6 +7,7 @@ import {
   expectNoHorizontalScroll,
   joinClassAsStudent,
   signUp,
+  switchToFrench,
   tomorrowAt8,
   typeInEditor,
   userPages,
@@ -81,9 +82,7 @@ test('assignments with uploads, grading and release, end to end', async ({
       await joinClassAsStudent(bob, classUrl, studentCode, 'asg 002')
 
       // Alice works in French from here on.
-      await alice.goto('/dashboard')
-      await alice.getByRole('button', { name: 'FR', exact: true }).click()
-      await expect(alice.locator('html')).toHaveAttribute('lang', 'fr')
+      await switchToFrench(alice)
     })
 
     // ---- 2. Lecturer: draft, attachment, publish ----------------------------------------------
@@ -131,7 +130,7 @@ test('assignments with uploads, grading and release, end to end', async ({
     // ---- 3. Alice (French) finds it, opens the attachment --------------------------------------
     await test.step('Alice sees it on her dashboard and course page, and opens the attachment', async () => {
       await alice.goto('/dashboard')
-      const due = alice.getByRole('region', { name: 'À rendre cette semaine' })
+      const due = alice.getByRole('region', { name: 'À venir' })
       await expect(due).toContainText(assignmentTitle)
       await expectNoHorizontalScroll(alice)
 

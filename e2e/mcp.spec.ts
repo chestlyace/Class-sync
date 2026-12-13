@@ -89,7 +89,7 @@ test('AI assistants: access tokens, OAuth consent and connected apps', async ({
 
     await test.step('the lecturer signs up and finds the AI assistants section in Settings', async () => {
       await signUp(lecturer, { name: lecturerName, email: `e2e-mcp-${run}@example.test`, role: 'lecturer' }, EN)
-      await lecturer.goto('/settings')
+      await lecturer.goto('/settings/ai')
       await expect(lecturer.getByRole('heading', { level: 2, name: 'AI assistants' })).toBeVisible()
       await expect(lecturer.getByTestId('connector-url')).toHaveText(`${origin}/api/mcp`)
       // The how-tos: Claude by default, then the mcp.json snippet for other tools.
@@ -221,7 +221,7 @@ test('AI assistants: access tokens, OAuth consent and connected apps', async ({
     })
 
     await test.step('Connected apps lists the assistant; disconnecting it refuses its token', async () => {
-      await lecturer.goto('/settings')
+      await lecturer.goto('/settings/ai')
       const row = appRow(lecturer, clientName)
       await expect(row).toBeVisible()
       await expect(row).toContainText('Read')

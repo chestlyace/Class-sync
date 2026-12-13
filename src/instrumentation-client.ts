@@ -1,6 +1,11 @@
 import * as Sentry from '@sentry/nextjs'
 import { deployEnv } from '@/lib/deploy-env'
-import { withoutResetToken, withoutResetTokenInBreadcrumb, withoutResetTokenInSpan } from '@/lib/sentry-filters'
+import {
+  isSafariConnectionClosed,
+  withoutResetToken,
+  withoutResetTokenInBreadcrumb,
+  withoutResetTokenInSpan,
+} from '@/lib/sentry-filters'
 
 // Browser error tracking; see instrumentation.ts. No session replay: pages show students' names and marks.
 Sentry.init({
@@ -13,7 +18,7 @@ Sentry.init({
     VERCEL_GIT_COMMIT_REF: process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF,
   }),
   tracesSampleRate: 0.1,
-  beforeSend: withoutResetToken,
+  beforeSend: (event) => (isSafariConnectionClosed(event) ? null : withoutResetToken(event)),
   beforeBreadcrumb: withoutResetTokenInBreadcrumb,
   beforeSendSpan: withoutResetTokenInSpan,
 })

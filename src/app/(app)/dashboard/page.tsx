@@ -1,18 +1,20 @@
-import { ArrowRight, KeyRound, Plus } from 'lucide-react'
+import { ArrowRight, ClipboardCheck } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { cookies } from 'next/headers'
 import Link from 'next/link'
 import { ErrorState } from '@/components/error-state'
-import { Eyebrow, PageHeader, Panel, SectionHeading } from '@/components/page-header'
+import { Eyebrow, PageHeader, Panel } from '@/components/page-header'
+import { RefreshAt } from '@/components/refresh-at'
+import { RowFigure, RowLink, Rows } from '@/components/rows'
 import { buttonVariants } from '@/components/ui/button'
 import { DEFAULT_LOCALE, isLocale } from '@/i18n/locale'
 import { listMyAssignments } from '@/server/assignments/student'
 import { firstName } from '@/lib/person-name'
-import { cn } from '@/lib/utils'
 import { listOpenCheckIns } from '@/server/attendance/check-in'
 import { getAttendanceGrid } from '@/server/attendance/reports'
 import { getSessionUser } from '@/server/auth/session'
-import { listMyClasses, type ClassSummary } from '@/server/classes/service'
+import { myDelegateClassIds } from '@/server/classes/delegates'
+import { listMyClasses } from '@/server/classes/service'
 import { now as clockNow } from '@/server/core/clock'
 import { config } from '@/server/core/config'
 import type { Locale } from '@/server/core/context'
@@ -20,14 +22,18 @@ import { isVerificationPending } from '@/server/core/guards'
 import { listLecturerCourses, listStudentCourses, type CourseSummary } from '@/server/courses/service'
 import { getOnboardingStatus } from '@/server/onboarding/service'
 import { localDateOf, weekStartOf } from '@/server/lib/local-time'
-import { studentWeek } from '@/server/schedule/views'
+import { lecturerWeek, studentWeek, type WeekRow } from '@/server/schedule/views'
+import { needsYou } from '@/server/today/needs'
+import { newResults } from '@/server/today/results'
 import { toOpenCheckInView } from '../check-in/view'
 import { formatSessionDate } from '../courses/attendance-format'
+import { AssignmentRows } from '../courses/[courseId]/my-assignments'
 import { loadPage } from '../load-page'
+import { formatTime } from '../schedule/schedule-format'
 import { lastSessionFigure, pickLikelyNow, type LastSession } from './attendance-summary'
 import { orEmptyOnError } from './fallback'
-import { groupDashboard } from './group'
-import { DueSoon } from './due-soon'
+import { NewResults } from './new-results'
+import { NeedsList } from './needs-list'
 import { NotificationsCard } from './notifications-card'
 import { OpenCheckIns } from './open-check-ins'
 import { SetupChecklist } from './setup-checklist'
@@ -43,6 +49,7 @@ function intlLocale(locale: Locale): string {
   return locale === 'fr' ? 'fr-FR' : 'en-GB'
 }
 
+/** Today: what's next and what needs me. Every course is in Courses, notifications in Inbox. */
 export default async function DashboardPage({ searchParams }: PageProps<'/dashboard'>) {
   const user = await getSessionUser()
   if (!user) return null
@@ -56,66 +63,70 @@ export default async function DashboardPage({ searchParams }: PageProps<'/dashbo
     ) : null
   const rawLocale = await getLocale()
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE
-  const pending = isVerificationPending(user)
   const isLecturer = user.role === 'lecturer'
-  const now = new Date()
-  const today = localDateOf(clockNow(), config.timeZone)
+  const now = clockNow()
+  const today = localDateOf(now, config.timeZone)
 
   const header = (
     <PageHeader
-      eyebrow={
-        isLecturer
-          ? new Intl.DateTimeFormat(intlLocale(locale), {
-              weekday: 'long',
-              day: 'numeric',
-              month: 'long',
-              timeZone: config.timeZone,
-            }).format(now)
-          : t('studentEyebrow')
-      }
+      eyebrow={new Intl.DateTimeFormat(intlLocale(locale), {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        timeZone: config.timeZone,
+      }).format(now)}
       title={t('greeting', { name: firstName(user.name) })}
-      // Unverified users get the layout's banner instead of create/join actions.
-      actions={pending ? undefined : isLecturer ? <LecturerActions /> : <StudentActions />}
     />
   )
-  if (pending) return header
+  // Unverified users get the layout's banner and nothing else.
+  if (isVerificationPending(user)) return header
   const setupDismissed = (await cookies()).get(SETUP_DISMISSED_COOKIE)?.value === '1'
 
   const data = await loadPage(async (ctx) => {
-    const [classes, courses, openCheckIns, dueSoon, week, setup] = await Promise.all([
+    const [classes, courses, week, openCheckIns, dueSoon, setup] = await Promise.all([
       listMyClasses(ctx),
       isLecturer ? listLecturerCourses(ctx) : listStudentCourses(ctx),
-      // A failing check-in list must not take the whole dashboard down: show it without.
+      // Every section but the course list is best effort: if it fails, the page shows without it.
+      orEmptyOnError('this week', () => (isLecturer ? lecturerWeek : studentWeek)(ctx, weekStartOf(today))),
       isLecturer ? [] : orEmptyOnError('open check-ins', () => listOpenCheckIns(ctx)),
       isLecturer ? [] : orEmptyOnError('assignments due soon', () => listMyAssignments(ctx, { dueWithinDays: 7 })),
-      // Best effort too: a failing timetable query leaves the section out.
-      isLecturer ? [] : orEmptyOnError('this week', () => studentWeek(ctx, weekStartOf(today))),
-      // The first-run checklist is a nicety too: skipped once hidden, left out if it fails.
       setupDismissed ? [] : orEmptyOnError('setup checklist', async () => [await getOnboardingStatus(ctx)]),
     ])
-    // Lecturers see last session's turnout per course. If it fails, the cards simply show none.
-    const grids = isLecturer
-      ? await orEmptyOnError('course attendance', () =>
-          Promise.all(courses.map(async (c) => ({ courseId: c.id, ...(await getAttendanceGrid(ctx, c.id)) }))),
-        )
-      : []
-    return { classes, courses, openCheckIns: openCheckIns.map(toOpenCheckInView), grids, dueSoon, week, setup: setup[0] }
+    const [needs, grids] = isLecturer
+      ? await Promise.all([
+          orEmptyOnError('needs you', async () => [await needsYou(ctx, courses)]),
+          orEmptyOnError('course attendance', () =>
+            Promise.all(courses.map(async (c) => ({ courseId: c.id, ...(await getAttendanceGrid(ctx, c.id)) }))),
+          ),
+        ])
+      : [[], []]
+    const [results, delegateOf] = isLecturer
+      ? [[], []]
+      : await Promise.all([
+          orEmptyOnError('new results', () => newResults(ctx, courses)),
+          orEmptyOnError('delegate classes', () => myDelegateClassIds(ctx)),
+        ])
+    return {
+      classes,
+      courses,
+      week,
+      openCheckIns: openCheckIns.map(toOpenCheckInView),
+      dueSoon,
+      setup: setup[0],
+      needs: needs[0],
+      grids,
+      results,
+      delegateOf,
+    }
   })
   if (!data.ok) return <ErrorState code={data.code} />
-  const { classes, courses, grids } = data.data
-  const { schools, otherCourses } = groupDashboard(classes, courses)
-
-  const lastSessions = new Map(grids.map((g) => [g.courseId, lastSessionFigure(g.sessions, g.rows)]))
-  const likely = pickLikelyNow(
-    grids.flatMap((g) => g.sessions.map((s) => ({ courseId: g.courseId, createdAt: s.createdAt }))),
-    now,
-  )
-  const likelyCourse = likely && courses.find((c) => c.id === likely.courseId)
+  const { classes, courses, week, dueSoon, needs, grids, results, delegateOf } = data.data
+  const delegateClasses = classes.filter((c) => delegateOf.includes(c.id))
   // Shown until every step is done, so users who were already set up never see it.
   const setupStatus = data.data.setup
   const setup = setupStatus && !setupStatus.complete ? <SetupChecklist status={setupStatus} /> : null
 
-  if (schools.length === 0 && otherCourses.length === 0) {
+  if (courses.length === 0) {
     return (
       <>
         {header}
@@ -132,86 +143,118 @@ export default async function DashboardPage({ searchParams }: PageProps<'/dashbo
     )
   }
 
+  const studentCount = (course: CourseSummary) => classes.find((c) => c.id === course.classId)?.studentCount
+  const lastSessions = new Map(grids.map((g) => [g.courseId, lastSessionFigure(g.sessions, g.rows)]))
+
+  let next: React.ReactNode = null
+  if (isLecturer) {
+    const left = week.filter(
+      (r) => r.occurrence.date === today && r.badge !== 'cancelled' && r.badge !== 'missed' && r.occurrence.endsAt > now,
+    )
+    const course = left[0] && courses.find((c) => c.id === left[0].occurrence.courseId)
+    if (course) {
+      next = <UpNext row={left[0]} later={left[1]} course={course} studentCount={studentCount(course)} now={now} />
+    } else if (week.length === 0) {
+      // No class times this week: guess from last week's check-ins, as before the timetable.
+      const likely = pickLikelyNow(
+        grids.flatMap((g) => g.sessions.map((s) => ({ courseId: g.courseId, createdAt: s.createdAt }))),
+        now,
+      )
+      const likelyCourse = likely && courses.find((c) => c.id === likely.courseId)
+      if (likely && likelyCourse) {
+        next = (
+          <LikelyNow
+            course={likelyCourse}
+            studentCount={studentCount(likelyCourse)}
+            startedAt={likely.startedAt}
+            locale={locale}
+          />
+        )
+      }
+    }
+  }
+
   return (
     <>
       {header}
       {joinNotice}
       <NotificationsCard role={user.role} />
-      {setup}
       {!isLecturer && <OpenCheckIns initial={data.data.openCheckIns} />}
-      {!isLecturer && <ThisWeek rows={data.data.week} locale={locale} today={today} />}
-      {!isLecturer && <DueSoon items={data.data.dueSoon} locale={locale} now={now} />}
-      {likely && likelyCourse && (
-        <LikelyNow
-          course={likelyCourse}
-          studentCount={classes.find((c) => c.id === likelyCourse.classId)?.studentCount}
-          startedAt={likely.startedAt}
-          locale={locale}
-        />
-      )}
-      {schools.map((group) => (
-        <section key={group.schoolId} aria-labelledby={`school-${group.schoolId}`} className="flex flex-col gap-7">
-          <SectionHeading id={`school-${group.schoolId}`}>{group.schoolName}</SectionHeading>
-          {group.classes.map(({ cls, courses }) => (
-            <ClassBlock key={cls.id} cls={cls} courses={courses} isLecturer={isLecturer} lastSessions={lastSessions} />
-          ))}
-        </section>
-      ))}
-      {otherCourses.length > 0 && (
-        <section aria-labelledby="other-courses" className="flex flex-col gap-4">
-          <SectionHeading id="other-courses">{t('otherCourses')}</SectionHeading>
-          <p className="text-sm text-muted-foreground">{t('otherCoursesHint')}</p>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {otherCourses.map((course) => (
-              <li key={course.id}>
-                <CourseCard
-                  course={course}
-                  context={`${course.className} · ${course.schoolName}`}
-                  isLecturer={isLecturer}
-                  lastSession={lastSessions.get(course.id)}
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <div className="grid items-start gap-9 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="flex min-w-0 flex-col gap-8 empty:hidden">
+          {next}
+          {needs && <NeedsList items={needs} locale={locale} showCourse />}
+          {!isLecturer && (week.length > 0 || dueSoon.length > 0) && (
+            <section aria-labelledby="coming-up" className="flex flex-col gap-3.5">
+              <h2 id="coming-up" className="text-lg font-semibold">
+                {t('comingUp')}
+              </h2>
+              <ThisWeek rows={week} locale={locale} today={today} />
+              {dueSoon.length > 0 && <AssignmentRows items={dueSoon} locale={locale} now={now} showCourse />}
+            </section>
+          )}
+          {!isLecturer && <NewResults results={results} locale={locale} />}
+        </div>
+        <aside className="flex min-w-0 flex-col gap-8">
+          <YourCourses courses={courses} isLecturer={isLecturer} lastSessions={lastSessions} />
+          {delegateClasses.length > 0 && (
+            <Panel className="flex flex-col gap-1.5">
+              <h2 className="font-mono text-xs font-semibold tracking-[0.1em] text-muted-foreground uppercase">
+                {t('delegate.title')}
+              </h2>
+              <p className="text-[14.5px]">
+                {t('delegate.body', { classes: delegateClasses.map((c) => c.name).join(', ') })}
+              </p>
+            </Panel>
+          )}
+          {setup}
+        </aside>
+      </div>
     </>
   )
 }
 
-async function LecturerActions() {
+/** The lecturer's next class today, from the timetable. */
+async function UpNext({
+  row,
+  later,
+  course,
+  studentCount,
+  now,
+}: {
+  row: WeekRow
+  later: WeekRow | undefined
+  course: CourseSummary
+  studentCount: number | undefined
+  now: Date
+}) {
   const t = await getTranslations('dashboard')
+  const { occurrence: occ } = row
+  const start = formatTime(occ.startsAt, config.timeZone)
+  const end = formatTime(occ.endsAt, config.timeZone)
+  const meta = [
+    `${start}–${end}`,
+    occ.room,
+    course.className,
+    studentCount === undefined ? null : t('students', { count: studentCount }),
+  ].filter(Boolean)
   return (
-    <>
-      <Link href="/join" className={buttonVariants({ variant: 'outline' })}>
-        <KeyRound aria-hidden="true" data-icon="inline-start" />
-        {t('joinAsLecturer')}
-      </Link>
-      <Link href="/schools/new" className={buttonVariants({ variant: 'outline' })}>
-        {t('newSchool')}
-      </Link>
-      <Link href="/classes/new" data-tour="new-class" className={buttonVariants({ variant: 'outline' })}>
-        {t('newClass')}
-      </Link>
-      <Link href="/courses/new" data-tour="new-course" className={buttonVariants({ variant: 'contrast' })}>
-        <Plus aria-hidden="true" data-icon="inline-start" />
-        {t('newCourse')}
-      </Link>
-    </>
+    <NextCard
+      course={course}
+      eyebrow={occ.startsAt <= now ? t('upNext.now', { time: end }) : t('upNext.next', { time: start })}
+      meta={meta.join(' · ')}
+      later={
+        later &&
+        t('upNext.later', { course: later.courseTitle, time: formatTime(later.occurrence.startsAt, config.timeZone) })
+      }
+    >
+      {/* Moves on to the next class once this one ends. */}
+      <RefreshAt at={occ.endsAt.toISOString()} serverNow={now.toISOString()} />
+    </NextCard>
   )
 }
 
-async function StudentActions() {
-  const t = await getTranslations('dashboard')
-  return (
-    <Link href="/join" data-tour="join-class" className={buttonVariants()}>
-      <KeyRound aria-hidden="true" data-icon="inline-start" />
-      {t('joinClass')}
-    </Link>
-  )
-}
-
-/** The class this lecturer probably teaches now, guessed from last week (there is no timetable). */
+/** The class this lecturer probably teaches now, guessed from last week (no class times yet). */
 async function LikelyNow({
   course,
   studentCount,
@@ -227,138 +270,106 @@ async function LikelyNow({
   const weekday = new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'long', timeZone: config.timeZone }).format(
     startedAt,
   )
+  return (
+    <NextCard
+      course={course}
+      eyebrow={t('likelyNow', { weekday, time: formatSessionDate(startedAt, locale, config.timeZone, 'time') })}
+      meta={
+        studentCount === undefined
+          ? `${course.className} · ${course.schoolName}`
+          : t('likelyMeta', { className: course.className, schoolName: course.schoolName, count: studentCount })
+      }
+    />
+  )
+}
+
+async function NextCard({
+  course,
+  eyebrow,
+  meta,
+  later,
+  children,
+}: {
+  course: CourseSummary
+  eyebrow: string
+  meta: string
+  later?: string
+  children?: React.ReactNode
+}) {
+  const t = await getTranslations('dashboard')
   const courseHref = `/courses/${encodeURIComponent(course.id)}`
   return (
     <section
-      aria-labelledby="likely-now"
-      className="flex flex-wrap items-center justify-between gap-5 rounded-3xl border bg-card px-5 py-5 sm:gap-6 sm:px-8 sm:py-7"
+      aria-labelledby="up-next"
+      className="flex flex-col gap-3.5 rounded-[28px] border bg-card px-5 py-6 shadow-md sm:px-7"
     >
-      <div className="flex min-w-0 flex-col gap-2">
-        <Eyebrow>{t('likelyNow', { weekday, time: formatSessionDate(startedAt, locale, config.timeZone, 'time') })}</Eyebrow>
-        <h2 id="likely-now" className="text-2xl leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-3xl">
-          {course.title}
-        </h2>
-        <p className="text-muted-foreground">
-          {studentCount === undefined
-            ? `${course.className} · ${course.schoolName}`
-            : t('likelyMeta', { className: course.className, schoolName: course.schoolName, count: studentCount })}
-        </p>
-      </div>
-      {/* Phones: the check-in button first and full width, "Open course" under it. */}
-      <div className="flex w-full flex-col-reverse gap-1.5 sm:w-auto sm:flex-row sm:items-center sm:gap-2.5">
-        <Link href={courseHref} className={buttonVariants({ variant: 'ghost', size: 'lg' })}>
+      {children}
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 id="up-next" className="text-2xl leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-3xl">
+        {course.title}
+      </h2>
+      <p className="text-muted-foreground">{meta}</p>
+      {/* Phones: Start check-in first and full width, "Open course" under it. */}
+      <div className="mt-1 flex flex-col gap-2 sm:flex-row">
+        <Link
+          href={`${courseHref}/attendance#new-session`}
+          className={buttonVariants({ size: 'lg', className: 'h-12 px-6 text-base' })}
+        >
+          <ClipboardCheck aria-hidden="true" data-icon="inline-start" />
+          {t('startCheckIn')}
+        </Link>
+        <Link href={courseHref} className={buttonVariants({ variant: 'ghost', size: 'lg', className: 'h-12 px-6 text-base' })}>
           {t('openCourse')}
         </Link>
-        <Link href={`${courseHref}/attendance`} className={buttonVariants({ size: 'lg', className: 'h-12 px-6 text-base' })}>
-          {t('startCheckIn')}
-          <ArrowRight aria-hidden="true" data-icon="inline-end" />
-        </Link>
       </div>
+      {later && <p className="mt-1 border-t pt-3.5 text-sm text-muted-foreground">{later}</p>}
     </section>
   )
 }
 
-async function ClassBlock({
-  cls,
+async function YourCourses({
   courses,
   isLecturer,
   lastSessions,
 }: {
-  cls: ClassSummary
   courses: CourseSummary[]
   isLecturer: boolean
   lastSessions: Map<string, LastSession | null>
 }) {
   const t = await getTranslations('dashboard')
   return (
-    <div className="flex flex-col gap-3.5">
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h3 className="text-lg font-semibold">
-          <Link href={`/classes/${encodeURIComponent(cls.id)}`} className="outline-none hover:text-primary focus-visible:underline">
-            {cls.name}
-          </Link>
-        </h3>
-        <span className="font-mono text-xs tracking-[0.06em] text-muted-foreground uppercase">
-          {t('classMeta', { year: cls.academicYear, count: cls.studentCount })}
-        </span>
+    <section aria-labelledby="your-courses" className="flex flex-col gap-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="your-courses" className="text-lg font-semibold">
+          {t('yourCourses')}
+        </h2>
+        <Link href="/courses" className="group inline-flex items-center gap-1 font-medium text-primary hover:underline">
+          {t('allCourses')}
+          <ArrowRight
+            aria-hidden="true"
+            className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+          />
+        </Link>
       </div>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {courses.map((course) => (
-          <li key={course.id}>
-            <CourseCard course={course} isLecturer={isLecturer} lastSession={lastSessions.get(course.id)} />
-          </li>
-        ))}
-        {isLecturer && (
-          <li>
-            <Link
-              href={`/courses/new?classId=${encodeURIComponent(cls.id)}`}
-              className={cn(
-                'flex h-full items-center justify-center gap-2 rounded-2xl border border-dashed border-input px-5 py-4 text-center font-medium text-muted-foreground outline-none transition-colors duration-150 hover:border-muted-foreground hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50',
-                // The class's only tile: as tall as a course card, so the empty class still reads as a row.
-                courses.length === 0 ? 'min-h-36 flex-col' : 'min-h-14',
-              )}
-            >
-              <Plus aria-hidden="true" className="size-5" />
-              {t('addCourse')}
-            </Link>
-          </li>
-        )}
-      </ul>
-      {!isLecturer && courses.length === 0 && <p className="text-sm text-muted-foreground">{t('noCourses')}</p>}
-    </div>
-  )
-}
-
-/**
- * A course tile. Lecturers see the last session's turnout in big figures; students see who
- * teaches it. `context` (class · school) is shown for courses outside my own classes.
- */
-async function CourseCard({
-  course,
-  isLecturer,
-  lastSession,
-  context,
-}: {
-  course: CourseSummary
-  isLecturer: boolean
-  lastSession?: LastSession | null
-  context?: string
-}) {
-  const t = await getTranslations('dashboard')
-  const meta = [course.code, t('semester', { n: course.semester })].filter(Boolean).join(' · ')
-  return (
-    <Link
-      href={`/courses/${encodeURIComponent(course.id)}`}
-      data-tour="course-card"
-      className="group flex h-full min-h-36 flex-col gap-1 rounded-2xl border bg-card px-5 py-4 outline-none transition-colors duration-150 hover:border-input focus-visible:ring-3 focus-visible:ring-ring/50"
-    >
-      <span className="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase">{meta}</span>
-      <span className="text-lg leading-snug font-semibold text-pretty">{course.title}</span>
-      {context && <span className="text-sm break-words text-muted-foreground">{context}</span>}
-      <span className="mt-auto flex items-end justify-between gap-2 border-t border-accent pt-3.5">
-        {isLecturer ? (
-          lastSession ? (
-            <span className="flex flex-col">
-              <span className="font-display text-3xl leading-none tabular-nums">
-                {lastSession.attended}
-                <span className="text-muted-foreground"> / {lastSession.total}</span>
-              </span>
-              <span className="text-[13px] text-muted-foreground">{t('lastSession')}</span>
-            </span>
-          ) : (
-            <span className="text-sm text-muted-foreground">{t('noSessions')}</span>
+      <Rows>
+        {courses.map((course) => {
+          const last = lastSessions.get(course.id)
+          return (
+            <RowLink
+              key={course.id}
+              href={`/courses/${encodeURIComponent(course.id)}`}
+              tour="course-card"
+              title={course.title}
+              meta={isLecturer ? course.className : t('taughtBy', { name: course.lecturerName })}
+              side={
+                isLecturer && last ? (
+                  <RowFigure value={last.attended} total={last.total} caption={t('lastTime')} />
+                ) : undefined
+              }
+            />
           )
-        ) : (
-          <span className="text-sm text-muted-foreground">{t('taughtBy', { name: course.lecturerName })}</span>
-        )}
-        <ArrowRight
-          aria-hidden="true"
-          className={cn(
-            'size-4 shrink-0 text-muted-foreground transition-[color,transform] duration-150 ease-out group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none',
-            isLecturer && 'mb-1',
-          )}
-        />
-      </span>
-    </Link>
+        })}
+      </Rows>
+    </section>
   )
 }

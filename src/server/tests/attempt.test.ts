@@ -970,6 +970,7 @@ describe('taking a test (student services)', () => {
       state: 'not_started',
       myStatus: 'not_joined',
       result: null,
+      resultAt: null,
       review: 'waiting_results',
       isCatchUp: false,
       practice: false,

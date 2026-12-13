@@ -10,6 +10,7 @@ import {
   readLiveCode,
   signUp,
   submitCode,
+  switchToFrench,
   tomorrowAt8,
   typeInEditor,
   userPages,
@@ -230,11 +231,11 @@ test('continuous assessment: settings, participation, ranked table, export and s
     })
 
     // ---- 4. Lecturer: the CA page and its settings -------------------------------------------
-    await test.step('the course page links to the CA; the settings refuse 10 / 10 / 5 for 30', async () => {
+    await test.step('the Marks tab opens the CA; the settings refuse 10 / 10 / 5 for 30', async () => {
       await lecturer.goto(courseUrl)
-      await lecturer.getByRole('link', { name: 'CA', exact: true }).click()
+      await lecturer.getByRole('link', { name: 'Marks', exact: true }).click()
       await expect(lecturer).toHaveURL(/\/courses\/[^/]+\/performance$/)
-      await expect(lecturer.getByRole('heading', { name: 'CA', exact: true, level: 1 })).toBeVisible()
+      await expect(lecturer.getByRole('heading', { name: 'CA', exact: true, level: 2 })).toBeVisible()
       await expectNoHorizontalScroll(lecturer)
 
       await lecturer.getByLabel('CA total', { exact: true }).fill('30')
@@ -353,9 +354,7 @@ test('continuous assessment: settings, participation, ranked table, export and s
 
     // ---- 8. Student view, in French; Bob is refused the export ---------------------------------
     await test.step('Alice (French) sees her total 22,5 and "Présence" 7,5 / 10', async () => {
-      await alice.goto('/dashboard')
-      await alice.getByRole('button', { name: 'FR', exact: true }).click()
-      await expect(alice.locator('html')).toHaveAttribute('lang', 'fr')
+      await switchToFrench(alice)
 
       await alice.goto(courseUrl)
       const mine = alice.getByRole('region', { name: 'Mon CC', exact: true })
