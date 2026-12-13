@@ -59,7 +59,7 @@ export async function unreadCount(ctx: Ctx): Promise<number> {
 /** My items, newest first, `limit` at a time; `before` continues after the last one shown. */
 export async function listNotifications(
   ctx: Ctx,
-  opts: { limit?: number; before?: Date } = {},
+  opts: { limit?: number; before?: Date; unreadOnly?: boolean } = {},
 ): Promise<{ items: InboxItem[]; more: boolean }> {
   const limit = Math.min(Math.max(1, Math.floor(opts.limit ?? DEFAULT_LIMIT)), MAX_LIMIT)
   const before = opts.before && !Number.isNaN(opts.before.getTime()) ? opts.before : undefined
@@ -67,7 +67,11 @@ export async function listNotifications(
     .select()
     .from(notification)
     .where(
-      and(eq(notification.userId, ctx.user.id), before ? lt(notification.updatedAt, before) : undefined),
+      and(
+        eq(notification.userId, ctx.user.id),
+        before ? lt(notification.updatedAt, before) : undefined,
+        opts.unreadOnly ? isNull(notification.readAt) : undefined,
+      ),
     )
     .orderBy(desc(notification.updatedAt), desc(notification.id))
     .limit(limit + 1)
