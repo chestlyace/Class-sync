@@ -4759,6 +4759,22 @@
     "grouped": {
       "notesAdded": "New notes were added.",
       "topicReleased": "New revision topics were released."
+    },
+    "filter": {
+      "label": "Show",
+      "all": "All",
+      "unread": "Unread"
+    },
+    "groups": {
+      "today": "Today",
+      "week": "This week",
+      "earlier": "Earlier"
+    },
+    "newBadge": "New",
+    "upToDate": {
+      "title": "You're up to date",
+      "body": "New marks, assignments and class changes show up here.",
+      "showAll": "Show all"
     }
   }
 }

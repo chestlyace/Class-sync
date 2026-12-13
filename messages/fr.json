@@ -4759,6 +4759,22 @@
     "grouped": {
       "notesAdded": "De nouvelles notes de cours ont été ajoutées.",
       "topicReleased": "De nouveaux sujets de révision ont été publiés."
+    },
+    "filter": {
+      "label": "Afficher",
+      "all": "Tout",
+      "unread": "Non lus"
+    },
+    "groups": {
+      "today": "Aujourd'hui",
+      "week": "Cette semaine",
+      "earlier": "Plus tôt"
+    },
+    "newBadge": "Nouveau",
+    "upToDate": {
+      "title": "Vous êtes à jour",
+      "body": "Les nouvelles notes, les devoirs et les changements de cours apparaissent ici.",
+      "showAll": "Tout afficher"
     }
   }
 }

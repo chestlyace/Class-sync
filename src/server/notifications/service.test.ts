@@ -98,6 +98,16 @@ describe('inbox service', () => {
     expect(await markAllRead(me)).toBe(0)
   })
 
+  it('lists only unread items when asked', async () => {
+    const me = ctxFor(db, await makeUser(db, { role: 'student' }))
+    await write(me.user.id, 'assignmentPublished', hours(3))
+    const { items } = await listNotifications(me)
+    await markRead(me, items[0].id)
+    const unread = await listNotifications(me, { unreadOnly: true })
+    expect(unread.items.map((i) => i.id)).toEqual([items[1].id, items[2].id])
+    expect(unread.items.every((i) => i.unread)).toBe(true)
+  })
+
   it('pages with limit and before', async () => {
     const me = ctxFor(db, await makeUser(db, { role: 'student' }))
     await write(me.user.id, 'assignmentPublished', hours(25))

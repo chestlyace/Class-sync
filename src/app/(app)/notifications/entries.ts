@@ -8,6 +8,7 @@ import type { InboxItem } from '@/server/notifications/service'
 export function toEntries(items: InboxItem[], locale: Locale, now: Date = new Date()): InboxEntry[] {
   return items.map((item) => ({
     id: item.id,
+    kind: item.kind,
     title: item.title,
     body: item.body,
     url: item.url,
