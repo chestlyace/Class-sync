@@ -37,7 +37,7 @@ export async function AppNav({ user, unread }: { user: SessionUser; unread: numb
             </span>
           )}
           <BackLink />
-          <TopPlaces role={user.role} unread={unread} />
+          <TopPlaces unread={unread} />
           <span aria-hidden="true" className="mx-1.5 hidden h-5.5 w-px bg-border md:block" />
           <div className="flex items-center gap-1.5">
             <Search role={user.role} />
@@ -57,7 +57,7 @@ export async function AppNav({ user, unread }: { user: SessionUser; unread: numb
           </div>
         </nav>
       </header>
-      <BottomPlaces role={user.role} unread={unread} label={t('main')} />
+      <BottomPlaces unread={unread} label={t('main')} />
     </>
   )
 }
