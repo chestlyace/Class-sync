@@ -12,6 +12,8 @@ import {
   visitPage,
 } from '@/lib/navigation-history'
 
+const COURSE_PAGE = /^\/courses\/(?!new(?:\/|$))[^/]+/
+
 function subscribe(onChange: () => void): () => void {
   window.addEventListener(PAGE_HISTORY_EVENT, onChange)
   return () => window.removeEventListener(PAGE_HISTORY_EVENT, onChange)
@@ -46,6 +48,8 @@ export function BackLink({ fallback = '/dashboard' }: { fallback?: string }) {
     window.dispatchEvent(new Event(PAGE_HISTORY_EVENT))
   }, [pathname])
 
+  // A course page has its own breadcrumb. Still mounted there, so the history above keeps recording.
+  if (COURSE_PAGE.test(pathname)) return null
   return (
     <Link
       href={previous ?? fallback}

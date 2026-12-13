@@ -1,13 +1,14 @@
-import { ArrowLeft, ChevronRight, CornerDownRight, Info, Plus } from 'lucide-react'
+import { ChevronRight, CornerDownRight, Info, Plus } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import Link from 'next/link'
 import { ErrorState } from '@/components/error-state'
-import { PageHeader, SectionHeading } from '@/components/page-header'
+import { SectionHeading } from '@/components/page-header'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import { DEFAULT_LOCALE, isLocale, type Locale } from '@/i18n/locale'
 import { formatDecimal } from '@/lib/number-format'
 import { cn } from '@/lib/utils'
+import { getSessionUser } from '@/server/auth/session'
 import { config } from '@/server/core/config'
 import { getCourse, type CourseSummary } from '@/server/courses/service'
 import { getCaSettings } from '@/server/performance/inputs'
@@ -15,6 +16,8 @@ import { listCourseTests, type TestSummary } from '@/server/tests/authoring'
 import { loadPage } from '../../../load-page'
 import { formatSessionDate } from '../../attendance-format'
 import { CatchUpAudience, TestStatePill } from '../../test-state'
+import { TabHeading } from '../tab-heading'
+import { MyTests } from '../my-tests'
 
 export async function generateMetadata() {
   const t = await getTranslations('tests.lecturer')
@@ -23,6 +26,8 @@ export async function generateMetadata() {
 
 export default async function TestListPage({ params }: PageProps<'/courses/[courseId]/tests'>) {
   const { courseId } = await params
+  // Students see their own side of this tab.
+  if ((await getSessionUser())?.role === 'student') return <MyTests courseId={courseId} />
   const t = await getTranslations('tests.lecturer')
   const rawLocale = await getLocale()
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE
@@ -37,21 +42,13 @@ export default async function TestListPage({ params }: PageProps<'/courses/[cour
 
   return (
     <>
-      <PageHeader
-        eyebrow={course.code ? `${t('eyebrow')} · ${course.code}` : t('eyebrow')}
+      <TabHeading
         title={t('listTitle')}
-        description={`${course.title} · ${course.className}`}
         actions={
-          <>
-            <Link href={`${courseHref}/tests/new`} data-tour="new-test" className={buttonVariants({ variant: 'default' })}>
-              <Plus aria-hidden="true" data-icon="inline-start" />
-              {t('new')}
-            </Link>
-            <Link href={courseHref} className={buttonVariants({ variant: 'outline' })}>
-              <ArrowLeft aria-hidden="true" data-icon="inline-start" />
-              {course.title}
-            </Link>
-          </>
+          <Link href={`${courseHref}/tests/new`} data-tour="new-test" className={buttonVariants({ variant: 'default' })}>
+            <Plus aria-hidden="true" data-icon="inline-start" />
+            {t('new')}
+          </Link>
         }
       />
 

@@ -230,11 +230,11 @@ test('continuous assessment: settings, participation, ranked table, export and s
     })
 
     // ---- 4. Lecturer: the CA page and its settings -------------------------------------------
-    await test.step('the course page links to the CA; the settings refuse 10 / 10 / 5 for 30', async () => {
+    await test.step('the Marks tab opens the CA; the settings refuse 10 / 10 / 5 for 30', async () => {
       await lecturer.goto(courseUrl)
-      await lecturer.getByRole('link', { name: 'CA', exact: true }).click()
+      await lecturer.getByRole('link', { name: 'Marks', exact: true }).click()
       await expect(lecturer).toHaveURL(/\/courses\/[^/]+\/performance$/)
-      await expect(lecturer.getByRole('heading', { name: 'CA', exact: true, level: 1 })).toBeVisible()
+      await expect(lecturer.getByRole('heading', { name: 'CA', exact: true, level: 2 })).toBeVisible()
       await expectNoHorizontalScroll(lecturer)
 
       await lecturer.getByLabel('CA total', { exact: true }).fill('30')

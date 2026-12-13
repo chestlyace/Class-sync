@@ -106,7 +106,7 @@ export const GUIDES: readonly Guide[] = [
     role: 'lecturer',
     steps: [
       pickCourse,
-      { id: 'openCa', route: 'course', target: tour('course-ca'), action: 'open' },
+      { id: 'openCa', route: 'course', target: tour('course-tab-marks'), action: 'open' },
       { id: 'settings', route: 'courseCa', target: tour('ca-settings') },
       { id: 'table', route: 'courseCa', target: tour('ca-table') },
       { id: 'participation', route: 'courseCa', target: tour('ca-participation') },
@@ -118,7 +118,7 @@ export const GUIDES: readonly Guide[] = [
     role: 'lecturer',
     steps: [
       pickCourse,
-      { id: 'openTests', route: 'course', target: tour('course-tests'), action: 'open' },
+      { id: 'openTests', route: 'course', target: tour('course-tab-tests'), action: 'open' },
       { id: 'newTest', route: 'courseTests', target: tour('new-test'), action: 'open' },
       { id: 'questions', route: 'courseTestNew', target: '#test-title' },
       { id: 'weight', route: 'courseTestNew', target: '#test-weight' },
@@ -132,7 +132,7 @@ export const GUIDES: readonly Guide[] = [
     role: 'lecturer',
     steps: [
       pickCourse,
-      { id: 'openAssignments', route: 'course', target: tour('course-assignments'), action: 'open' },
+      { id: 'openAssignments', route: 'course', target: tour('course-tab-assignments'), action: 'open' },
       { id: 'newAssignment', route: 'courseAssignments', target: tour('new-assignment'), action: 'open' },
       { id: 'form', route: 'courseAssignmentNew', target: 'main form' },
       // Saving the draft opens the assignment's edit page: this step follows there.
@@ -147,10 +147,10 @@ export const GUIDES: readonly Guide[] = [
       { id: 'hello', route: 'course' },
       { id: 'attendance', route: 'course', target: tour('course-attendance') },
       { id: 'timetable', route: 'course', target: tour('course-timetable') },
-      { id: 'work', route: 'course', target: tour('course-tests') },
-      { id: 'notes', route: 'course', target: tour('course-notes') },
-      { id: 'ca', route: 'course', target: tour('course-ca') },
-      { id: 'roster', route: 'course', target: tour('course-roster') },
+      { id: 'work', route: 'course', target: tour('course-tab-tests') },
+      { id: 'notes', route: 'course', target: tour('course-tab-notes') },
+      { id: 'ca', route: 'course', target: tour('course-tab-marks') },
+      { id: 'roster', route: 'course', target: tour('course-tab-students') },
     ],
   },
 

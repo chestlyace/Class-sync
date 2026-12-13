@@ -366,7 +366,6 @@
       "eyebrow": "Course",
       "semester": "Semester {n}",
       "lecturer": "Lecturer: {name}",
-      "openClass": "Open class",
       "roster": "Roster",
       "rosterCount": "{count, plural, one {# student} other {# students}}",
       "rosterEmpty": "No students on this course yet.",
@@ -381,7 +380,7 @@
       "restore": "Restore",
       "restoreLabel": "Put {name} back on this course",
       "includeTitle": "Add a student from this school",
-      "includeHint": "Search the school's students by name or matricule. Students of this class are managed in the roster above.",
+      "includeHint": "Search the school's students by name or matricule. Students of this class are managed in the list above.",
       "include": "Add",
       "includeLabel": "Add {name} to this course",
       "studentNext": "Assignments for this course will appear here.",
@@ -394,7 +393,6 @@
       "includeResults": "Matching students"
     },
     "settings": {
-      "link": "Settings",
       "eyebrow": "Course settings",
       "description": "Fix the title, code or semester. Changes show for you and your students straight away.",
       "editTitle": "Course details",
@@ -405,12 +403,42 @@
       "delete": "Delete course",
       "deleting": "Deleting…",
       "classroom": "Classroom",
-      "classroomCreated": "Created {date}"
+      "classroomCreated": "Created {date}",
+      "classTimesHint": "When the class meets each week. Students see them in their schedule, and reminders go out before each class."
     },
     "index": {
       "lecturer": "Your classes and their courses, by school.",
       "student": "The courses of your class.",
       "copyCode": "Copy the student code for {name}"
+    },
+    "frame": {
+      "breadcrumb": "Breadcrumb",
+      "semester": "Semester {n}",
+      "students": "{count, plural, one {# student} other {# students}}",
+      "delegate": "you are a delegate",
+      "takeAttendance": "Take attendance",
+      "tabs": {
+        "overview": "Overview",
+        "attendance": "Attendance",
+        "tests": "Tests",
+        "assignments": "Assignments",
+        "notes": "Notes",
+        "marks": "Marks",
+        "students": "Students",
+        "settings": "Settings"
+      }
+    },
+    "overview": {
+      "create": "Create",
+      "newTest": "New test",
+      "newTestHint": "Multiple choice or written, run in class",
+      "newAssignment": "New assignment",
+      "newAssignmentHint": "Students hand in files or text",
+      "addNotes": "Add notes",
+      "addNotesHint": "Write, or upload slides and PDFs",
+      "classTimes": "Class times",
+      "noClassTimes": "No class times yet.",
+      "editClassTimes": "Edit class times"
     }
   },
   "errors": {
@@ -1010,7 +1038,6 @@
       }
     },
     "lecturer": {
-      "courseLink": "Attendance",
       "eyebrow": "Attendance",
       "gridTitle": "Attendance",
       "newSession": "New session",
@@ -1120,7 +1147,6 @@
   },
   "assignments": {
     "lecturer": {
-      "courseLink": "Assignments",
       "eyebrow": "Assignment",
       "listTitle": "Assignments",
       "count": "{count, plural, one {# assignment} other {# assignments}}",
@@ -1422,7 +1448,6 @@
       "notApplicableGroup": "{name} not applicable"
     },
     "lecturer": {
-      "courseLink": "CA",
       "participationLink": "Participation",
       "eyebrow": "Continuous assessment",
       "title": "CA",
@@ -1612,7 +1637,8 @@
           "group": "Weighted average of the tests you put in this CA.",
           "groupBest": "Only each student's best {count, plural, one {test} other {# tests}} in this CA {count, plural, one {counts} other {count}}."
         }
-      }
+      },
+      "views": "Marks views"
     },
     "student": {
       "title": "My CA",
@@ -1650,7 +1676,6 @@
   },
   "tests": {
     "lecturer": {
-      "courseLink": "Tests",
       "eyebrow": "Tests",
       "listTitle": "Tests",
       "count": "{count, plural, one {# test} other {# tests}}",
@@ -2194,7 +2219,6 @@
   },
   "notes": {
     "lecturer": {
-      "courseLink": "Notes",
       "breadcrumb": "Notes",
       "title": "Notes and resources",
       "description": "Notes, files and links for this course, by topic. Students see a topic once it is shown to them.",
@@ -2338,7 +2362,6 @@
     "student": {
       "eyebrow": "Notes",
       "title": "Notes",
-      "back": "Back to {course}",
       "searchLabel": "Search this course's notes",
       "searchPlaceholder": "Search this course's notes",
       "searchButton": "Search",
@@ -3408,7 +3431,6 @@
       "saving": "Saving…"
     },
     "timetable": {
-      "courseLink": "Timetable",
       "eyebrow": "Timetable",
       "title": "Timetable",
       "slotsTitle": "Weekly classes",
@@ -3572,7 +3594,7 @@
           },
           "courseReady": {
             "title": "Your course is ready",
-            "body": "From here you take attendance, set the timetable, give tests and assignments, share notes and follow the CA. Help has a guide for each."
+            "body": "Each course has the same tabs: attendance, tests, assignments, notes and marks, with students and settings for you. Help has a guide for each."
           }
         }
       },
@@ -3585,8 +3607,8 @@
             "body": "Open the course you are teaching: the guide carries on there. No course yet? Create one first with the guide “Create a class and a course”."
           },
           "openAttendance": {
-            "title": "Open Attendance",
-            "body": "Each course has its own attendance."
+            "title": "Start check-in",
+            "body": "Each course has its own attendance. This button opens it, on any tab of the course."
           },
           "startSession": {
             "title": "Start a session",
@@ -3611,7 +3633,7 @@
             "body": "Open the course whose CA you want to set up: the guide carries on there. No course yet? Create one first with the guide “Create a class and a course”."
           },
           "openCa": {
-            "title": "Open the CA",
+            "title": "Open Marks",
             "body": "The continuous assessment of this course is worked out here, from everything students do in it."
           },
           "settings": {
@@ -3624,7 +3646,7 @@
           },
           "participation": {
             "title": "Participation",
-            "body": "During class, tap +1 or −1 for a student who takes part. Their net taps give the participation points."
+            "body": "Switch to Participation during class, and tap +1 or −1 for a student who takes part. Their net taps give the participation points."
           },
           "export": {
             "title": "Export",
@@ -3641,7 +3663,7 @@
             "body": "Open the course the test is for: the guide carries on there. No course yet? Create one first with the guide “Create a class and a course”."
           },
           "openTests": {
-            "title": "Open Tests",
+            "title": "Open the Tests tab",
             "body": "A course's tests are all here."
           },
           "newTest": {
@@ -3680,7 +3702,7 @@
             "body": "Open the course the assignment is for: the guide carries on there. No course yet? Create one first with the guide “Create a class and a course”."
           },
           "openAssignments": {
-            "title": "Open Assignments",
+            "title": "Open the Assignments tab",
             "body": "A course's assignments are all here."
           },
           "newAssignment": {
@@ -3703,15 +3725,15 @@
         "steps": {
           "hello": {
             "title": "Your course",
-            "body": "Everything you do with this class for this course starts from this page. Here is what each button does."
+            "body": "Everything you do with this class for this course starts here. The tabs are the same for you and your students; here is what they hold."
           },
           "attendance": {
-            "title": "Attendance",
+            "title": "Start check-in",
             "body": "Start a session when class begins and show the check-in code."
           },
           "timetable": {
-            "title": "Timetable",
-            "body": "Set the weekly times of this course. They appear in your Schedule and on your students' dashboards."
+            "title": "Class times",
+            "body": "The weekly times of this course. They appear in your Schedule and on your students' dashboards. Change them in Settings."
           },
           "work": {
             "title": "Tests and assignments",
@@ -3722,8 +3744,8 @@
             "body": "Share course notes and files by topic. Students can also practise each topic."
           },
           "ca": {
-            "title": "CA",
-            "body": "The continuous assessment, worked out from attendance, assignments, participation and tests."
+            "title": "Marks",
+            "body": "The continuous assessment, worked out from attendance, assignments, participation and tests. Participation is a second view in this tab."
           },
           "roster": {
             "title": "Students",

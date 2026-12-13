@@ -1,8 +1,7 @@
-import { ArrowLeft, Download, ExternalLink, File, FileText, Search, SquareCheck, X } from 'lucide-react'
+import { Download, ExternalLink, File, FileText, Search, SquareCheck, X } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import Form from 'next/form'
 import Link from 'next/link'
-import { PageHeader } from '@/components/page-header'
 import { SearchSubmit } from '@/components/search-submit'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
@@ -12,6 +11,7 @@ import { formatFileSize } from '@/lib/file-size'
 import { cn } from '@/lib/utils'
 import type { FileInfo } from '@/server/files/service'
 import type { getCourseNotes, NoteItem } from '@/server/notes/read'
+import { TabHeading } from './[courseId]/tab-heading'
 
 const ROW =
   'flex min-h-14 items-center gap-3 px-4 py-3 outline-none hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 sm:px-5'
@@ -47,17 +47,7 @@ export async function StudentNotes({
 
   return (
     <>
-      <PageHeader
-        eyebrow={course.code ? `${t('eyebrow')} · ${course.code}` : t('eyebrow')}
-        title={t('title')}
-        description={course.title}
-        actions={
-          <Link href={courseHref} className={buttonVariants({ variant: 'outline', size: 'lg' })}>
-            <ArrowLeft aria-hidden="true" data-icon="inline-start" />
-            {t('back', { course: course.title })}
-          </Link>
-        }
-      />
+      <TabHeading title={t('title')} />
 
       <Form action={`${courseHref}/notes`} role="search" className="flex items-center gap-2">
         <div className="relative min-w-0 flex-1">
