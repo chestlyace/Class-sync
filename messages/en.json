@@ -706,7 +706,7 @@
     }
   },
   "settings": {
-    "title": "Profile and settings",
+    "title": "Account",
     "lecturer": "Lecturer",
     "student": "Student",
     "account": {
@@ -726,7 +726,8 @@
       "themeHint": "Light is easiest to read on a projector in a bright room. Auto follows your phone or computer.",
       "themeLight": "Light",
       "themeDark": "Dark",
-      "themeSystem": "Auto"
+      "themeSystem": "Auto",
+      "description": "The language Clasync speaks to you, and how it looks."
     },
     "notifications": {
       "title": "Notifications and app",
@@ -816,7 +817,8 @@
       "hint": "At least 8 characters. Your other devices will be signed out.",
       "submit": "Change password",
       "saving": "Changing…",
-      "changed": "Password changed."
+      "changed": "Password changed.",
+      "description": "The password you sign in with by email."
     },
     "ai": {
       "title": "AI assistants",
@@ -945,6 +947,22 @@
     "guides": {
       "title": "Guides",
       "description": "Short tours that point at the buttons you need. Start one at any time: it walks you through the real pages."
+    },
+    "nav": {
+      "label": "Account sections",
+      "profile": "Profile",
+      "appearance": "Language and theme",
+      "notifications": "Notifications",
+      "whatsapp": "WhatsApp",
+      "security": "Sign-in and security",
+      "schools": "Schools and classes",
+      "classes": "My classes",
+      "ai": "AI assistants",
+      "guides": "Guides"
+    },
+    "profile": {
+      "title": "Profile",
+      "description": "Your name shows on class lists and to the people you teach or learn with."
     }
   },
   "unsubscribe": {
@@ -961,7 +979,7 @@
       "title": "This link no longer works.",
       "body": "You can turn announcements on or off in Settings, after signing in."
     },
-    "settingsLink": "Open Settings"
+    "settingsLink": "Open notification settings"
   },
   "join": {
     "title": "Join a class",

@@ -10,6 +10,7 @@ import {
   readLiveCode,
   signUp,
   submitCode,
+  switchToFrench,
   tomorrowAt8,
   typeInEditor,
   userPages,
@@ -353,9 +354,7 @@ test('continuous assessment: settings, participation, ranked table, export and s
 
     // ---- 8. Student view, in French; Bob is refused the export ---------------------------------
     await test.step('Alice (French) sees her total 22,5 and "Présence" 7,5 / 10', async () => {
-      await alice.goto('/dashboard')
-      await alice.getByRole('button', { name: 'FR', exact: true }).click()
-      await expect(alice.locator('html')).toHaveAttribute('lang', 'fr')
+      await switchToFrench(alice)
 
       await alice.goto(courseUrl)
       const mine = alice.getByRole('region', { name: 'Mon CC', exact: true })

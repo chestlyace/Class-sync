@@ -41,7 +41,7 @@ export async function isMyDeviceAction(endpoint: string): Promise<ActionResult<b
 export async function removeDeviceAction(id: string): Promise<ActionResult<null>> {
   return toActionResult(async () => {
     await removeDevice(await getCtx(), id)
-    revalidatePath('/settings')
+    revalidatePath('/settings', 'layout')
     return null
   })
 }
@@ -51,7 +51,7 @@ export async function setClassRemindersAction(on: boolean): Promise<ActionResult
   return toActionResult(async () => {
     if (typeof on !== 'boolean') throw new AppError('VALIDATION', 'on must be a boolean')
     await setClassReminders(await getCtx(), on)
-    revalidatePath('/settings')
+    revalidatePath('/settings', 'layout')
     return null
   })
 }
@@ -66,7 +66,7 @@ export async function sendTestPushAction(): Promise<ActionResult<{ sent: number 
     const { limited, retryAfter } = await hitRateLimit(ctx.db, `push-test:${ctx.user.id}`, TEST_PUSH_RULE)
     if (limited) throw new AppError('CONFLICT', 'Too many test notifications', { reason: 'rate_limited', retryAfter })
     const { sent } = await sendPush(
-      [{ userId: ctx.user.id, payload: pushPayload('test', ctx.user.locale, { url: '/settings', tag: 'test' }) }],
+      [{ userId: ctx.user.id, payload: pushPayload('test', ctx.user.locale, { url: '/settings/notifications', tag: 'test' }) }],
       ctx.db,
     )
     return { sent }

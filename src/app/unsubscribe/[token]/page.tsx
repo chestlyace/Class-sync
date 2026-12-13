@@ -47,7 +47,7 @@ async function UnknownLink() {
       <p className="font-semibold">{t('unknown.title')}</p>
       <p className="text-muted-foreground">{t('unknown.body')}</p>
       <div>
-        <Link href="/settings" className={buttonVariants({ variant: 'outline' })}>
+        <Link href="/settings/notifications" className={buttonVariants({ variant: 'outline' })}>
           {t('settingsLink')}
         </Link>
       </div>

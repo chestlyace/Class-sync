@@ -47,6 +47,13 @@ export async function signUp(
   await expect(page).toHaveURL(/\/dashboard$/)
 }
 
+/** Signed-in user: switches the app to French in Account → Language and theme. */
+export async function switchToFrench(page: Page) {
+  await page.goto('/settings/appearance')
+  await page.getByRole('radio', { name: 'Français' }).check()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+}
+
 /** The project's device settings (desktop or 360 px phone), applied to every user's context. */
 export type Device = {
   baseURL: string | undefined

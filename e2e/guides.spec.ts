@@ -54,7 +54,7 @@ test('welcome tour, then the class-and-course guide from Settings', async ({
     await test.step('Settings lists the guides and starts one, which follows the user to the next page', async () => {
       // No Help button in the nav any more.
       await expect(page.getByRole('button', { name: 'Help and guides' })).toHaveCount(0)
-      await page.goto('/settings')
+      await page.goto('/settings/guides')
       const guides = page.getByRole('region', { name: 'Guides' })
       await expect(guides.getByRole('button', { name: /Take attendance/ })).toBeVisible()
       await expect(guides.getByRole('button', { name: /Welcome tour.*Replay/ })).toBeVisible()

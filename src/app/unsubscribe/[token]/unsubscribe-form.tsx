@@ -75,7 +75,7 @@ function SettingsLink() {
   const t = useTranslations('unsubscribe')
   return (
     <div>
-      <Link href="/settings" className={buttonVariants({ variant: 'outline' })}>
+      <Link href="/settings/notifications" className={buttonVariants({ variant: 'outline' })}>
         {t('settingsLink')}
       </Link>
     </div>

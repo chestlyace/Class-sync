@@ -284,9 +284,9 @@ export function GoogleSignInMethod({
     try {
       const { error: authError } = await authClient.linkSocial({
         provider: 'google',
-        callbackURL: '/settings#sign-in-methods',
-        // Better Auth appends `?error=…`, so no fragment here.
-        errorCallbackURL: '/settings',
+        callbackURL: '/settings/security',
+        // Better Auth appends `?error=…`.
+        errorCallbackURL: '/settings/security',
       })
       if (authError) {
         setMessage(tRoot(authErrorKey(authError.code, authError.status)))

@@ -706,7 +706,7 @@
     }
   },
   "settings": {
-    "title": "Profil et paramètres",
+    "title": "Compte",
     "lecturer": "Enseignant",
     "student": "Étudiant",
     "account": {
@@ -726,7 +726,8 @@
       "themeHint": "Le thème clair se lit le mieux sur un projecteur, dans une salle éclairée. Auto suit votre téléphone ou votre ordinateur.",
       "themeLight": "Clair",
       "themeDark": "Sombre",
-      "themeSystem": "Auto"
+      "themeSystem": "Auto",
+      "description": "La langue dans laquelle Clasync vous parle, et son apparence."
     },
     "notifications": {
       "title": "Notifications et application",
@@ -816,7 +817,8 @@
       "hint": "Au moins 8 caractères. Vos autres appareils seront déconnectés.",
       "submit": "Changer le mot de passe",
       "saving": "Modification…",
-      "changed": "Mot de passe modifié."
+      "changed": "Mot de passe modifié.",
+      "description": "Le mot de passe pour vous connecter par e-mail."
     },
     "ai": {
       "title": "Assistants IA",
@@ -945,6 +947,22 @@
     "guides": {
       "title": "Guides",
       "description": "De courtes visites qui vous montrent les boutons utiles. Lancez-en une à tout moment : elle vous accompagne dans les vraies pages."
+    },
+    "nav": {
+      "label": "Sections du compte",
+      "profile": "Profil",
+      "appearance": "Langue et thème",
+      "notifications": "Notifications",
+      "whatsapp": "WhatsApp",
+      "security": "Connexion et sécurité",
+      "schools": "Établissements et classes",
+      "classes": "Mes classes",
+      "ai": "Assistants IA",
+      "guides": "Guides"
+    },
+    "profile": {
+      "title": "Profil",
+      "description": "Votre nom apparaît sur les listes de classe et pour les personnes avec qui vous enseignez ou apprenez."
     }
   },
   "unsubscribe": {
@@ -961,7 +979,7 @@
       "title": "Ce lien ne fonctionne plus.",
       "body": "Vous pouvez activer ou désactiver les annonces dans les Paramètres, après vous être connecté."
     },
-    "settingsLink": "Ouvrir les Paramètres"
+    "settingsLink": "Ouvrir les réglages des notifications"
   },
   "join": {
     "title": "Rejoindre une classe",

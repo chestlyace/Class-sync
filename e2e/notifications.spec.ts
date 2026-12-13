@@ -34,7 +34,7 @@ test('settings shows the notifications section', async ({
     await permissionNotAskedYet(student)
     await signUp(student, { name: 'Ada Lovelace', email: `e2e-${run}-ns@example.test`, role: 'student' }, EN)
 
-    await student.goto('/settings')
+    await student.goto('/settings/notifications')
     const section = student.getByRole('region', { name: 'Notifications and app' })
     await expect(section).toBeVisible()
     const device = section.getByRole('region', { name: 'This device' })
@@ -83,7 +83,7 @@ test("first-open card's Not now sticks after reload", async ({
     await student.waitForLoadState('networkidle')
     await expect(student.getByTestId('first-open-card')).toHaveCount(0)
     // Settings stays available.
-    await student.goto('/settings')
+    await student.goto('/settings/notifications')
     await expect(student.getByRole('region', { name: 'Notifications and app' })).toBeVisible()
   } finally {
     await closeAll()
