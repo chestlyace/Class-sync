@@ -703,6 +703,16 @@
       "joined": "{count, plural, one {# étudiant l'a passé} other {# étudiants l'ont passé}}",
       "answer": "Ce cours a-t-il eu lieu ?",
       "answerAction": "Répondre"
+    },
+    "results": {
+      "title": "Nouveaux résultats",
+      "test": "Test",
+      "assignment": "Devoir",
+      "yourMark": "votre note"
+    },
+    "delegate": {
+      "title": "Vous êtes délégué de classe",
+      "body": "Vous pouvez faire l'appel pour tous les cours de {classes}. Cherchez Faire l'appel en haut d'un cours."
     }
   },
   "settings": {

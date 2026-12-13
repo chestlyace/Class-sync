@@ -13,6 +13,7 @@ import { firstName } from '@/lib/person-name'
 import { listOpenCheckIns } from '@/server/attendance/check-in'
 import { getAttendanceGrid } from '@/server/attendance/reports'
 import { getSessionUser } from '@/server/auth/session'
+import { myDelegateClassIds } from '@/server/classes/delegates'
 import { listMyClasses } from '@/server/classes/service'
 import { now as clockNow } from '@/server/core/clock'
 import { config } from '@/server/core/config'
@@ -23,6 +24,7 @@ import { getOnboardingStatus } from '@/server/onboarding/service'
 import { localDateOf, weekStartOf } from '@/server/lib/local-time'
 import { lecturerWeek, studentWeek, type WeekRow } from '@/server/schedule/views'
 import { needsYou } from '@/server/today/needs'
+import { newResults } from '@/server/today/results'
 import { toOpenCheckInView } from '../check-in/view'
 import { formatSessionDate } from '../courses/attendance-format'
 import { AssignmentRows } from '../courses/[courseId]/my-assignments'
@@ -30,6 +32,7 @@ import { loadPage } from '../load-page'
 import { formatTime } from '../schedule/schedule-format'
 import { lastSessionFigure, pickLikelyNow, type LastSession } from './attendance-summary'
 import { orEmptyOnError } from './fallback'
+import { NewResults } from './new-results'
 import { NeedsList } from './needs-list'
 import { NotificationsCard } from './notifications-card'
 import { OpenCheckIns } from './open-check-ins'
@@ -97,6 +100,12 @@ export default async function DashboardPage({ searchParams }: PageProps<'/dashbo
           ),
         ])
       : [[], []]
+    const [results, delegateOf] = isLecturer
+      ? [[], []]
+      : await Promise.all([
+          orEmptyOnError('new results', () => newResults(ctx, courses)),
+          orEmptyOnError('delegate classes', () => myDelegateClassIds(ctx)),
+        ])
     return {
       classes,
       courses,
@@ -106,10 +115,13 @@ export default async function DashboardPage({ searchParams }: PageProps<'/dashbo
       setup: setup[0],
       needs: needs[0],
       grids,
+      results,
+      delegateOf,
     }
   })
   if (!data.ok) return <ErrorState code={data.code} />
-  const { classes, courses, week, dueSoon, needs, grids } = data.data
+  const { classes, courses, week, dueSoon, needs, grids, results, delegateOf } = data.data
+  const delegateClasses = classes.filter((c) => delegateOf.includes(c.id))
   // Shown until every step is done, so users who were already set up never see it.
   const setupStatus = data.data.setup
   const setup = setupStatus && !setupStatus.complete ? <SetupChecklist status={setupStatus} /> : null
@@ -181,9 +193,20 @@ export default async function DashboardPage({ searchParams }: PageProps<'/dashbo
               {dueSoon.length > 0 && <AssignmentRows items={dueSoon} locale={locale} now={now} showCourse />}
             </section>
           )}
+          {!isLecturer && <NewResults results={results} locale={locale} />}
         </div>
         <aside className="flex min-w-0 flex-col gap-8">
           <YourCourses courses={courses} isLecturer={isLecturer} lastSessions={lastSessions} />
+          {delegateClasses.length > 0 && (
+            <Panel className="flex flex-col gap-1.5">
+              <h2 className="font-mono text-xs font-semibold tracking-[0.1em] text-muted-foreground uppercase">
+                {t('delegate.title')}
+              </h2>
+              <p className="text-[14.5px]">
+                {t('delegate.body', { classes: delegateClasses.map((c) => c.name).join(', ') })}
+              </p>
+            </Panel>
+          )}
           {setup}
         </aside>
       </div>
