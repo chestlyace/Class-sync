@@ -25,7 +25,7 @@ function Section({ icon: Icon, title, items }: { icon: typeof Eye; title: string
       <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
       <div className="flex flex-col gap-1">
         <h2 className="text-sm font-semibold">{title}</h2>
-        <ul className="flex flex-col gap-0.5 text-sm text-[#48484a]">
+        <ul className="flex flex-col gap-0.5 text-sm text-subtle">
           {items.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -55,7 +55,7 @@ export default async function ConsentPage({ searchParams }: { searchParams: Prom
     return (
       <>
         <h1 className="font-display text-5xl leading-[0.95] tracking-[0.01em]">{invalid ? t('expiredTitle') : t('unknownTitle')}</h1>
-        <p className="text-sm text-[#48484a]">{invalid ? t('expired') : t('unknownBody')}</p>
+        <p className="text-sm text-subtle">{invalid ? t('expired') : t('unknownBody')}</p>
       </>
     )
   }
@@ -88,15 +88,15 @@ export default async function ConsentPage({ searchParams }: { searchParams: Prom
           <Send aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
           <span className="font-mono text-base font-semibold break-all">{destination.display}</span>
         </span>
-        {destination.kind === 'loopback' && <span className="text-sm text-[#48484a]">{t('destinationLoopback')}</span>}
+        {destination.kind === 'loopback' && <span className="text-sm text-subtle">{t('destinationLoopback')}</span>}
       </div>
 
       {isLecturer && destination.kind === 'other' && (
-        <div role="note" className="flex gap-3 rounded-2xl border border-[#b45309]/40 bg-[#fffbeb] px-4 py-3">
-          <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[#b45309]" />
+        <div role="note" className="flex gap-3 rounded-2xl border border-late/40 bg-late-soft px-4 py-3">
+          <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-late" />
           <div className="flex flex-col gap-1">
             <span className="text-sm font-semibold">{t('warningTitle')}</span>
-            <span className="text-sm text-[#48484a]">{t('warningBody', { destination: destination.display })}</span>
+            <span className="text-sm text-subtle">{t('warningBody', { destination: destination.display })}</span>
           </div>
         </div>
       )}
@@ -105,7 +105,7 @@ export default async function ConsentPage({ searchParams }: { searchParams: Prom
         <>
           <div className="flex flex-col gap-2">
             <h1 className="font-display text-5xl leading-[0.95] tracking-[0.01em]">{t('title')}</h1>
-            <p className="text-sm text-[#48484a]">{t('intro', { name, email: user.email })}</p>
+            <p className="text-sm text-subtle">{t('intro', { name, email: user.email })}</p>
           </div>
           <div className="flex flex-col gap-4">
             {scopes.has('clasync:read') && <Section icon={Eye} title={t('readTitle')} items={[t('readBody')]} />}
@@ -119,7 +119,7 @@ export default async function ConsentPage({ searchParams }: { searchParams: Prom
       ) : (
         <div className="flex flex-col gap-2">
           <h1 className="font-display text-5xl leading-[0.95] tracking-[0.01em]">{t('lecturersOnlyTitle')}</h1>
-          <p className="text-sm text-[#48484a]">{t('lecturersOnlyBody')}</p>
+          <p className="text-sm text-subtle">{t('lecturersOnlyBody')}</p>
         </div>
       )}
       <ConsentButtons canAllow={isLecturer} />

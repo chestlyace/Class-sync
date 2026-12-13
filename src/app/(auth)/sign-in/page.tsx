@@ -43,7 +43,7 @@ export default async function SignInPage({ searchParams }: PageProps<'/sign-in'>
         // A Google sign-in that failed comes back here with `error` (and `next`, kept).
         googleError={googleErrorKey(search.error)}
       />
-      <p className="text-center text-sm text-[#48484a]">
+      <p className="text-center text-sm text-subtle">
         {t('noAccount')}{' '}
         <Link href={next ? `/sign-up?next=${encodeURIComponent(next)}` : '/sign-up'} className="font-medium text-primary underline-offset-4 hover:underline">
           {t('createAccount')}

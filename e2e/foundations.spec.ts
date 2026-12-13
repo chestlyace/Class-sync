@@ -146,7 +146,7 @@ test('classes, joining and courses, end to end', async ({
     await test.step('student signs up and joins with a sloppy code and matricule', async () => {
       await signUp(s, { name: 'Sam Student', email: emailOf('s'), role: 'student' }, EN)
       await expect(s.getByRole('heading', { name: 'Hello, Sam' })).toBeVisible()
-      await s.getByRole('link', { name: 'Join a class', exact: true }).click()
+      await s.getByRole('main').getByRole('link', { name: 'Join a class', exact: true }).click()
       await expect(s).toHaveURL(/\/join$/)
       const sloppy = `${studentCode.slice(0, 3)} ${studentCode.slice(3)}`.toLowerCase()
       await s.getByLabel('Class code', { exact: true }).fill(sloppy)

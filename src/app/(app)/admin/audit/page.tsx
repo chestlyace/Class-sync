@@ -74,7 +74,7 @@ export default async function AdminAuditPage({ searchParams }: PageProps<'/admin
                       />
                     )}
                   </span>
-                  <span className="text-sm wrap-anywhere text-[#48484a]">{row.reason ?? t('audit.noReason')}</span>
+                  <span className="text-sm wrap-anywhere text-subtle">{row.reason ?? t('audit.noReason')}</span>
                 </li>
               ))}
             </ol>

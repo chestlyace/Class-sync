@@ -42,7 +42,7 @@ function Meta({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex gap-1.5">
       <dt>{label}</dt>
-      <dd className="text-[#48484a]">{value}</dd>
+      <dd className="text-subtle">{value}</dd>
     </div>
   )
 }
@@ -70,7 +70,7 @@ export async function AiAssistantsSection({
   return (
     <section aria-labelledby="ai-assistants" className="flex flex-col gap-4">
       <SectionHeading id="ai-assistants">{t('title')}</SectionHeading>
-      <p className="max-w-prose text-[#48484a]">{t('intro')}</p>
+      <p className="max-w-prose text-subtle">{t('intro')}</p>
 
       <Panel className="flex flex-col gap-5">
         <SubHeading id="ai-connect" title={t('connector.title')} description={t('connector.description')} />
@@ -130,7 +130,7 @@ export async function AiAssistantsSection({
             <Unplug aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
             <div className="flex flex-col gap-1">
               <p className="text-sm font-medium">{t('apps.emptyTitle')}</p>
-              <p className="max-w-prose text-sm text-[#48484a]">{t('apps.emptyBody')}</p>
+              <p className="max-w-prose text-sm text-subtle">{t('apps.emptyBody')}</p>
             </div>
           </div>
         ) : (
