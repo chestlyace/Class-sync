@@ -24,8 +24,20 @@ export async function generateMetadata() {
   return { title: t('listTitle') }
 }
 
-export default async function TestListPage({ params }: PageProps<'/courses/[courseId]/tests'>) {
+const FILTERS = ['all', 'notStarted', 'ended'] as const
+type Filter = (typeof FILTERS)[number]
+
+/** Not started, or over (ended or released). Running tests only show under All. */
+function matches(test: TestSummary, filter: Filter): boolean {
+  if (filter === 'notStarted') return test.state === 'not_started'
+  if (filter === 'ended') return test.state === 'ended' || test.state === 'released'
+  return true
+}
+
+export default async function TestListPage({ params, searchParams }: PageProps<'/courses/[courseId]/tests'>) {
   const { courseId } = await params
+  const { show } = await searchParams
+  const filter: Filter = FILTERS.find((f) => f !== 'all' && f === show) ?? 'all'
   // Students see their own side of this tab.
   if ((await getSessionUser())?.role === 'student') return <MyTests courseId={courseId} />
   const t = await getTranslations('tests.lecturer')
@@ -39,6 +51,7 @@ export default async function TestListPage({ params }: PageProps<'/courses/[cour
   if (!view.ok) return <ErrorState code={view.code} />
   const { course, tests, testPoints } = view.data
   const courseHref = `/courses/${encodeURIComponent(course.id)}`
+  const shown = groupCatchUps(tests).filter(({ test }) => matches(test, filter))
 
   return (
     <>
@@ -69,11 +82,30 @@ export default async function TestListPage({ params }: PageProps<'/courses/[cour
         <SectionHeading id="test-list">
           {t('listTitle')} · {t('count', { count: tests.length })}
         </SectionHeading>
+        {tests.length > 0 && (
+          <nav aria-label={t('filter.label')} className="flex self-start rounded-full bg-accent p-1">
+            {FILTERS.map((f) => (
+              <Link
+                key={f}
+                href={f === 'all' ? `${courseHref}/tests` : `${courseHref}/tests?show=${f}`}
+                aria-current={f === filter ? 'page' : undefined}
+                className={cn(
+                  'flex h-8 items-center rounded-full px-3.5 text-sm font-medium whitespace-nowrap text-subtle outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
+                  f === filter && 'bg-background font-semibold text-foreground',
+                )}
+              >
+                {t(`filter.${f}`)}
+              </Link>
+            ))}
+          </nav>
+        )}
         {tests.length === 0 ? (
           <p className="max-w-prose text-muted-foreground">{t('empty')}</p>
+        ) : shown.length === 0 ? (
+          <p className="max-w-prose text-muted-foreground">{t('filter.none')}</p>
         ) : (
           <ul className="flex flex-col divide-y rounded-3xl border">
-            {groupCatchUps(tests).map(({ test, catchUps }) => (
+            {shown.map(({ test, catchUps }) => (
               <li key={test.id}>
                 <TestRow test={test} courseHref={courseHref} locale={locale} />
                 {catchUps.length > 0 && (

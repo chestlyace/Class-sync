@@ -390,7 +390,10 @@
       "includeTooShort": "Type at least 2 characters of a matricule, or 3 of a name.",
       "includeNeedsClass": "Once students have joined this class, you can add students from the school's other classes here.",
       "includeNoMatches": "No student at this school matches “{query}”.",
-      "includeResults": "Matching students"
+      "includeResults": "Matching students",
+      "searchLabel": "Search students",
+      "searchPlaceholder": "Search by name, email or matricule",
+      "searchEmpty": "No student matches that search."
     },
     "settings": {
       "eyebrow": "Course settings",
@@ -1163,7 +1166,12 @@
       "sessionOver": "This session is over: it started more than {hours} hours ago. Start a new session to take attendance.",
       "checkMark": "{label}: {state}",
       "statusOverridden": "{status} (set by you)",
-      "startedByDelegate": "Started by {name} (delegate)"
+      "startedByDelegate": "Started by {name} (delegate)",
+      "turnout": {
+        "title": "Turnout by session",
+        "average": "Average {percent}% present over {count, plural, one {# session} other {# sessions}}.",
+        "bar": "{date}: {present} of {total} present"
+      }
     },
     "delegate": {
       "eyebrow": "Attendance · Delegate",
@@ -1971,6 +1979,13 @@
         "errorNetwork": "Could not reach Clasync. Check your connection and try again.",
         "errorTooManyFiles": "Choose at most {max} files.",
         "errorFileTooLarge": "One of the files is too large (15 MB at most)."
+      },
+      "filter": {
+        "label": "Show",
+        "all": "All",
+        "notStarted": "Not started",
+        "ended": "Ended",
+        "none": "No test here yet."
       }
     },
     "student": {

@@ -390,7 +390,10 @@
       "includeTooShort": "Saisissez au moins 2 caractères d'un matricule, ou 3 d'un nom.",
       "includeNeedsClass": "Dès que des étudiants auront rejoint cette classe, vous pourrez ajouter ici des étudiants des autres classes de l'établissement.",
       "includeNoMatches": "Aucun étudiant de l'établissement ne correspond à « {query} ».",
-      "includeResults": "Étudiants correspondants"
+      "includeResults": "Étudiants correspondants",
+      "searchLabel": "Rechercher des étudiants",
+      "searchPlaceholder": "Nom, e-mail ou matricule",
+      "searchEmpty": "Aucun étudiant ne correspond à cette recherche."
     },
     "settings": {
       "eyebrow": "Paramètres du cours",
@@ -1163,7 +1166,12 @@
       "sessionOver": "Cette séance est terminée : elle a commencé il y a plus de {hours} heures. Démarrez une nouvelle séance pour faire l'appel.",
       "checkMark": "{label} : {state}",
       "statusOverridden": "{status} (fixé par vous)",
-      "startedByDelegate": "Démarrée par {name} (délégué)"
+      "startedByDelegate": "Démarrée par {name} (délégué)",
+      "turnout": {
+        "title": "Présence par séance",
+        "average": "En moyenne {percent} % de présents sur {count, plural, one {# séance} other {# séances}}.",
+        "bar": "{date} : {present} présents sur {total}"
+      }
     },
     "delegate": {
       "eyebrow": "Présences · Délégué",
@@ -1971,6 +1979,13 @@
         "errorNetwork": "Impossible de joindre Clasync. Vérifiez votre connexion et réessayez.",
         "errorTooManyFiles": "Choisissez {max} fichiers au plus.",
         "errorFileTooLarge": "Un des fichiers est trop volumineux (15 Mo au plus)."
+      },
+      "filter": {
+        "label": "Afficher",
+        "all": "Tous",
+        "notStarted": "Pas commencés",
+        "ended": "Terminés",
+        "none": "Aucun test ici pour l'instant."
       }
     },
     "student": {

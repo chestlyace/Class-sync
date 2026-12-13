@@ -8,6 +8,7 @@ import { getCourse, getCourseRoster } from '@/server/courses/service'
 import { loadPage } from '../../../load-page'
 import { IncludeSearch } from '../../include-search'
 import { RosterButton } from '../../roster-button'
+import { RosterFilter } from './roster-filter'
 
 type CourseRosterEntry = RosterEntry & { source: 'class' | 'included' }
 
@@ -31,16 +32,24 @@ export default async function CourseStudentsPage({ params }: PageProps<'/courses
   return <LecturerRoster courseId={courseId} {...view.data} />
 }
 
-function StudentRow({ student, children }: { student: RosterEntry; children: React.ReactNode }) {
+function StudentRow({
+  student,
+  children,
+  as: Tag = 'li',
+}: {
+  student: RosterEntry
+  children: React.ReactNode
+  as?: 'li' | 'div'
+}) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-5">
+    <Tag className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-5">
       <div className="flex min-w-0 flex-[1_1_12rem] flex-col">
         <span className="truncate font-medium">{student.name}</span>
         <span className="truncate text-sm text-muted-foreground">{student.email}</span>
       </div>
       <span className="font-mono text-sm tracking-[0.04em]">{student.matricule ?? '—'}</span>
       <div className="flex items-center gap-2">{children}</div>
-    </li>
+    </Tag>
   )
 }
 
@@ -65,34 +74,41 @@ async function LecturerRoster({
         {roster.length === 0 ? (
           <p className="text-muted-foreground">{t('rosterEmpty')}</p>
         ) : (
-          <ul className="flex flex-col divide-y rounded-3xl border">
-            {roster.map((student) => (
-              <StudentRow key={student.studentId} student={student}>
-                <Badge variant={student.source === 'class' ? 'secondary' : 'outline'}>
-                  {student.source === 'class' ? t('fromClass') : t('included')}
-                </Badge>
-                {student.source === 'class' ? (
-                  <RosterButton
-                    courseId={courseId}
-                    studentId={student.studentId}
-                    kind="exclude"
-                    label={t('exclude')}
-                    ariaLabel={t('excludeLabel', { name: student.name })}
-                    icon={<UserMinus aria-hidden="true" data-icon="inline-start" />}
-                  />
-                ) : (
-                  <RosterButton
-                    courseId={courseId}
-                    studentId={student.studentId}
-                    kind="clear"
-                    label={t('removeInclude')}
-                    ariaLabel={t('removeIncludeLabel', { name: student.name })}
-                    icon={<UserMinus aria-hidden="true" data-icon="inline-start" />}
-                  />
-                )}
-              </StudentRow>
-            ))}
-          </ul>
+          <RosterFilter
+            label={t('searchLabel')}
+            placeholder={t('searchPlaceholder')}
+            empty={t('searchEmpty')}
+            rows={roster.map((student) => ({
+              key: student.studentId,
+              search: [student.name, student.email, student.matricule ?? ''].join(' '),
+              node: (
+                <StudentRow as="div" student={student}>
+                  <Badge variant={student.source === 'class' ? 'secondary' : 'outline'}>
+                    {student.source === 'class' ? t('fromClass') : t('included')}
+                  </Badge>
+                  {student.source === 'class' ? (
+                    <RosterButton
+                      courseId={courseId}
+                      studentId={student.studentId}
+                      kind="exclude"
+                      label={t('exclude')}
+                      ariaLabel={t('excludeLabel', { name: student.name })}
+                      icon={<UserMinus aria-hidden="true" data-icon="inline-start" />}
+                    />
+                  ) : (
+                    <RosterButton
+                      courseId={courseId}
+                      studentId={student.studentId}
+                      kind="clear"
+                      label={t('removeInclude')}
+                      ariaLabel={t('removeIncludeLabel', { name: student.name })}
+                      icon={<UserMinus aria-hidden="true" data-icon="inline-start" />}
+                    />
+                  )}
+                </StudentRow>
+              ),
+            }))}
+          />
         )}
       </section>
 
