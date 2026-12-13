@@ -438,7 +438,17 @@
       "addNotesHint": "Écrivez, ou téléversez des diapositives et des PDF",
       "classTimes": "Horaires",
       "noClassTimes": "Pas encore d'horaires.",
-      "editClassTimes": "Modifier les horaires"
+      "editClassTimes": "Modifier les horaires",
+      "glance": {
+        "title": "En bref",
+        "students": "Étudiants",
+        "lastSession": "Dernière séance",
+        "lastSessionValue": "{attended} sur {total} · {date}",
+        "none": "Aucune pour l'instant",
+        "sessions": "Séances",
+        "tests": "Tests",
+        "assignments": "Devoirs"
+      }
     }
   },
   "errors": {

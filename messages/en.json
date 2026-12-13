@@ -438,7 +438,17 @@
       "addNotesHint": "Write, or upload slides and PDFs",
       "classTimes": "Class times",
       "noClassTimes": "No class times yet.",
-      "editClassTimes": "Edit class times"
+      "editClassTimes": "Edit class times",
+      "glance": {
+        "title": "At a glance",
+        "students": "Students",
+        "lastSession": "Last session",
+        "lastSessionValue": "{attended} of {total} · {date}",
+        "none": "None yet",
+        "sessions": "Sessions",
+        "tests": "Tests",
+        "assignments": "Assignments"
+      }
     }
   },
   "errors": {
