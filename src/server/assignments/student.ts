@@ -42,6 +42,8 @@ export type StudentAssignmentSummary = {
   /** Only once grades are released. */
   mark: number | null
   maxMark: number
+  /** When my mark was released; null until then. */
+  releasedAt: Date | null
 }
 
 export type MySubmission = {
@@ -178,6 +180,7 @@ export async function listMyAssignments(
       state,
       mark: state === 'graded' ? r.mark : null,
       maxMark: r.maxMark,
+      releasedAt: state === 'graded' ? r.gradesReleasedAt : null,
     }
   })
 }

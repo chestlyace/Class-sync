@@ -91,6 +91,8 @@ export type MyTestItem = {
   state: TestState
   myStatus: 'not_joined' | 'working' | 'ended_left' | 'handed_in'
   result: QuickResult | null
+  /** When my result became visible: the release, or the end for a test that needs no marking; null while hidden. */
+  resultAt: Date | null
   /** Whether I may review the paper and practise it now (or why not). */
   review: ReviewAccess
   /** A catch-up sitting of an earlier test (only ever listed for students who may sit it). */
@@ -897,6 +899,7 @@ export async function listMyTests(ctx: Ctx, courseId: string): Promise<MyTestIte
       state: testState({ ...t, hasShort }, at),
       myStatus,
       result: visible ? quickResult(questions, answersByAttempt.get(attempt.id) ?? new Map()) : null,
+      resultAt: visible ? (t.resultsReleasedAt ?? endsAt(t)) : null,
       review: reviews.get(t.id)!,
       isCatchUp: t.catchUpOfId !== null,
       practice: !t.countsInCa,

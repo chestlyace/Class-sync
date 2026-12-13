@@ -706,6 +706,16 @@
       "joined": "{count, plural, one {# student took it} other {# students took it}}",
       "answer": "Was this class taught?",
       "answerAction": "Answer"
+    },
+    "results": {
+      "title": "New results",
+      "test": "Test",
+      "assignment": "Assignment",
+      "yourMark": "your mark"
+    },
+    "delegate": {
+      "title": "You're a class delegate",
+      "body": "You can take attendance for every course in {classes}. Look for Take attendance at the top of a course."
     }
   },
   "settings": {
