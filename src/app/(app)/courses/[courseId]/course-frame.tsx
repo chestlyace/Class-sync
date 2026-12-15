@@ -124,7 +124,7 @@ export function CourseFrame({
           <ul ref={list} className="relative flex w-max gap-1">
             {indicator}
             {tabs.map((tab) => (
-              <li key={tab}>
+              <li key={tab} className="relative">
                 <Link
                   href={SEGMENT[tab] ? `${base}/${SEGMENT[tab]}` : base}
                   data-place={tab}
