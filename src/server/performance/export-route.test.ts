@@ -67,8 +67,8 @@ describe('GET /courses/[courseId]/performance/export', () => {
     return { lecturer, colleague, student, algo }
   }
 
-  const request = (courseId: string) =>
-    GET(new Request(`http://localhost/courses/${courseId}/performance/export`), {
+  const request = (courseId: string, query = '') =>
+    GET(new Request(`http://localhost/courses/${courseId}/performance/export${query}`), {
       params: Promise.resolve({ courseId }),
     } as Parameters<typeof GET>[1])
 
@@ -113,6 +113,37 @@ describe('GET /courses/[courseId]/performance/export', () => {
     expect(res.headers.get('content-disposition')).toBe(
       `attachment; filename="CA-Genie-logiciel-2026-11-09.xlsx"; filename*=UTF-8''CA-G%C3%A9nie-logiciel-2026-11-09.xlsx`,
     )
+  })
+
+  it('uses the chosen columns and header block from the query in the workbook', async () => {
+    const { lecturer, algo } = await setup()
+    current = lecturer
+    const res = await request(algo.id, '?fields=name,total&title=Term%20one&date=1')
+    expect(res.status).toBe(200)
+
+    const wb = new ExcelJS.Workbook()
+    await wb.xlsx.load((await res.arrayBuffer()) as ArrayBuffer)
+    const ws = wb.getWorksheet('CA')!
+    expect(ws.getRow(1).getCell(1).value).toBe('Term one')
+    expect(String(ws.getRow(2).getCell(1).value)).toContain('Date :')
+    expect((ws.getRow(3).values as unknown[]).slice(1)).toEqual(['Nom', 'CC (/30)'])
+    expect(ws.views[0]).toMatchObject({ state: 'frozen', ySplit: 3 })
+  })
+
+  it('serves a PDF report when the lecturer picks that format', async () => {
+    const { lecturer, algo } = await setup()
+    current = lecturer
+    const res = await request(algo.id, '?format=pdf&fields=name,total&title=Term%20one&course=1')
+    expect(res.status).toBe(200)
+    expect(res.headers.get('content-type')).toBe('application/pdf')
+    expect(res.headers.get('content-disposition')).toContain('CA-CS301-2026-11-09.pdf')
+    const buffer = Buffer.from(await res.arrayBuffer())
+    expect([...buffer.subarray(0, 5)]).toEqual([...Buffer.from('%PDF-')])
+    const text = buffer.toString('latin1').replace(/\\\(/g, '(').replace(/\\\)/g, ')')
+    expect(text).toContain('Term one')
+    expect(text).toContain('Cours : CS301')
+    expect(text).toContain('CC (/30)')
+    expect(text).not.toContain('Présence (/5)')
   })
 
   it('is 403 with a generic body for a student on the course, a colleague and a stranger', async () => {

@@ -14,6 +14,7 @@ import { CaSettingsForm } from '../../ca-settings-form'
 import { CaTable } from '../../ca-table'
 import { MarksViews, TabHeading } from '../tab-heading'
 import { MyCa } from '../my-ca'
+import { ExportDialog } from './export-dialog'
 
 type CaView = {
   course: CourseSummary
@@ -48,6 +49,7 @@ export default async function CoursePerformancePage({ params }: PageProps<'/cour
   if (!view.ok) return <ErrorState code={view.code} />
   const { course, settings, rows, templates, defaultTemplate, courses } = view.data
   const courseHref = `/courses/${encodeURIComponent(course.id)}`
+  const exportLabel = course.code?.trim() || course.title
   const slipping = rows.filter((r) => r.slipping).length
   const missing = rows.filter((r) => r.missingWork > 0).length
   // Whether a part has started is the same for every row: it is decided for the class.
@@ -70,6 +72,7 @@ export default async function CoursePerformancePage({ params }: PageProps<'/cour
               <Download aria-hidden="true" data-icon="inline-start" />
               {t('export')}
             </IdempotentDownloadLink>
+            <ExportDialog courseId={course.id} courseLabel={exportLabel} settings={settings} />
           </>
         }
       />
