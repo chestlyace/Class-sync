@@ -2,6 +2,7 @@ import ExcelJS from 'exceljs'
 import { describe, expect, it } from 'vitest'
 import { type CaInput, computeCa } from './compute'
 import { buildCaWorkbook, exportFileName } from './export'
+import { parseExportOptions } from './export-options'
 import { DEFAULT_SETTINGS, type CaSettings } from './rules'
 import type { StudentCa } from './service'
 
@@ -325,6 +326,53 @@ describe('buildCaWorkbook', () => {
     const ws = (await read(await buildCaWorkbook({ settings: DEFAULT_SETTINGS, rows: [], locale: 'en', courseLabel: 'x' }))).getWorksheet('CA')!
     expect(ws.rowCount).toBe(1)
   })
+
+  it('writes the chosen columns and a header block above the table', async () => {
+    const options = parseExportOptions(
+      new URLSearchParams('fields=note,name,total&title=Term%20one&subtitle=First%20year&course=1&date=1'),
+      DEFAULT_SETTINGS,
+    )
+    const at = new Date('2026-11-08T23:30:00Z')
+    const ws = (
+      await read(
+        await buildCaWorkbook({
+          settings: DEFAULT_SETTINGS,
+          rows: [student({ name: 'Ada', matricule: 'UB1' })],
+          locale: 'en',
+          courseLabel: 'Algo',
+          options,
+          at,
+          timeZone: 'UTC',
+        }),
+      )
+    ).getWorksheet('CA')!
+    expect(ws.getRow(1).getCell(1).value).toBe('Term one')
+    expect(ws.getRow(2).getCell(1).value).toBe('First year')
+    expect(ws.getRow(3).getCell(1).value).toBe('Course: Algo')
+    expect(ws.getRow(4).getCell(1).value).toBe('Date: Nov 8, 2026')
+    expect(cellsOf(ws.getRow(5))).toEqual(['Name', 'CA (/30)', 'Note'])
+    expect(cellsOf(ws.getRow(6))).toEqual(['Ada', 18])
+    expect(ws.getRow(6).getCell(3).value).toBeNull()
+    expect(ws.getRow(5).font?.bold).toBe(true)
+    expect(ws.views[0]).toMatchObject({ state: 'frozen', ySplit: 5 })
+  })
+
+  it('can export extra result fields and ignores their order in the query', async () => {
+    const options = parseExportOptions(new URLSearchParams('fields=slipping,missing,name,rank,total,soFar'), DEFAULT_SETTINGS)
+    const ws = (
+      await read(
+        await buildCaWorkbook({
+          settings: DEFAULT_SETTINGS,
+          rows: [student({ name: 'Ada', matricule: 'UB1', missingWork: 2, slipping: true })],
+          locale: 'en',
+          courseLabel: 'Algo',
+          options,
+        }),
+      )
+    ).getWorksheet('CA')!
+    expect(cellsOf(ws.getRow(1))).toEqual(['Name', 'Rank', 'So far', 'CA (/30)', 'Missing work', 'Slipping'])
+    expect(cellsOf(ws.getRow(2))).toEqual(['Ada', 1, 18, 18, 2, 'Slipping'])
+  })
 })
 
 describe('exportFileName', () => {
@@ -340,5 +388,8 @@ describe('exportFileName', () => {
   it('falls back when the label is empty and caps long labels', () => {
     expect(exportFileName('  /// ', at, 'UTC')).toBe('CA-course-2026-11-08.xlsx')
     expect(exportFileName('x'.repeat(300), at, 'UTC').length).toBeLessThanOrEqual(100)
+  })
+  it('uses the requested extension', () => {
+    expect(exportFileName('CS301', at, 'UTC', 'pdf')).toBe('CA-CS301-2026-11-08.pdf')
   })
 })
