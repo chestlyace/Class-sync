@@ -8,6 +8,6 @@ export default defineConfig({
     // Each PGlite database boots and migrates in-process; parallel files can exceed 5s.
     testTimeout: 30000,
     hookTimeout: 30000,
-    include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
+    include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'scripts/**/*.test.mjs'],
   },
 })
