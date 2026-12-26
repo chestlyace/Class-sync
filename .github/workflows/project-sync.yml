@@ -1,0 +1,38 @@
+name: Project sync
+
+# Moves cards on https://github.com/users/chestlyace/projects/1. Every trigger here runs the default
+# branch's code, so a pull request can't change what runs with the token.
+on:
+  issues:
+    types: [opened, reopened, closed]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  schedule:
+    - cron: "*/10 * * * *"
+    - cron: "5 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-sync-${{ github.event.issue.number || github.event.workflow_run.id || 'board' }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    # Holds PROJECT_TOKEN and is limited to Development, so other branches can't read it.
+    environment:
+      name: project-board
+      deployment: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/github-script@v8
+        env:
+          ROLLOVER: ${{ github.event.schedule == '5 5 * * *' || github.event_name == 'workflow_dispatch' }}
+        with:
+          github-token: ${{ secrets.PROJECT_TOKEN }}
+          script: |
+            const { run } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/project-sync.mjs`)
+            await run({ github, context, core, rollover: process.env.ROLLOVER === 'true' })
