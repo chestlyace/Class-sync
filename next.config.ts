@@ -13,11 +13,14 @@ const NO_FRAMING = [
 // Production answers on one host only: BETTER_AUTH_URL's. Every other host (www, the *.vercel.app
 // aliases, the *.herokuapp.com name) gets a permanent redirect there, so sessions, OAuth issuer and email
 // links all agree. Cron calls and queue deliveries are left alone: neither Vercel Cron nor Vercel Queues
-// follows redirects. While BETTER_AUTH_URL is still a platform host (before the domain moves), nothing
-// redirects.
+// follows redirects. While BETTER_AUTH_URL is still a platform host (before the domain moves), no other
+// host redirects.
 const IS_PRODUCTION = process.env.APP_ENV?.trim() === "production" || process.env.VERCEL_ENV === "production";
 const CANONICAL_HOST =
   IS_PRODUCTION && process.env.BETTER_AUTH_URL ? new URL(process.env.BETTER_AUTH_URL).host : null;
+// Heroku's router serves http as it is and names the scheme in x-forwarded-proto, so production sends
+// http to https itself, on every path but /_next (Next.js never redirects those), and tells browsers to use https from then on (Vercel did both).
+const HSTS = { key: "Strict-Transport-Security", value: "max-age=31536000" };
 const PLATFORM_HOSTS = [".vercel.app", ".herokuapp.com"];
 
 const nextConfig: NextConfig = {
@@ -26,8 +29,19 @@ const nextConfig: NextConfig = {
   // Loaded from node_modules at run time, like `pg`, rather than bundled (Heroku's background jobs).
   serverExternalPackages: ["pg-boss"],
   async redirects() {
-    if (!CANONICAL_HOST || PLATFORM_HOSTS.some((h) => CANONICAL_HOST.endsWith(h))) return [];
+    if (!CANONICAL_HOST) return [];
+    const toHttps = {
+      source: "/:path*",
+      has: [
+        { type: "host" as const, value: CANONICAL_HOST },
+        { type: "header" as const, key: "x-forwarded-proto", value: "http" },
+      ],
+      destination: `https://${CANONICAL_HOST}/:path*`,
+      permanent: true,
+    };
+    if (PLATFORM_HOSTS.some((h) => CANONICAL_HOST.endsWith(h))) return [toHttps];
     return [
+      toHttps,
       {
         source: "/:path((?!api/(?:cron|queues)/).*)",
         missing: [{ type: "host", value: CANONICAL_HOST }],
@@ -38,6 +52,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      ...(IS_PRODUCTION ? [{ source: "/:path*", headers: [HSTS] }] : []),
       ...["/oauth/:path*", "/sign-in", "/sign-up"].map((source) => ({ source, headers: NO_FRAMING })),
       // The service worker: always checked for a new version, never served from a cache.
       {
