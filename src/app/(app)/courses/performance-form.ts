@@ -38,6 +38,16 @@ export function sumInCents(values: number[]): number {
 export type GroupDraft = { key: string; id: string | null; name: string; points: string; bestOf: string }
 
 /**
+ * Copies the ids of the CAs a successful save returned back into the drafts, in order, keeping
+ * their React keys. Without this, a CA created in one tab and renamed here is sent with `id: null`:
+ * the server then matches by name, finds nothing, deletes the old CA and its tests fall into CA 1.
+ */
+export function syncSavedGroupIds(groups: GroupDraft[], saved: { id: string | null }[]): GroupDraft[] {
+  if (groups.length !== saved.length) return groups
+  return groups.map((g, i) => ({ ...g, id: saved[i].id }))
+}
+
+/**
  * The form's `groups` field (JSON of `GroupDraft`s) as the service's named CAs. A number that
  * can't be read becomes NaN, which the service refuses (range); null when the field isn't
  * shaped right. Blank or missing: no named CAs.

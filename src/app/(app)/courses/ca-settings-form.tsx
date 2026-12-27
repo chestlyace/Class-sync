@@ -33,6 +33,7 @@ import {
   POINT_FIELDS,
   SETTINGS_FIELDS,
   sumInCents,
+  syncSavedGroupIds,
   type GroupDraft,
   type PointField,
   type SettingsField,
@@ -131,10 +132,13 @@ export function CaSettingsForm({
   const [filledFrom, setFilledFrom] = useState<string | null>(null)
   const [templateName, setTemplateName] = useState('')
   const [state, dispatch, pending] = useActionState(
-    (prev: ActionResult<CaSettings> | null, data: FormData) => {
+    async (prev: ActionResult<CaSettings> | null, data: FormData) => {
       setEdited(false)
       setFilledFrom(null)
-      return updateCaSettingsAction(courseId, prev, data)
+      const result = await updateCaSettingsAction(courseId, prev, data)
+      // The server created ids for new CAs: keep them so the next save renames instead of recreating.
+      if (result.ok) setForm((f) => ({ ...f, groups: syncSavedGroupIds(f.groups, result.data.groups) }))
+      return result
     },
     null,
   )
