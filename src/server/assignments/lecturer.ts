@@ -255,7 +255,10 @@ export async function requireOwnedSubmission(ctx: Ctx, submissionId: string) {
   return { sub: found.submission, row: found.assignment, course }
 }
 
-async function replaceAttachments(db: Db, assignmentId: string, fileIds: string[]) {
+/** In the caller's transaction. The files are checked again there, which locks them against the daily clean-up. */
+async function replaceAttachments(db: Db, target: { ownerId: string; assignmentId: string }, fileIds: string[]) {
+  const { assignmentId } = target
+  await assertAttachable(db, target, fileIds)
   await db.delete(assignmentAttachment).where(eq(assignmentAttachment.assignmentId, assignmentId))
   if (fileIds.length === 0) return
   await db
@@ -294,7 +297,7 @@ export async function createAssignment(
         updatedAt: at,
       })
       .returning()
-    await replaceAttachments(tx, id, data.attachmentIds)
+    await replaceAttachments(tx, { ownerId: ctx.user.id, assignmentId: id }, data.attachmentIds)
     return created
   })
   return loadLecturerAssignmentDetail(ctx.db, row)
@@ -363,7 +366,7 @@ export async function updateAssignment(
       })
       .where(eq(assignment.id, assignmentId))
       .returning()
-    await replaceAttachments(tx, assignmentId, data.attachmentIds)
+    await replaceAttachments(tx, { ownerId: ctx.user.id, assignmentId }, data.attachmentIds)
 
     // Ruling B11: a new due date decides again who handed in late, and an extension forgets the
     // reminders already sent so the new deadline gets its own reminder.

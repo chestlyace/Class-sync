@@ -117,7 +117,7 @@ Downloads stream through the `/api/files/<id>` function, which may run for up to
 ## Reminders (Vercel Cron)
 
 A Vercel Cron job calls `GET /api/cron/reminders` once a day at 06:00 UTC, which is 07:00 in Douala (the schedule is in `vercel.json`). The Hobby plan allows one cron run per day.
-Each run emails, once, every student who has not submitted work that is due in the next 24 hours.
+Each run emails, once, every student who has not submitted work that is due in the next 26 hours: two hours more than the day between runs, so a late run misses nothing. The reminders go first, then the housekeeping, which also deletes stored files that nothing has used for a day after their upload (replaced hand-ins and attachments, abandoned uploads).
 
 1. Set `CRON_SECRET` to a long random string (e.g. `openssl rand -hex 32`) in the Vercel project: Settings, Environment Variables, add `CRON_SECRET` for Production, then redeploy. Vercel then sends it to the route as `Authorization: Bearer <CRON_SECRET>` on every cron call. Without it the route answers 503.
 2. To run it by hand (replace `<domain>`):
@@ -128,7 +128,7 @@ Each run emails, once, every student who has not submitted work that is due in t
 
 The response is JSON like `{"assignments":2,"reminded":14}`; `reminded` counts emails attempted, not confirmed deliveries. The links in the emails use `BETTER_AUTH_URL`.
 
-An assignment published less than 24 hours before it is due is inside the reminder window at once, so its students may get the reminder soon after the "new assignment" email. When a lecturer moves the due date later, the reminders already sent for that assignment are forgotten and the new deadline gets its own reminder.
+An assignment published less than 26 hours before it is due is inside the reminder window at once, so its students may get the reminder soon after the "new assignment" email. When a lecturer moves the due date later, the reminders already sent for that assignment are forgotten and the new deadline gets its own reminder.
 
 ## Admin
 

@@ -8,6 +8,7 @@ const pruneRateLimits = vi.fn()
 vi.mock('@/server/lib/rate-limit', () => ({ pruneRateLimits: () => pruneRateLimits() }))
 const runUnverifiedHousekeeping = vi.fn()
 vi.mock('@/server/accounts/unverified', () => ({ runUnverifiedHousekeeping: () => runUnverifiedHousekeeping() }))
+vi.mock('@/server/files/default-db', () => ({ pruneUnusedFilesDefault: async () => 0 }))
 
 const recordOpsEvent = vi.fn()
 const pruneOpsEvents = vi.fn()

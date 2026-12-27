@@ -10,7 +10,6 @@ import {
   classSlot,
   course,
   courseTest,
-  file,
   onlineClassJoin,
   participationEvent,
   resource,
@@ -21,7 +20,7 @@ import {
   submissionFile,
   testAttempt,
 } from '@/server/db/schema'
-import { getStorage } from '@/server/files/storage'
+import { removeUnusedFiles } from '@/server/files/cleanup'
 import { courseRosterQuery } from './roster'
 import { requireCourseOwner } from './service'
 
@@ -167,46 +166,14 @@ export async function deleteCoursesInTx(tx: Db, courseIds: string[]): Promise<st
   return [...new Set(fileIds)]
 }
 
-const REMOVE_BATCH = 20
-
 /**
  * Removes the stored files that nothing references any more (an attachment, an answer or a note),
- * after the delete committed. One query finds them, objects go in parallel batches, rows in one
- * statement. It never throws: the delete already happened, so a cleanup failure is only logged.
+ * after the delete committed. It never throws: the delete already happened, so a cleanup failure is
+ * only logged, and the daily clean-up (pruneUnusedFiles) tries again.
  */
 export async function removeOrphanedFiles(db: Db, fileIds: string[]): Promise<void> {
-  if (fileIds.length === 0) return
   try {
-    const unused = await db
-      .select({ id: file.id, storageKey: file.storageKey })
-      .from(file)
-      .where(
-        and(
-          inArray(file.id, fileIds),
-          notExists(db.select({ one: sql`1` }).from(assignmentAttachment).where(eq(assignmentAttachment.fileId, file.id))),
-          notExists(db.select({ one: sql`1` }).from(submissionFile).where(eq(submissionFile.fileId, file.id))),
-          notExists(db.select({ one: sql`1` }).from(resource).where(eq(resource.fileId, file.id))),
-        ),
-      )
-    if (unused.length === 0) return
-    const storage = getStorage()
-    for (let i = 0; i < unused.length; i += REMOVE_BATCH) {
-      await Promise.all(
-        unused.slice(i, i + REMOVE_BATCH).map(async (f) => {
-          try {
-            await storage.remove(f.storageKey)
-          } catch (err) {
-            console.error('[courses] could not remove a stored object', f.storageKey, err)
-          }
-        }),
-      )
-    }
-    await db.delete(file).where(
-      inArray(
-        file.id,
-        unused.map((f) => f.id),
-      ),
-    )
+    await removeUnusedFiles(db, fileIds)
   } catch (err) {
     console.error('[courses] could not clean up stored files after a delete', err)
   }
