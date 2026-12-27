@@ -49,6 +49,11 @@ describe('isDroppedConnection', () => {
     expect(isDroppedConnection(Object.assign(new Error('terminating connection due to administrator command'), { code: '57P01' }))).toBe(true)
   })
 
+  it("recognises pg-pool's connection timeout, bare or as pg-boss's copy (CLASYNC-1Y, CLASYNC-1Z, CLASYNC-20)", () => {
+    expect(isDroppedConnection(new Error('timeout exceeded when trying to connect'))).toBe(true)
+    expect(isDroppedConnection({ message: 'timeout exceeded when trying to connect (Queue: assignment-marking, Worker: w1)' })).toBe(true)
+  })
+
   it('leaves any other error alone', () => {
     expect(isDroppedConnection(new Error('relation "pgboss.job" does not exist'))).toBe(false)
     expect(isDroppedConnection(Object.assign(new Error('duplicate key'), { code: '23505' }))).toBe(false)
@@ -93,6 +98,18 @@ describe('bossErrorReporter', () => {
     expect(error.mock.calls[0][1]).toBeInstanceOf(Error)
     for (let i = 1; i < OUTAGE_THRESHOLD; i++, time += 1000) drop()
     expect(error).toHaveBeenCalledOnce()
+  })
+
+  it('counts connection timeouts towards an outage, so a lasting one is still reported', () => {
+    const { error, warn } = spies()
+    const report = bossErrorReporter(() => 0)
+    const timeout = { message: 'timeout exceeded when trying to connect (Queue: whatsapp, Worker: w1)' }
+    for (let i = 1; i < OUTAGE_THRESHOLD; i++) report(timeout)
+    expect(error).not.toHaveBeenCalled()
+    expect(warn).toHaveBeenCalledTimes(OUTAGE_THRESHOLD - 1)
+    report(timeout)
+    expect(error).toHaveBeenCalledOnce()
+    expect(error.mock.calls[0][0]).toContain('has stayed unreachable')
   })
 
   it('forgets dropped connections older than the window', () => {
