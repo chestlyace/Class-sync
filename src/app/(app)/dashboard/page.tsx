@@ -31,6 +31,7 @@ import { AssignmentRows } from '../courses/[courseId]/my-assignments'
 import { loadPage } from '../load-page'
 import { formatTime } from '../schedule/schedule-format'
 import { lastSessionFigure, pickLikelyNow, type LastSession } from './attendance-summary'
+import { upcomingRows } from './coming-up'
 import { orEmptyOnError } from './fallback'
 import { NewResults } from './new-results'
 import { NeedsList } from './needs-list'
@@ -121,6 +122,8 @@ export default async function DashboardPage({ searchParams }: PageProps<'/dashbo
   })
   if (!data.ok) return <ErrorState code={data.code} />
   const { classes, courses, week, dueSoon, needs, grids, results, delegateOf } = data.data
+  // Students only see classes still ahead: by Friday (or Sunday), earlier days are over.
+  const comingUp = isLecturer ? week : upcomingRows(week, now)
   const delegateClasses = classes.filter((c) => delegateOf.includes(c.id))
   // Shown until every step is done, so users who were already set up never see it.
   const setupStatus = data.data.setup
@@ -184,12 +187,12 @@ export default async function DashboardPage({ searchParams }: PageProps<'/dashbo
         <div className="flex min-w-0 flex-col gap-8 empty:hidden">
           {next}
           {needs && <NeedsList items={needs} locale={locale} showCourse />}
-          {!isLecturer && (week.length > 0 || dueSoon.length > 0) && (
+          {!isLecturer && (comingUp.length > 0 || dueSoon.length > 0) && (
             <section aria-labelledby="coming-up" className="flex flex-col gap-3.5">
               <h2 id="coming-up" className="text-lg font-semibold">
                 {t('comingUp')}
               </h2>
-              <ThisWeek rows={week} locale={locale} today={today} />
+              <ThisWeek rows={comingUp} locale={locale} today={today} />
               {dueSoon.length > 0 && <AssignmentRows items={dueSoon} locale={locale} now={now} showCourse />}
             </section>
           )}

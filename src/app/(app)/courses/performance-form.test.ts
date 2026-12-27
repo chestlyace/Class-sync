@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { parseBestOfInput, parseDecimalInput, parseWholeInput, POINT_FIELDS, sumInCents } from './performance-form'
+import {
+  parseBestOfInput,
+  parseDecimalInput,
+  parseWholeInput,
+  POINT_FIELDS,
+  sumInCents,
+  syncSavedGroupIds,
+  type GroupDraft,
+} from './performance-form'
 
 describe('parseDecimalInput', () => {
   it('reads English and French decimals', () => {
@@ -50,5 +58,25 @@ describe('sumInCents', () => {
 
   it('counts unreadable values as 0', () => {
     expect(sumInCents([Number.NaN, 5])).toBe(500)
+  })
+})
+
+describe('syncSavedGroupIds', () => {
+  it('copies the ids returned by save into the drafts, keeping their keys and text', () => {
+    const drafts: GroupDraft[] = [
+      { key: 'g1', id: 'ca-1', name: 'CA 1', points: '10', bestOf: '' },
+      { key: 'g2', id: null, name: 'CA 2', points: '10', bestOf: '' },
+    ]
+    expect(syncSavedGroupIds(drafts, [{ id: 'ca-1' }, { id: 'ca-2' }])).toEqual([
+      { key: 'g1', id: 'ca-1', name: 'CA 1', points: '10', bestOf: '' },
+      { key: 'g2', id: 'ca-2', name: 'CA 2', points: '10', bestOf: '' },
+    ])
+    // A rename after another tab assigned a test to CA 2 now sends ca-2, not null.
+    expect(syncSavedGroupIds(drafts, [{ id: 'ca-1' }, { id: 'ca-2' }])?.[1].id).toBe('ca-2')
+  })
+
+  it('leaves drafts alone when the saved list changed length while saving', () => {
+    const drafts: GroupDraft[] = [{ key: 'g1', id: null, name: 'CA 1', points: '10', bestOf: '' }]
+    expect(syncSavedGroupIds(drafts, [{ id: 'ca-1' }, { id: 'ca-2' }])).toBe(drafts)
   })
 })

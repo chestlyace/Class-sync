@@ -2,13 +2,14 @@ import { eq } from 'drizzle-orm'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { setNowForTests } from '@/server/core/clock'
 import type { Db } from '@/server/db'
-import { class_, classLecturer, classStudent, course, courseCaSettings, school } from '@/server/db/schema'
+import { class_, classLecturer, classStudent, course, courseCaSettings, courseTest, school } from '@/server/db/schema'
 import { createTestDb } from '@/test/db'
 import { ctxFor, makeUser } from '@/test/factories'
 import { createSchool } from '@/server/schools/service'
 import { createClass, joinClassAsLecturer, joinClassAsStudent } from '@/server/classes/service'
 import { createCourse } from '@/server/courses/service'
-import { DEFAULT_SETTINGS } from './rules'
+import { createTest } from '@/server/tests/authoring'
+import { DEFAULT_SETTINGS, type CaSettings } from './rules'
 import { updateCaSettings } from './settings'
 
 vi.mock('@/server/push/send', () => ({
@@ -140,5 +141,52 @@ describe('CA settings', () => {
     }
     await expect(updateCaSettings(lecturer, 'missing', DEFAULT_SETTINGS)).rejects.toMatchObject({ code: 'FORBIDDEN' })
     expect(await stored(algo.id)).toHaveLength(0)
+  })
+
+  it('keeps a test in its CA when a new CA is saved, a test is assigned in another tab, and the CA is renamed', async () => {
+    const { lecturer, algo } = await setup()
+    const split: CaSettings = {
+      ...DEFAULT_SETTINGS,
+      assignmentPoints: 10,
+      testPoints: 10,
+      groups: [
+        { id: null, name: 'CA 1', points: 5, bestOf: null },
+        { id: null, name: 'CA 2', points: 5, bestOf: null },
+      ],
+    }
+    // First save: the form must carry these returned ids into its next submission.
+    const saved = await updateCaSettings(lecturer, algo.id, split)
+    const ca1 = saved.groups[0].id
+    const ca2 = saved.groups[1].id
+    expect(ca1).toBeTruthy()
+    expect(ca2).toBeTruthy()
+
+    // Another tab assigns a test to CA 2.
+    const test = await createTest(lecturer, algo.id, {
+      title: 'Quiz',
+      durationMinutes: 10,
+      defaultMark: 1,
+      shuffle: false,
+      maxExits: 3,
+      maxAbsenceSeconds: 10,
+      caGroupId: ca2,
+      questions: [{ kind: 'mcq', prompt: 'Q', mark: null, options: [{ text: 'A', correct: true }, { text: 'B', correct: false }] }],
+    })
+    expect(test.caGroupId).toBe(ca2)
+
+    // Second save with the persisted ids: renaming CA 2 keeps its row and its test.
+    const renamed = await updateCaSettings(lecturer, algo.id, {
+      ...split,
+      groups: [
+        { id: ca1, name: 'CA 1', points: 5, bestOf: null },
+        { id: ca2, name: 'Midterm', points: 5, bestOf: null },
+      ],
+    })
+    expect(renamed.groups.map((g) => [g.id, g.name])).toEqual([
+      [ca1, 'CA 1'],
+      [ca2, 'Midterm'],
+    ])
+    const [row] = await db.select({ caGroupId: courseTest.caGroupId }).from(courseTest).where(eq(courseTest.id, test.id))
+    expect(row.caGroupId).toBe(ca2)
   })
 })
