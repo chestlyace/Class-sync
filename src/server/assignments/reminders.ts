@@ -13,13 +13,14 @@ import { pushPayload } from '@/server/push/payload'
 import { sendPush } from '@/server/push/send'
 import { assignmentLinkBuilder, localesOf } from './queries'
 
-export const REMINDER_WINDOW_MS = 24 * 60 * 60 * 1000
+/** Longer than the day between two runs, so work due in between is still covered when the next run is up to 2 h late. */
+export const REMINDER_WINDOW_MS = 26 * 60 * 60 * 1000
 const INSERT_CHUNK = 500
 
 /**
  * Emails (and pushes to) every roster student who has not submitted yet for each published assignment
  * (grades not yet released) due within
- * the next 24 hours (`(at, at + 24 h]`), once per student and assignment. The reminder row is
+ * the next 26 hours (`(at, at + 26 h]`), once per student and assignment. The reminder row is
  * inserted (`on conflict do nothing … returning`) BEFORE sending and only the rows that came back
  * are emailed, so overlapping runs cannot double-send; the price is that a failed send is not
  * retried (reminders are best-effort). A run that is hours late still reminds, because the window

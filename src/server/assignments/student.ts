@@ -295,6 +295,8 @@ export async function submitAssignment(
     const [locked] = await tx.select().from(assignment).where(eq(assignment.id, row.id)).for('share')
     if (!locked || locked.status !== 'published') forbidden()
     const { storedText, late } = checkSubmission(locked, text, fileIds, at)
+    // Again, now locking the files: the daily clean-up may have removed an old unused one since.
+    await assertSubmissionFiles(tx, fileIds, ctx.user.id, row.id)
 
     // The unique (assignment, student) key makes a concurrent double submit update one row.
     const [saved] = await tx

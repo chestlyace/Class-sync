@@ -387,6 +387,8 @@ export async function getFileForDownload(
  * For attaching files to an assignment or a submission: at most MAX_FILES distinct ids, each a
  * confirmed file of `ownerId` uploaded for `purpose` on `assignmentId` (its storage key starts with
  * `assignments/<assignmentId>/` or `submissions/<assignmentId>/<ownerId>/`). Otherwise VALIDATION.
+ * In the transaction that attaches them, the rows stay locked, so the clean-up of unused files
+ * (./cleanup) can't take one in between.
  */
 export async function assertConfirmedFilesOwnedBy(
   db: Db,
@@ -415,6 +417,7 @@ export async function assertConfirmedFilesOwnedBy(
         sql`starts_with(${file.storageKey}, ${keyPrefix(purpose, assignmentId, ownerId)})`,
       ),
     )
+    .for('key share')
   if (rows.length !== fileIds.length) {
     throw new AppError('VALIDATION', 'Some files are not available', { reason: 'files' })
   }
@@ -423,6 +426,7 @@ export async function assertConfirmedFilesOwnedBy(
 /**
  * For a resource item of kind file: the file must be confirmed, uploaded for `resource` by
  * `ownerId`, and not already used by another item. Otherwise VALIDATION { fields: ['file'] }.
+ * Call it in the transaction that uses the file: its row stays locked against the clean-up.
  */
 export async function claimResourceFile(db: Pick<Db, 'select'>, fileId: string, ownerId: string): Promise<FileInfo> {
   const bad = () => new AppError('VALIDATION', 'This file is not available', { fields: ['file'] })
@@ -431,6 +435,7 @@ export async function claimResourceFile(db: Pick<Db, 'select'>, fileId: string, 
     .select()
     .from(file)
     .where(and(eq(file.id, fileId), eq(file.ownerId, ownerId), eq(file.purpose, 'resource'), isNotNull(file.confirmedAt)))
+    .for('key share')
   if (!row) throw bad()
   const [used] = await db.select({ id: resource.id }).from(resource).where(eq(resource.fileId, fileId))
   if (used) throw bad()

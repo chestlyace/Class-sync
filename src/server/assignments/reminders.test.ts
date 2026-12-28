@@ -178,10 +178,10 @@ describe('sendDueReminders', () => {
     expect(new Set(sent().map((m) => m.to)).size).toBe(2)
   })
 
-  it('ignores assignments due beyond 24 hours, past due, or still drafts', async () => {
+  it('ignores assignments due beyond the window, past due, or still drafts', async () => {
     const at = new Date()
     const { lecturer, algo } = await setup()
-    await addAssignment(algo.id, lecturer.user.id, at, 25)
+    await addAssignment(algo.id, lecturer.user.id, at, 27)
     await addAssignment(algo.id, lecturer.user.id, at, -1)
     await addAssignment(algo.id, lecturer.user.id, at, 23, { status: 'draft', publishedAt: null })
     await expect(sendDueReminders(db, at)).resolves.toEqual({ assignments: 0, reminded: 0 })
@@ -206,6 +206,20 @@ describe('sendDueReminders', () => {
     const { lecturer, algo } = await setup()
     await addAssignment(algo.id, lecturer.user.id, at, 23)
     await expect(sendDueReminders(db, new Date(at.getTime() + 6 * HOUR))).resolves.toEqual({ assignments: 1, reminded: 3 })
+  })
+
+  it('misses nothing when the next daily run is late, and reminds nobody twice', async () => {
+    const monday = new Date('2026-12-14T06:00:00Z')
+    const tuesday = new Date('2026-12-15T06:40:00Z')
+    const { lecturer, algo, students } = await setup()
+    // Due before Tuesday's late run, and within both runs' windows.
+    const early = await addAssignment(algo.id, lecturer.user.id, monday, 24.5, { title: 'Early lab' })
+    const both = await addAssignment(algo.id, lecturer.user.id, monday, 25.5, { title: 'Both lab' })
+    await expect(sendDueReminders(db, monday)).resolves.toEqual({ assignments: 2, reminded: 2 * students.length })
+    await expect(sendDueReminders(db, tuesday)).resolves.toEqual({ assignments: 1, reminded: 0 })
+    const rows = await db.select().from(assignmentReminder)
+    for (const a of [early, both]) expect(rows.filter((r) => r.assignmentId === a.id)).toHaveLength(students.length)
+    expect(sent()).toHaveLength(2 * students.length)
   })
 
   it('uses the current roster: excluded students are skipped, included ones are reminded', async () => {
