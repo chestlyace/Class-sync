@@ -10,9 +10,8 @@ import { FieldError } from '@/components/ui/field'
 import type { ActionResult } from '@/lib/action-result'
 import { suggestMarksAction, suggestOneAction } from './assignment-actions'
 
-/** How often a page with AI suggestions in progress asks the server again, and for how long. */
+/** How often a page with AI suggestions in progress asks the server again. */
 const REFRESH_EVERY_MS = 10_000
-const REFRESH_FOR_MS = 10 * 60_000
 
 /** CONFLICT reasons of the AI suggestion services, as message keys. */
 const REASONS = { cap: 'cap', ai_off: 'aiOff', graded: 'graded', not_published: 'notPublished' } as const
@@ -93,17 +92,12 @@ export function SuggestOneButton({ submissionId, retry = false }: { submissionId
 
 /**
  * Re-renders the page from the server every 10 seconds while mounted (skipping while the tab is
- * hidden), for at most 10 minutes, so AI suggestions in progress show up when they are done.
+ * hidden), so AI suggestions in progress show up when they are done. The page drops it once none is queued.
  */
 export function AutoRefresh() {
   const router = useRouter()
   useEffect(() => {
-    const startedAt = Date.now()
     const timer = setInterval(() => {
-      if (Date.now() - startedAt >= REFRESH_FOR_MS) {
-        clearInterval(timer)
-        return
-      }
       if (document.visibilityState === 'visible') router.refresh()
     }, REFRESH_EVERY_MS)
     return () => clearInterval(timer)

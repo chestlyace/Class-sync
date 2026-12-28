@@ -8,8 +8,11 @@ export const FEEDBACK_MAX = 5000
 /** The lecturer's marking guide on an assignment is at most this many characters (after trimming). */
 export const MARKING_GUIDE_MAX = 5000
 
-/** A submission queued for an AI suggestion this long ago is presumed lost and may be queued again. */
-export const STALE_QUEUED_MS = 10 * 60_000
+/**
+ * A submission queued for an AI suggestion this long ago is presumed lost and may be queued again. Counted from
+ * the request, so it must outlast the wait behind a large class: Heroku runs two jobs of up to 50 s at a time.
+ */
+export const STALE_QUEUED_MS = 2 * 60 * 60_000
 
 /** Whether a queued AI suggestion is stale (queued over STALE_QUEUED_MS ago, or with no time recorded). */
 export function isStaleQueued(aiStatus: string | null, aiStatusAt: Date | null, now: Date): boolean {
