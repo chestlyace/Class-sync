@@ -255,7 +255,6 @@ export async function requireOwnedSubmission(ctx: Ctx, submissionId: string) {
   return { sub: found.submission, row: found.assignment, course }
 }
 
-/** In the caller's transaction. The files are checked again there, which locks them against the daily clean-up. */
 async function replaceAttachments(db: Db, target: { ownerId: string; assignmentId: string }, fileIds: string[]) {
   const { assignmentId } = target
   await assertAttachable(db, target, fileIds)

@@ -139,7 +139,6 @@ describe('clean-up of unused files', () => {
 
   it('keeps a file attached after the clean-up picked it', async () => {
     const f = await addFile('submission', hoursAgo(30))
-    // The hand-in commits between the query that picks unused files and the transaction that removes them.
     const real = db.transaction.bind(db)
     const spy = vi.spyOn(db, 'transaction').mockImplementationOnce((async (...args: Parameters<Db['transaction']>) => {
       await submit(f.id)
