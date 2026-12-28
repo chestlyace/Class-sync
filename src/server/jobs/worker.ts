@@ -10,6 +10,7 @@ import { handleWhatsAppEventDefault } from '@/server/whatsapp/default-db'
 import { WHATSAPP_TOPIC, type WhatsAppEvent } from '@/server/whatsapp/events'
 import { DAILY_REMINDERS_QUEUE, DAILY_SCHEDULE_QUEUE, getBoss, resetBoss } from './boss'
 import { runRemindersDaily, runScheduleDaily } from './daily'
+import { exitOnSigterm } from './shutdown'
 
 /**
  * Heroku: the web process also works the background jobs (one Basic dyno, no worker dyno). Called once at
@@ -67,9 +68,5 @@ async function registerWorkers(): Promise<void> {
   await boss.schedule(DAILY_SCHEDULE_QUEUE, '0 3 * * *', null, { tz: 'UTC', missed: 'once' })
   await boss.schedule(DAILY_REMINDERS_QUEUE, '0 6 * * *', null, { tz: 'UTC', missed: 'once' })
 
-  // Heroku sends SIGTERM on every restart and deploy, then waits 30 s: let running jobs finish (or hand
-  // them back) instead of leaving them to expire.
-  process.once('SIGTERM', () => {
-    void boss.stop({ graceful: true, timeout: 20_000 }).catch(() => {})
-  })
+  exitOnSigterm(boss)
 }
