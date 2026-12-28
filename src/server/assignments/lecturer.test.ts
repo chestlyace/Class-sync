@@ -24,6 +24,7 @@ import { createSchool } from '@/server/schools/service'
 import { sendNotifications, type Notification } from '@/server/email/notify'
 import { setAfterResponseForTests } from '@/server/lib/after-response'
 import { sendPush, type PushItem } from '@/server/push/send'
+import { STALE_QUEUED_MS } from './rules'
 import { getAssignmentForStudent } from './student'
 import { createTestDb } from '@/test/db'
 import { captureWhatsApp } from '@/test/whatsapp-capture'
@@ -653,8 +654,8 @@ describe('lecturer assignment services', () => {
       await joinClassAsStudent(erin, cls.studentCode!, 'UB5')
       const a = await published(lecturer, algo.id)
       setNowForTests(() => T0)
-      const fresh = await addSubmission(alice, a.id, { aiStatus: 'queued', aiStatusAt: new Date(T0.getTime() - 2 * MIN) })
-      const stale = await addSubmission(bob, a.id, { aiStatus: 'queued', aiStatusAt: new Date(T0.getTime() - 11 * MIN) })
+      const fresh = await addSubmission(alice, a.id, { aiStatus: 'queued', aiStatusAt: new Date(T0.getTime() - 30 * MIN) })
+      const stale = await addSubmission(bob, a.id, { aiStatus: 'queued', aiStatusAt: new Date(T0.getTime() - STALE_QUEUED_MS) })
       const failed = await addSubmission(carol, a.id, { aiStatus: 'failed', aiStatusAt: T0, aiError: 'cap' })
       const suggested = await addSubmission(dave, a.id, {
         suggestedMark: 12,
@@ -722,7 +723,7 @@ describe('lecturer assignment services', () => {
       setNowForTests(() => T0)
       const queued = await addSubmission(alice, a.id, { aiStatus: 'queued', aiStatusAt: new Date(T0.getTime() - MIN) })
       const failed = await addSubmission(bob, a.id, { aiStatus: 'failed', aiStatusAt: T0, aiError: 'unreadable' })
-      const stale = await addSubmission(carol, a.id, { aiStatus: 'queued', aiStatusAt: new Date(T0.getTime() - 10 * MIN) })
+      const stale = await addSubmission(carol, a.id, { aiStatus: 'queued', aiStatusAt: new Date(T0.getTime() - STALE_QUEUED_MS) })
 
       expect((await getSubmissionForLecturer(lecturer, queued)).ai).toEqual({ available: true, status: 'queued', error: null })
       expect((await getSubmissionForLecturer(lecturer, failed)).ai).toEqual({ available: true, status: 'failed', error: 'unreadable' })

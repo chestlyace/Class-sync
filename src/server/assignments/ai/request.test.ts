@@ -22,6 +22,7 @@ import { createTestDb } from '@/test/db'
 import { ctxFor, makeUser } from '@/test/factories'
 import { racing } from '@/test/race'
 import { gradeSubmission } from '../lecturer'
+import { STALE_QUEUED_MS } from '../rules'
 import { runMarkingJob } from './job'
 import { setMarkingQueueForTests, type MarkingMessage } from './queue'
 import { requestMarkingSuggestions, requestOneSuggestion } from './request'
@@ -29,10 +30,10 @@ import type { AssignmentSuggester } from './suggester'
 
 const NOW = new Date('2026-11-21T10:00:00Z')
 const SUBMITTED = new Date('2026-11-20T00:00:00Z')
-/** Queued a minute ago: still in progress. */
-const FRESH_QUEUED = new Date(NOW.getTime() - 60_000)
-/** Queued eleven minutes ago: presumed lost (over STALE_QUEUED_MS). */
-const STALE_QUEUED = new Date(NOW.getTime() - 11 * 60_000)
+/** Queued half an hour ago, behind a large class: still in progress. */
+const FRESH_QUEUED = new Date(NOW.getTime() - 30 * 60_000)
+/** Queued long enough ago to be presumed lost. */
+const STALE_QUEUED = new Date(NOW.getTime() - STALE_QUEUED_MS)
 const para = (text: string) => [{ type: 'paragraph', content: [{ type: 'text', text, styles: {} }] }]
 
 describe('AI marking requests', () => {
