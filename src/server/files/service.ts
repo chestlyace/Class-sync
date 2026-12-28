@@ -387,8 +387,6 @@ export async function getFileForDownload(
  * For attaching files to an assignment or a submission: at most MAX_FILES distinct ids, each a
  * confirmed file of `ownerId` uploaded for `purpose` on `assignmentId` (its storage key starts with
  * `assignments/<assignmentId>/` or `submissions/<assignmentId>/<ownerId>/`). Otherwise VALIDATION.
- * In the transaction that attaches them, the rows stay locked, so the clean-up of unused files
- * (./cleanup) can't take one in between.
  */
 export async function assertConfirmedFilesOwnedBy(
   db: Db,
@@ -426,7 +424,6 @@ export async function assertConfirmedFilesOwnedBy(
 /**
  * For a resource item of kind file: the file must be confirmed, uploaded for `resource` by
  * `ownerId`, and not already used by another item. Otherwise VALIDATION { fields: ['file'] }.
- * Call it in the transaction that uses the file: its row stays locked against the clean-up.
  */
 export async function claimResourceFile(db: Pick<Db, 'select'>, fileId: string, ownerId: string): Promise<FileInfo> {
   const bad = () => new AppError('VALIDATION', 'This file is not available', { fields: ['file'] })

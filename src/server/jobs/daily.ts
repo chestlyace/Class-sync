@@ -24,7 +24,6 @@ export type RemindersRun =
     }
   | { ok: false }
 
-/** One housekeeping step: a failure is logged and never stops the others. */
 async function housekeep<T>(what: string, step: () => Promise<T>): Promise<T | null> {
   try {
     return await step()
@@ -46,10 +45,7 @@ async function sendReminders(): Promise<{ assignments: number; reminded: number 
   }
 }
 
-/**
- * 06:00 UTC: assignment reminders first, so slow housekeeping never delays them, then the housekeeping,
- * which runs even when the reminders failed.
- */
+/** 06:00 UTC: assignment reminders, then housekeeping. */
 export async function runRemindersDaily(): Promise<RemindersRun> {
   const reminders = await sendReminders()
   const oauthClientsPruned = await housekeep('pruning unused OAuth clients', () => pruneUnusedOauthClients())
@@ -58,7 +54,6 @@ export async function runRemindersDaily(): Promise<RemindersRun> {
   const notificationsPruned = await housekeep('pruning old inbox items', () => pruneNotifications())
   // One "confirm your account" reminder, then deletion of accounts never used a month after sign-up.
   const unverified = await housekeep('unverified accounts run', () => runUnverifiedHousekeeping(now()))
-  // Replaced or never used uploads.
   const filesPruned = await housekeep('removing unused files', () => pruneUnusedFilesDefault())
   if (!reminders) return { ok: false }
   return {

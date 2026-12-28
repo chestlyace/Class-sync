@@ -168,8 +168,7 @@ export async function deleteCoursesInTx(tx: Db, courseIds: string[]): Promise<st
 
 /**
  * Removes the stored files that nothing references any more (an attachment, an answer or a note),
- * after the delete committed. It never throws: the delete already happened, so a cleanup failure is
- * only logged, and the daily clean-up (pruneUnusedFiles) tries again.
+ * after the delete committed. It never throws: a cleanup failure is only logged.
  */
 export async function removeOrphanedFiles(db: Db, fileIds: string[]): Promise<void> {
   try {

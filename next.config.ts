@@ -18,8 +18,6 @@ const NO_FRAMING = [
 const IS_PRODUCTION = process.env.APP_ENV?.trim() === "production" || process.env.VERCEL_ENV === "production";
 const CANONICAL_HOST =
   IS_PRODUCTION && process.env.BETTER_AUTH_URL ? new URL(process.env.BETTER_AUTH_URL).host : null;
-// Heroku's router serves http as it is and names the scheme in x-forwarded-proto, so production sends
-// http to https itself, on every path but /_next (Next.js never redirects those), and tells browsers to use https from then on (Vercel did both).
 const HSTS = { key: "Strict-Transport-Security", value: "max-age=31536000" };
 const PLATFORM_HOSTS = [".vercel.app", ".herokuapp.com"];
 

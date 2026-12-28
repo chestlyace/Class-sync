@@ -13,7 +13,6 @@ import { pushPayload } from '@/server/push/payload'
 import { sendPush } from '@/server/push/send'
 import { assignmentLinkBuilder, localesOf } from './queries'
 
-/** Longer than the day between two runs, so work due in between is still covered when the next run is up to 2 h late. */
 export const REMINDER_WINDOW_MS = 26 * 60 * 60 * 1000
 const INSERT_CHUNK = 500
 

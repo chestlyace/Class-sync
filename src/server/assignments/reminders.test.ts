@@ -212,7 +212,6 @@ describe('sendDueReminders', () => {
     const monday = new Date('2026-12-14T06:00:00Z')
     const tuesday = new Date('2026-12-15T06:40:00Z')
     const { lecturer, algo, students } = await setup()
-    // Due before Tuesday's late run, and within both runs' windows.
     const early = await addAssignment(algo.id, lecturer.user.id, monday, 24.5, { title: 'Early lab' })
     const both = await addAssignment(algo.id, lecturer.user.id, monday, 25.5, { title: 'Both lab' })
     await expect(sendDueReminders(db, monday)).resolves.toEqual({ assignments: 2, reminded: 2 * students.length })

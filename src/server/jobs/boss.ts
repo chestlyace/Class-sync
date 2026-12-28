@@ -52,14 +52,14 @@ export function asError(error: unknown): Error {
   return rebuilt
 }
 
-// pg (and pg-pool) messages and Node socket codes for a connection the database closed, refused or never answered.
+// pg (and pg-pool) messages and Node socket codes for a connection the database closed or refused.
 const DROPPED_CONNECTION = /^Connection terminated(?: unexpectedly| due to connection timeout)|^timeout exceeded when trying to connect|^terminating connection due to administrator command/
 const DROPPED_CONNECTION_CODES = new Set(['ECONNREFUSED', 'ECONNRESET', 'ETIMEDOUT', 'EPIPE', '57P01', '57P02', '57P03'])
 
 /**
  * True for an error that only says the database connection went away: the server closed it or refused a
  * new one, as during a Heroku Postgres restart or maintenance (CLASYNC-1J, with CLASYNC-1K in the same
- * trace), or no connection came free in time while it was away (CLASYNC-1Y, 1Z, 20). pg-boss drops the dead client, reconnects on its next poll and retries the jobs, so one such
+ * trace). pg-boss drops the dead client, reconnects on its next poll and retries the jobs, so one such
  * error is not a failure.
  */
 export function isDroppedConnection(error: unknown): boolean {

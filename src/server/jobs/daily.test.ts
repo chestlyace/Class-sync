@@ -36,7 +36,6 @@ describe('runRemindersDaily', () => {
     steps.pruneUnusedOauthClients.mockReturnValue(new Promise<number>((resolve) => (finish = resolve)))
     const run = runRemindersDaily()
     await vi.waitFor(() => expect(steps.pruneUnusedOauthClients).toHaveBeenCalled())
-    // Housekeeping is still stuck on its first step: the reminders are out and recorded.
     expect(steps.runDueReminders).toHaveBeenCalledOnce()
     expect(steps.recordOpsEventDefault).toHaveBeenCalledWith({
       kind: 'cron_reminders',
