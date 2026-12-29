@@ -39,9 +39,10 @@ test('sw.js is served uncached', async ({ request }) => {
   expect(res.headers()['content-type']).toContain('application/javascript')
 })
 
-test('offline page renders', async ({ page }) => {
+test('offline page renders in both languages', async ({ page }) => {
   const res = await page.goto('/offline')
   expect(res?.status()).toBe(200)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("You're offline")
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText('Vous êtes hors ligne')
   await expect(page.getByRole('link', { name: 'Try again' })).toBeVisible()
 })

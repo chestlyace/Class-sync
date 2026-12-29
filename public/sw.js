@@ -3,7 +3,7 @@
  * Payloads arrive as JSON { title, body, url, tag, kind } with `url` a path on this site. */
 
 // Bump the version whenever /offline changes: older caches are deleted on activate.
-const OFFLINE_CACHE = 'clasync-offline-v2'
+const OFFLINE_CACHE = 'clasync-offline-v3'
 const OFFLINE_URL = '/offline'
 
 /** Fetches /offline into the current cache. Best effort: a failure never stops the worker. */

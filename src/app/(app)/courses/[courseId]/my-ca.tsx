@@ -128,7 +128,7 @@ export async function MyCa({ courseId }: { courseId: string }) {
               {t("missingWork", { count: result.data.missingWork })}
               {" · "}
               <Link
-                href="#my-assignments"
+                href={`/courses/${encodeURIComponent(courseId)}/assignments`}
                 className="font-medium text-primary underline-offset-4 hover:underline"
               >
                 {t("seeAssignments")}

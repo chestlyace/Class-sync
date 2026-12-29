@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { drain, enqueue } from './practice-queue'
+import { drain, dropOwnerlessQueues, enqueue, queueKey } from './practice-queue'
 
 vi.mock('@/server/push/send', () => ({
   sendPush: vi.fn(async () => ({ sent: 0, skipped: 0, failed: 0, removed: 0 })),
@@ -21,6 +21,8 @@ function memoryStorage(): Storage {
   }
 }
 
+const C1 = queueKey('u1', 'c1')
+
 type Batch = { questionId: string; correct: boolean }[]
 
 describe('practice outcome queue', () => {
@@ -32,11 +34,11 @@ describe('practice outcome queue', () => {
   })
 
   it('sends the latest outcome of a question, once', async () => {
-    enqueue('c1', { questionId: 'q1', correct: false })
-    enqueue('c1', { questionId: 'q2', correct: true })
-    enqueue('c1', { questionId: 'q1', correct: true })
+    enqueue(C1, { questionId: 'q1', correct: false })
+    enqueue(C1, { questionId: 'q2', correct: true })
+    enqueue(C1, { questionId: 'q1', correct: true })
     const send = vi.fn<(batch: Batch) => Promise<boolean>>(async () => true)
-    await drain('c1', send)
+    await drain(C1, send)
     expect(send).toHaveBeenCalledTimes(1)
     expect([...send.mock.calls[0][0]].sort((a, b) => a.questionId.localeCompare(b.questionId))).toEqual([
       { questionId: 'q1', correct: true },
@@ -45,41 +47,41 @@ describe('practice outcome queue', () => {
   })
 
   it('empties the queue after a successful send', async () => {
-    enqueue('c1', { questionId: 'q1', correct: true })
-    await drain('c1', async () => true)
+    enqueue(C1, { questionId: 'q1', correct: true })
+    await drain(C1, async () => true)
     const send = vi.fn<(batch: Batch) => Promise<boolean>>(async () => true)
-    await drain('c1', send)
+    await drain(C1, send)
     expect(send).not.toHaveBeenCalled()
   })
 
   it('keeps the outcomes when the send fails, for the next drain', async () => {
-    enqueue('c1', { questionId: 'q1', correct: false })
-    enqueue('c1', { questionId: 'q2', correct: true })
-    await drain('c1', async () => false)
+    enqueue(C1, { questionId: 'q1', correct: false })
+    enqueue(C1, { questionId: 'q2', correct: true })
+    await drain(C1, async () => false)
     const send = vi.fn<(batch: Batch) => Promise<boolean>>(async () => true)
-    await drain('c1', send)
+    await drain(C1, send)
     expect(send).toHaveBeenCalledTimes(1)
     expect(send.mock.calls[0][0]).toHaveLength(2)
   })
 
   it('keeps the outcomes when the send throws (offline)', async () => {
-    enqueue('c1', { questionId: 'q1', correct: false })
-    await drain('c1', async () => {
+    enqueue(C1, { questionId: 'q1', correct: false })
+    await drain(C1, async () => {
       throw new Error('offline')
     })
     const send = vi.fn<(batch: Batch) => Promise<boolean>>(async () => true)
-    await drain('c1', send)
+    await drain(C1, send)
     expect(send).toHaveBeenCalledTimes(1)
   })
 
   it('keeps an answer given while a send was in flight, and sends it in the same drain', async () => {
-    enqueue('c1', { questionId: 'q1', correct: false })
+    enqueue(C1, { questionId: 'q1', correct: false })
     const batches: Batch[] = []
-    await drain('c1', async (batch) => {
+    await drain(C1, async (batch) => {
       batches.push(batch)
       if (batches.length === 1) {
-        enqueue('c1', { questionId: 'q1', correct: true })
-        enqueue('c1', { questionId: 'q2', correct: false })
+        enqueue(C1, { questionId: 'q1', correct: true })
+        enqueue(C1, { questionId: 'q2', correct: false })
       }
       return true
     })
@@ -90,21 +92,40 @@ describe('practice outcome queue', () => {
       { questionId: 'q2', correct: false },
     ])
     const send = vi.fn<(batch: Batch) => Promise<boolean>>(async () => true)
-    await drain('c1', send)
+    await drain(C1, send)
     expect(send).not.toHaveBeenCalled()
   })
 
   it('keeps each course apart', async () => {
-    enqueue('c1', { questionId: 'q1', correct: true })
+    enqueue(C1, { questionId: 'q1', correct: true })
     const send = vi.fn<(batch: Batch) => Promise<boolean>>(async () => true)
-    await drain('c2', send)
+    await drain(queueKey('u1', 'c2'), send)
     expect(send).not.toHaveBeenCalled()
   })
 
+  it("never sends one student's answers for another on the same device", async () => {
+    enqueue(C1, { questionId: 'q1', correct: true })
+    const send = vi.fn<(batch: Batch) => Promise<boolean>>(async () => true)
+    await drain(queueKey('u2', 'c1'), send)
+    expect(send).not.toHaveBeenCalled()
+    await drain(C1, send)
+    expect(send).toHaveBeenCalledExactlyOnceWith([{ questionId: 'q1', correct: true }])
+  })
+
+  it('drops the old queues that have no owner, and nothing else', () => {
+    const old = JSON.stringify([{ questionId: 'q1', correct: true }])
+    localStorage.setItem('clasync:practice:c1', old)
+    localStorage.setItem('clasync:practice:test:t1', old)
+    localStorage.setItem('clasync:draft:u1:a1', 'draft')
+    enqueue(C1, { questionId: 'q2', correct: true })
+    dropOwnerlessQueues()
+    expect(Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i))).toEqual(['clasync:draft:u1:a1', C1])
+  })
+
   it('splits a long queue into batches the service accepts', async () => {
-    for (let i = 0; i < 450; i++) enqueue('c1', { questionId: `q${i}`, correct: true })
+    for (let i = 0; i < 450; i++) enqueue(C1, { questionId: `q${i}`, correct: true })
     const sizes: number[] = []
-    await drain('c1', async (batch) => {
+    await drain(C1, async (batch) => {
       sizes.push(batch.length)
       return true
     })
@@ -114,18 +135,18 @@ describe('practice outcome queue', () => {
   it('does not fail without storage', async () => {
     vi.stubGlobal('localStorage', undefined)
     const send = vi.fn<(batch: Batch) => Promise<boolean>>(async () => true)
-    expect(() => enqueue('c1', { questionId: 'q1', correct: true })).not.toThrow()
-    await drain('c1', send)
+    expect(() => enqueue(C1, { questionId: 'q1', correct: true })).not.toThrow()
+    await drain(C1, send)
     expect(send).not.toHaveBeenCalled()
   })
 
   it('ignores a corrupted store', async () => {
-    localStorage.setItem('clasync:practice:c1', '{not json')
+    localStorage.setItem(C1, '{not json')
     const send = vi.fn<(batch: Batch) => Promise<boolean>>(async () => true)
-    await drain('c1', send)
+    await drain(C1, send)
     expect(send).not.toHaveBeenCalled()
-    enqueue('c1', { questionId: 'q1', correct: true })
-    await drain('c1', send)
+    enqueue(C1, { questionId: 'q1', correct: true })
+    await drain(C1, send)
     expect(send).toHaveBeenCalledTimes(1)
   })
 })
