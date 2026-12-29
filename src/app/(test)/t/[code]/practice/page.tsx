@@ -17,11 +17,18 @@ export default async function TestPracticePage({ params }: PageProps<'/t/[code]/
   const resolved = await resolveStudentTest(code, 'practice')
   if (!resolved.ok) return resolved.screen
   const { testId } = resolved
-  const paper = await loadPage((ctx) => getTestPracticePaper(ctx, testId))
+  const paper = await loadPage(async (ctx) => ({ userId: ctx.user.id, ...(await getTestPracticePaper(ctx, testId)) }))
   if (!paper.ok) {
     if (paper.code === 'CONFLICT') redirect(`/t/${encodeURIComponent(code)}`)
     return <ErrorState code={paper.code} />
   }
-  const { questions, outcomes, title } = paper.data
-  return <PracticeRunner source={{ kind: 'test', testId, code, title }} questions={questions} outcomes={outcomes} />
+  const { userId, questions, outcomes, title } = paper.data
+  return (
+    <PracticeRunner
+      userId={userId}
+      source={{ kind: 'test', testId, code, title }}
+      questions={questions}
+      outcomes={outcomes}
+    />
+  )
 }

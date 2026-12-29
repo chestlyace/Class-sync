@@ -1,14 +1,17 @@
 /**
  * A student's practice answers waiting to be sent, kept in localStorage so an offline round, or a
- * closed page, is not lost. Per course; the latest answer per question wins. Every call is safe:
- * no storage, a throwing accessor or corrupted JSON read as an empty queue and never throw.
+ * closed page, is not lost. Per student and course; the latest answer per question wins. Every call
+ * is safe: no storage, a throwing accessor or corrupted JSON read as an empty queue and never throw.
  */
 export type Outcome = { questionId: string; correct: boolean }
 
 /** The most outcomes `recordPracticeOutcomes` takes in one call. */
 const BATCH_SIZE = 200
 
-export const queueKey = (courseId: string) => `clasync:practice:${courseId}`
+export const queueKey = (userId: string, queueId: string) => `clasync:practice-queue:${userId}:${queueId}`
+
+/** Queues saved before the key had the user id: nobody knows whose answers they hold. */
+const OWNERLESS_PREFIX = 'clasync:practice:'
 
 function storage(): Storage | null {
   try {
@@ -18,9 +21,20 @@ function storage(): Storage | null {
   }
 }
 
-function read(courseId: string): Outcome[] {
+export function dropOwnerlessQueues(): void {
   try {
-    const raw = storage()?.getItem(queueKey(courseId))
+    const store = storage()
+    if (!store) return
+    const keys = Array.from({ length: store.length }, (_, i) => store.key(i))
+    for (const key of keys) if (key?.startsWith(OWNERLESS_PREFIX)) store.removeItem(key)
+  } catch {
+    // Blocked storage: nothing there can be sent either.
+  }
+}
+
+function read(key: string): Outcome[] {
+  try {
+    const raw = storage()?.getItem(key)
     if (raw == null) return []
     const parsed: unknown = JSON.parse(raw)
     if (!Array.isArray(parsed)) return []
@@ -33,12 +47,12 @@ function read(courseId: string): Outcome[] {
   }
 }
 
-function write(courseId: string, outcomes: Outcome[]): void {
+function write(key: string, outcomes: Outcome[]): void {
   try {
     const store = storage()
     if (!store) return
-    if (outcomes.length === 0) store.removeItem(queueKey(courseId))
-    else store.setItem(queueKey(courseId), JSON.stringify(outcomes))
+    if (outcomes.length === 0) store.removeItem(key)
+    else store.setItem(key, JSON.stringify(outcomes))
   } catch {
     // Full or blocked storage: the answer is lost on this device only.
   }
@@ -54,8 +68,8 @@ function latest(outcomes: Outcome[]): Outcome[] {
   return [...byQuestion].map(([questionId, correct]) => ({ questionId, correct }))
 }
 
-export function enqueue(courseId: string, outcome: Outcome): void {
-  write(courseId, latest([...read(courseId), { questionId: outcome.questionId, correct: outcome.correct }]))
+export function enqueue(key: string, outcome: Outcome): void {
+  write(key, latest([...read(key), { questionId: outcome.questionId, correct: outcome.correct }]))
 }
 
 const draining = new Set<string>()
@@ -65,12 +79,12 @@ const draining = new Set<string>()
  * student answered the same question differently meanwhile); a refusal or an error stops the drain
  * and keeps everything not yet sent for the next call.
  */
-export async function drain(courseId: string, send: (batch: Outcome[]) => Promise<boolean>): Promise<void> {
-  if (draining.has(courseId)) return
-  draining.add(courseId)
+export async function drain(key: string, send: (batch: Outcome[]) => Promise<boolean>): Promise<void> {
+  if (draining.has(key)) return
+  draining.add(key)
   try {
     for (;;) {
-      const batch = latest(read(courseId)).slice(0, BATCH_SIZE)
+      const batch = latest(read(key)).slice(0, BATCH_SIZE)
       if (batch.length === 0) return
       let ok = false
       try {
@@ -81,11 +95,11 @@ export async function drain(courseId: string, send: (batch: Outcome[]) => Promis
       if (!ok) return
       const sent = new Map(batch.map((o) => [o.questionId, o.correct]))
       write(
-        courseId,
-        latest(read(courseId)).filter((o) => sent.get(o.questionId) !== o.correct),
+        key,
+        latest(read(key)).filter((o) => sent.get(o.questionId) !== o.correct),
       )
     }
   } finally {
-    draining.delete(courseId)
+    draining.delete(key)
   }
 }

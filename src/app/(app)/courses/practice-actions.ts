@@ -95,14 +95,18 @@ export async function deletePracticeGroupAction(groupId: string): Promise<Action
 
 /**
  * A student's queued answers. Questions they can't see now are skipped by the service without
- * failing the rest, so `ok` means the whole batch can leave the device's queue.
+ * failing the rest, so `ok` means the whole batch can leave the device's queue. `userId` is whose
+ * answers they are: a page left open after someone else signed in must not record them as theirs.
  */
 export async function recordPracticeOutcomesAction(
+  userId: string,
   courseId: string,
   outcomes: { questionId: string; correct: boolean }[],
 ): Promise<ActionResult<{ saved: number }>> {
   return toActionResult(async () => {
     const course = requireId(courseId, 'courseId')
-    return recordPracticeOutcomes(await getCtx(), course, outcomes)
+    const ctx = await getCtx()
+    if (ctx.user.id !== userId) throw new AppError('UNAUTHENTICATED', 'These answers belong to another account')
+    return recordPracticeOutcomes(ctx, course, outcomes)
   })
 }

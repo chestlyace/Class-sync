@@ -22,6 +22,7 @@ type PracticeView =
     }
   | {
       role: 'student'
+      userId: string
       topic: { id: string; title: string }
       questions: PracticeQuestionView[]
       outcomes: Record<string, boolean>
@@ -38,7 +39,7 @@ export default async function PracticePage({ params }: PageProps<'/courses/[cour
   const view = await loadPage<PracticeView>(async (ctx) => {
     if (ctx.user.role === 'student') {
       const paper = await getPracticePaper(ctx, courseId, topicId) // FORBIDDEN unless rostered and the topic is visible
-      return { role: 'student', ...paper }
+      return { role: 'student', userId: ctx.user.id, ...paper }
     }
     const data = await getPracticeForLecturer(ctx, topicId) // FORBIDDEN unless I teach the topic's course
     if (data.course.id !== courseId) throw new AppError('FORBIDDEN', 'This topic is not in this course')
@@ -57,6 +58,7 @@ export default async function PracticePage({ params }: PageProps<'/courses/[cour
   if (data.role === 'student') {
     return (
       <PracticeRunner
+        userId={data.userId}
         source={{ kind: 'topic', courseId, title: data.topic.title }}
         questions={data.questions}
         outcomes={data.outcomes}

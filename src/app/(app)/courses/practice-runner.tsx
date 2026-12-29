@@ -11,7 +11,7 @@ import type { PracticeQuestionView } from '@/server/revision/authoring'
 import { recordTestPracticeOutcomesAction } from '../../(test)/t/[code]/review-actions'
 import { recordPracticeOutcomesAction } from './practice-actions'
 import { PracticePill } from './practice-pill'
-import { drain, enqueue, type Outcome } from './practice-queue'
+import { drain, dropOwnerlessQueues, enqueue, queueKey, type Outcome } from './practice-queue'
 import { answer, missed, score, shuffleOptions, startRound, type Round } from './practice-round'
 
 type Started = { round: Round; optionOrder: Record<string, string[]> }
@@ -21,17 +21,17 @@ export type PracticeSource =
   | { kind: 'topic'; courseId: string; title: string }
   | { kind: 'test'; testId: string; code: string; title: string }
 
-/** The device queue's key: the course for a topic (unchanged, so queued answers survive), the test for a test. */
-function queueIdOf(source: PracticeSource): string {
-  return source.kind === 'topic' ? source.courseId : `test:${source.testId}`
+/** The device queue's key: the student, then the course for a topic or the test for a test. */
+function queueKeyOf(userId: string, source: PracticeSource): string {
+  return queueKey(userId, source.kind === 'topic' ? source.courseId : `test:${source.testId}`)
 }
 
 /** Sends queued answers. Only a lost session, an unverified email or no network keeps them: anything else is final. */
-async function send(source: PracticeSource, batch: Outcome[]): Promise<boolean> {
+async function send(userId: string, source: PracticeSource, batch: Outcome[]): Promise<boolean> {
   const result =
     source.kind === 'topic'
-      ? await recordPracticeOutcomesAction(source.courseId, batch)
-      : await recordTestPracticeOutcomesAction(source.testId, batch)
+      ? await recordPracticeOutcomesAction(userId, source.courseId, batch)
+      : await recordTestPracticeOutcomesAction(userId, source.testId, batch)
   return result.ok || (result.code !== 'UNAUTHENTICATED' && result.code !== 'EMAIL_UNVERIFIED')
 }
 
@@ -51,10 +51,12 @@ function begin(questions: Map<string, PracticeQuestionView>, ids: string[]): Sta
  * offline. Results are private to the student.
  */
 export function PracticeRunner({
+  userId,
   source,
   questions,
   outcomes,
 }: {
+  userId: string
   source: PracticeSource
   questions: PracticeQuestionView[]
   outcomes: Record<string, boolean>
@@ -62,7 +64,7 @@ export function PracticeRunner({
   const t = useTranslations('revision.student')
   const tReview = useTranslations('tests.review')
   const topicTitle = source.title
-  const queueId = queueIdOf(source)
+  const key = queueKeyOf(userId, source)
   const back =
     source.kind === 'topic'
       ? { href: `/courses/${encodeURIComponent(source.courseId)}/notes`, label: t('readNotes') }
@@ -75,12 +77,14 @@ export function PracticeRunner({
 
   useEffect(() => {
     // A drain already running for this queue makes a second call a no-op.
-    void drain(queueId, (batch) => send(source, batch))
-  }, [queueId, source])
+    void drain(key, (batch) => send(userId, source, batch))
+  }, [key, userId, source])
+
+  useEffect(dropOwnerlessQueues, [])
 
   const record = (questionId: string, correct: boolean) => {
-    enqueue(queueId, { questionId, correct })
-    void drain(queueId, (batch) => send(source, batch))
+    enqueue(key, { questionId, correct })
+    void drain(key, (batch) => send(userId, source, batch))
   }
 
   const startWith = (ids: string[]) => {
